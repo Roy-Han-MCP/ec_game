@@ -167,14 +167,14 @@ const BACK_LAYERS={
   g.fillStyle='#fff3b0';g.beginPath();g.arc(VW*.72,VH*.33+lift*.2,46,0,7);g.fill();
   drawClouds(t,cam,lift,'rgba(255,228,201,.44)');
  },
- forest(t,cam,lift){
+ forest(t,cam){
   // 땅(y=400)이 보이는 높이 바로 위에 숲 바닥을 두어 나무가 기둥까지 다 보이게 한다
   const land=VH-(PORT?140:80);
-  for(const [step,height,rise,depth,speed,color,light,floor,delay] of [
-   [66,.40,44,.26,.08,'#5fae84','#7cc79b','#6db58c',0],
-   [128,.50,20,1,.22,'#17693a','#2f9450','#1d5236',.15],
+  for(const [step,height,rise,speed,color,light,floor,delay] of [
+   [66,.40,44,.08,'#5fae84','#7cc79b','#6db58c',0],
+   [128,.50,20,.22,'#17693a','#2f9450','#1d5236',.15],
   ]){
-   const base=land-rise+lift*depth,shift=wrap(cam*speed,step*5);
+   const base=land-rise,shift=wrap(cam*speed,step*5);
    for(let i=-1;i*step<VW+step*6;i++){
     const kind=wrap(i*37,5),h=VH*height+(kind-2)*8,w=step*.42,leaf=h*.86;
     const grow=Math.max(0,Math.min(1,(growT-delay-kind*.08)/1.1));
@@ -190,7 +190,7 @@ const BACK_LAYERS={
    box(0,base,VW,VH-base,floor);
   }
   for(let i=0;i<3;i++){
-   const span=VW+360,x=wrap(i*span/3+t*10-cam*.15,span)-180,y=VH*(.56+i*.07)+lift*.56;
+   const span=VW+360,x=wrap(i*span/3+t*10-cam*.15,span)-180,y=VH*(.56+i*.07);
    g.save();g.translate(x,y);g.scale(164,15+i*4);
    const mist=g.createRadialGradient(0,0,0,0,0,1);
    mist.addColorStop(0,'rgba(211,255,222,.12)');mist.addColorStop(1,'rgba(211,255,222,0)');
