@@ -39,13 +39,18 @@ nav button,#joy-pad{pointer-events:auto}
  nav button{flex:0 0 84px;height:72px}
  #j{flex:0 0 120px;margin-left:auto}
 }
-#over{position:fixed;inset:0;z-index:21;background:rgba(15,10,35,.93);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+#over,#runs{position:fixed;inset:0;z-index:21;background:rgba(15,10,35,.93);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
 #over button{flex:none;width:min(80vw,320px);height:64px;font-size:24px}
 #lvl{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(94vw,460px);box-sizing:border-box;padding:12px;border-radius:14px;background:rgba(15,10,35,.93);border:3px solid var(--key);color:#fff;text-align:center;z-index:6}
 #lvl div{display:flex;gap:8px;margin-top:10px}
 #lvl button{height:auto;padding:10px 2px;font-size:20px;line-height:1.35}
 #lvl small{display:block;font-size:13px}
 @media(orientation:landscape){#lvl{bottom:12px}}
+#runs h1{margin:0;font-size:28px}
+#runbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(90vw,400px)}
+#runs button{flex:none;height:auto;min-height:56px;padding:10px 4px;font-size:22px;line-height:1.3}
+#runs small{display:block;font-size:14px}
+@media(orientation:landscape) and (max-height:520px){#runbtns{grid-template-columns:repeat(5,1fr);width:min(94vw,700px)}#runs button{font-size:19px}}
 #win{position:fixed;inset:0;z-index:15;background:rgba(15,10,35,.4);align-items:center;justify-content:center;padding:10px}
 #win>div{width:min(92vw,440px);max-height:94vh;overflow:auto;box-sizing:border-box;padding:16px;border-radius:18px;background:rgba(43,33,80,.94);border:4px solid #ffd45c;color:#fff;text-align:center;animation:pop .5s ease-out}
 @keyframes pop{from{transform:scale(.3)}70%{transform:scale(1.08)}to{transform:scale(1)}}
@@ -70,9 +75,10 @@ nav button,#joy-pad{pointer-events:auto}
 <canvas id="c" width="720" height="960"></canvas>
 <nav><div id="joy-pad" aria-label="조이스틱"><i></i></div><button id="l">◀</button><button id="r">▶</button><button id="j">점프</button></nav>
 <div id="lvl" style="display:none"><b id="lvlname"></b><div id="lvlbtns"></div></div>
+<div id="runs" style="display:none"><h1>⚡ 몇 번 방까지 달릴까요?</h1><div id="runbtns"></div><button id="runcancel" style="background:#495057;width:min(90vw,400px)">취소</button></div>
 <div id="win" style="display:none"><div><h1>🎉 축하해요! 🎉</h1><p id="wininfo"></p><div id="winbtns"><button id="winagain" style="background:#2f9e44">🔁 처음부터</button><button id="winpick" style="background:#1c7ed6">🗺 스테이지</button><button id="winhome" style="background:#495057">🏠 홈으로</button></div></div></div>
 <div id="over" style="display:none"><h1>💀 게임 오버</h1><p id="oinfo"></p><button id="again">🔁 다시 하기</button><button id="oexit" style="background:#495057">🏠 나가기</button></div>
-<div id="title" style="display:none"><h1>속지 마 말랑이</h1><p id="tinfo"></p><button id="cont">▶ 이어서 하기</button><button id="srun" style="background:#c2255c">⚡ 스피드런 시작</button><small id="srbest"></small><button id="endbtn" style="background:#5f3dc4">♾ 무한모드</button><small id="endbest"></small><button id="fresh">🔄 리셋하기 (처음부터)</button><small>처음부터 하면 코인, 캐릭터, 옷, 기록이 모두 사라져요</small></div>
+<div id="title" style="display:none"><h1>속지 마 말랑이</h1><p id="tinfo"></p><button id="cont">▶ 이어서 하기</button><button id="srun" style="background:#c2255c">⚡ 스피드런 시작</button><button id="endbtn" style="background:#5f3dc4">♾ 무한모드</button><small id="endbest"></small><button id="fresh">🔄 리셋하기 (처음부터)</button><small>처음부터 하면 코인, 캐릭터, 옷, 기록이 모두 사라져요</small></div>
 <script>
 const PFX='';
 const LS={g:k=>localStorage.getItem(PFX+k),s:(k,v)=>localStorage.setItem(PFX+k,v),r:k=>localStorage.removeItem(PFX+k)};
@@ -341,28 +347,33 @@ function showLevels(){const c=rooms[n].boss,room=n;ck('lvlname').textContent=`${
 function pickLevel(k){if(!picking)return;bossLevel=k;picking=false;load()}
 // 마지막 방을 깼을 때 나오는 축하 화면
 function showWin(run){const gems=rooms.reduce((a,q)=>a+(q.gems||[]).length,0),got=rooms.reduce((a,q,i)=>a+Math.min(gemBest[i]|0,(q.gems||[]).length),0),all=done.size>=rooms.length;
- ck('wininfo').textContent=`${all?`👑 ${rooms.length}단계를 전부 깼어요!\n정말 대단한 말랑이예요!`:'👹 마지막 보스 마왕을 물리쳤어요!'}\n🚪 깬 방 ${done.size}/${rooms.length}   💎 다이아 ${got}/${gems}${run?'\n'+note:''}`;
+ ck('wininfo').textContent=run&&srLen<rooms.length?`⚡ 스피드런 ${srLen}번 방까지 완주했어요!\n${note}`:`${all?`👑 ${rooms.length}단계를 전부 깼어요!\n정말 대단한 말랑이예요!`:'👹 마지막 보스 마왕을 물리쳤어요!'}\n🚪 깬 방 ${done.size}/${rooms.length}   💎 다이아 ${got}/${gems}${run?'\n'+note:''}`;
  noteT=0;[523,659,784,1047,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,f,.18),i*170))}
 function endWin(){won=false;n=0;deaths=0;load()}
-function hud(){if(won){const run=srun;if(run)finishRun();showWin(run)}if(!sel.length)rooms.forEach((_,i)=>sel.add(new Option(`${i+1}번 방`,i)));sel.value=n;for(let i=0;i<rooms.length&&!endless;i++)if(sel[i]){sel[i].disabled=false;sel[i].text=`${i+1}번 방${done.has(i)?' ✓':''}`}try{LS.s('malang-best',best)}catch(e){}document.getElementById('h').textContent=endless?'♾ 무한모드':won?`🎉 ${rooms.length}단계 클리어!`:`${n+1}/${rooms.length}번 방, 죽은 횟수 ${deaths}`;try{if(!endless)LS.s('malang',JSON.stringify(won?[0,0]:[n,deaths]))}catch(e){}}
+function hud(){if(won){const run=srun;if(run)finishRun();showWin(run)}if(!sel.length)rooms.forEach((_,i)=>sel.add(new Option(`${i+1}번 방`,i)));sel.value=n;for(let i=0;i<rooms.length&&!endless;i++)if(sel[i]){sel[i].disabled=false;sel[i].text=`${i+1}번 방${done.has(i)?' ✓':''}`}try{LS.s('malang-best',best)}catch(e){}document.getElementById('h').textContent=endless?'♾ 무한모드':won?`🎉 ${n+1}단계 클리어!`:`${n+1}/${rooms.length}번 방, 죽은 횟수 ${deaths}`;try{if(!endless)LS.s('malang',JSON.stringify(won?[0,0]:[n,deaths]))}catch(e){}}
 function jump(){
- if(cd>0||picking||won)return;
+ if(cd>0||picking||choosingRun||won)return;
  if(!dead&&p.j>0){beep(p.j==J0()?440:660);p.vy=(p.j==J0()?-430:-360)*(AB().jump||1);p.j--;if(/single/.test(rooms[n].gm))p.j=0}
 }
 let shield=0,pinv=0,tm=0,lastN=-1,times={},note='',noteT=0;
 try{times=JSON.parse(LS.g('malang-times'))||{}}catch(e){}
-// 스피드런: 1번부터 100번까지 한 번에 달리는 총 시간
-let srun=false,srT=0,srBest;try{const v=LS.g('malang-sr');if(v!==null)srBest=+v}catch(e){}
+// 스피드런: 1번부터 고른 방(10·20·…·100)까지 한 번에 달리는 총 시간. srBest는 {방 수: 최고 기록}
+const RUNS=[10,20,30,40,50,60,70,80,90,100];
+let srun=false,srT=0,srLen=100,choosingRun=false,srBest={};try{const v=JSON.parse(LS.g('malang-sr'));if(typeof v=='number')srBest={100:v};else if(v)srBest=v}catch(e){} // 숫자만 있으면 예전 100번 방 기록
+const lastRoom=()=>(srun?srLen:rooms.length)-1;
 const fmt=t=>`${t/60|0}:${(t%60).toFixed(2).padStart(5,'0')}`;
-function srLabel(){ck('srbtn').textContent=srun?'⚡ 포기':'⚡ 스피드런';ck('srbest').textContent=srBest!==undefined?`⚡ 스피드런 최고 기록 ${fmt(srBest)}`:''}
-function startRun(){leaveEndless();srun=true;srT=0;n=0;lastN=-1;won=false;load();cd=3;cdLast=0;started=true;ck('title').style.display='none';ck('pick').open=false;srLabel()}
-function finishRun(){srun=false;const rec=srBest===undefined||srT<srBest;if(rec){srBest=+srT.toFixed(2);try{LS.s('malang-sr',srBest)}catch(e){}}note=`⚡ 완주! ${fmt(srT)}${rec?' 🏆 신기록!':''}`;noteT=9;srLabel()}
+function srLabel(){ck('srbtn').textContent=srun?'⚡ 포기':'⚡ 스피드런';}
+function chooseRun(){choosingRun=true;const box=ck('runbtns');box.innerHTML='';RUNS.forEach(k=>{const b=document.createElement('button');b.style.background=k<=10?'#2f9e44':k<=40?'#1c7ed6':k<=70?'#e67700':'#e03131';
+  b.innerHTML=`${k}번 방까지<small>${srBest[k]!==undefined?`🏆 ${fmt(srBest[k])}`:'기록 없음'}</small>`;b.onclick=()=>startRun(k);box.append(b)});ck('runs').style.display='flex'}
+function closeRuns(){choosingRun=false;ck('runs').style.display='none'}
+function startRun(len){closeRuns();leaveEndless();srLen=len;srun=true;srT=0;n=0;lastN=-1;won=false;load();cd=3;cdLast=0;started=true;ck('title').style.display='none';ck('pick').open=false;srLabel()}
+function finishRun(){srun=false;const old=srBest[srLen],rec=old===undefined||srT<old;if(rec){srBest[srLen]=+srT.toFixed(2);try{LS.s('malang-sr',JSON.stringify(srBest))}catch(e){}}note=`⏱ ${fmt(srT)}${rec?' 🏆 신기록!':`\n🏆 최고 기록 ${fmt(old)}`}`;noteT=9;srLabel()}
 function die(force){if(!dead){if(!force&&pinv>0)return;if(!force&&shield&&Math.random()<.25){pinv=1;beep(1000,1500,.25);return}
  if(!force&&B&&B.life>1){B.life--;pinv=1.5;note=`앗! 목숨이 ${B.life}개 남았어요`;noteT=1.5;beep(500,200,.3);return}
  beep(600,60,.5);dead=AB().rez||.7;if(!endless)deaths++;hud()}}
 const hit=(x,y,w,h)=>p.x<x+w&&p.x+16>x&&p.y<y+h&&p.y+18>y;
 function step(dt){
- if(won||picking||help.open||cfg.open||ck('shop').open||ck('cloth').open||ck('pick').open||!started)return;
+ if(won||picking||choosingRun||help.open||cfg.open||ck('shop').open||ck('cloth').open||ck('pick').open||!started)return;
  if(cd>0){const c=Math.ceil(cd);if(c!=cdLast){cdLast=c;beep(c>1?500:700,c>1?500:700,.12)}cd-=dt;if(cd<=0){goT=.7;beep(900,1500,.25)}return}goT=Math.max(0,goT-dt);
  if(dead){dead-=dt;if(dead<=0){if(E){if(!E.over){E.over=1;endOver()}}else load()}return}
  bt-=dt;for(const [x,y,m] of rooms[n].pads)if(p.vy==0&&hit(x,y-4,16,6)){if(bt<=0||bm!=m)beep(m>1?500:300,m>1?1100:120,.2);bm=m;bt=3}
@@ -398,7 +409,7 @@ function step(dt){
  if(p.y>480)die(1);
  const q=rooms[n];
  if(q.run&&!door.moved&&(q.mir?p.x<door.x+50:p.x>door.x-50)&&p.y<(q.ry||300)){door={x:q.run[0],y:q.run[1],moved:1,fooled:door.fooled}}
- if(!dead&&!B&&hit(door.x,door.y-30,20,30)){if(q.x==4&&!door.fooled){const og=(R.gems||[]).map(g=>({...g})),i=n,m=mirror(q);load();swapped=[i,rooms[i]];rooms[i]=m;R={s:m.s,f:m.f.map(a=>({a,fall:0,v:0})),k:m.k,t:m.t.map(o=>({...o,on:0,v:0,cy:o.y}))};door={x:m.d[0],y:m.d[1],moved:0,fooled:1};p.x=(m.w||360)-36;p.face=-1;R.gems=og.map(g=>g.got?g:{...g,x:(m.w||360)-g.x});beep(900,200,.3)}else if(clearBonus(),done.add(n),save(),n<rooms.length-1){best=Math.max(best,n+1);n++;load()}else{won=true;hud()}}
+ if(!dead&&!B&&hit(door.x,door.y-30,20,30)){if(q.x==4&&!door.fooled){const og=(R.gems||[]).map(g=>({...g})),i=n,m=mirror(q);load();swapped=[i,rooms[i]];rooms[i]=m;R={s:m.s,f:m.f.map(a=>({a,fall:0,v:0})),k:m.k,t:m.t.map(o=>({...o,on:0,v:0,cy:o.y}))};door={x:m.d[0],y:m.d[1],moved:0,fooled:1};p.x=(m.w||360)-36;p.face=-1;R.gems=og.map(g=>g.got?g:{...g,x:(m.w||360)-g.x});beep(900,200,.3)}else if(clearBonus(),done.add(n),save(),n<lastRoom()){best=Math.max(best,n+1);n++;load()}else{won=true;hud()}}
 }
 function box(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
 function spikes(x,y,w,dir){g.fillStyle='#f4f1ff';for(let i=0;i<w-5;i+=14){g.beginPath();g.moveTo(x+i,y);g.lineTo(x+i+7,y+17*dir);g.lineTo(x+i+14,y);g.fill()}}
@@ -579,7 +590,7 @@ function draw(dt=1/60){
  g.restore();
  g.font='15px Jua,sans-serif';g.fillStyle='#fff';
 
- if(srun&&!won){g.textAlign='left';g.fillText(`⚡ ${fmt(srT)} · ${n+1}/${rooms.length}`+(srBest!==undefined?`  🏆 ${fmt(srBest)}`:''),8,36)}
+ if(srun&&!won){g.textAlign='left';g.fillText(`⚡ ${fmt(srT)} · ${n+1}/${srLen}`+(srBest[srLen]!==undefined?`  🏆 ${fmt(srBest[srLen])}`:''),8,36)}
  if(E){g.textAlign='center';g.fillStyle='#fff';g.font='20px Jua,sans-serif';g.fillText(`📏 ${E.dist}m  ·  ⏱ ${E.t.toFixed(1)}초  ·  LV ${E.lvl}`,VW/2,24)}
  if(cd>0||goT>0){g.textAlign='center';g.lineWidth=7;g.strokeStyle='#17112e';g.fillStyle=cd>0?'#fff':'#ffd45c';g.font=(cd>0?'130px':'80px')+' Jua,sans-serif';const t=cd>0?String(Math.ceil(cd)):'GO!';g.strokeText(t,VW/2,VH*.45);g.fillText(t,VW/2,VH*.45)}
  if((R.gems||[]).length&&!won&&!E){g.textAlign='right';g.fillStyle=R.gems.every(x=>x.got)?'#ffd45c':'#5be7ff';g.font='16px Jua,sans-serif';g.fillText(`💎 ${R.gems.filter(x=>x.got).length}/${R.gems.length}`,VW-8,18);g.textAlign='center'}
@@ -717,7 +728,7 @@ const mkBoss=base=>{const l=LEVELS[bossLevel],c={...base,...l,hp:base.hp[bossLev
 const newBoss=c=>({life:c.life,x:150,d:1,hp:c.hp,c,y:340,vy:0,inv:0,at:1.5,fb:3,k:0,dying:0,ht:2,lt:c.laser||0,lz:null,list:[],fire:[]});
 function bossStep(dt){
  const b=B,c=b.c,side=sideRoom();
- if(b.dying){b.dying+=dt;if(b.dying>1.2){clearBonus();done.add(n);save();if(n<rooms.length-1){best=Math.max(best,n+1);n++;load()}else{won=true;hud()}}return}
+ if(b.dying){b.dying+=dt;if(b.dying>1.2){clearBonus();done.add(n);save();if(n<lastRoom()){best=Math.max(best,n+1);n++;load()}else{won=true;hud()}}return}
  const rage=(c.hp-b.hp)*c.rage;b.inv=Math.max(0,b.inv-dt);
  b.x+=b.d*(70*c.spd+rage*18)*c.fast*dt;if(b.x<20-side){b.x=20-side;b.d=1}if(b.x>284+side){b.x=284+side;b.d=-1}
  if(c.hop){b.ht-=dt;if(b.ht<=0&&b.y>=340){b.vy=-560;b.ht=Math.max(1.4,3-rage*.2)*c.gap}b.vy+=1400*dt;b.y+=b.vy*dt;if(b.y>340){b.y=340;b.vy=0}}
@@ -896,18 +907,18 @@ function bgmTick(){if(!ac||ac.state!='running'||!ck('bgm').checked)return;const 
  while(bgT<ac.currentTime+.35){const k=bgS%32;tone(m.mel[k],bgT,sp*.9,'square',.022);tone(m.bass[k],bgT,sp*1.8,'triangle',.07);bgT+=sp;bgS++}}
 setInterval(bgmTick,100);
 ck('bgm').onchange=()=>{wake();apply()};
-ck('srun').onclick=startRun;ck('endbtn').onclick=startEndless;ck('again').onclick=()=>{ck('over').style.display='none';lastN=-1;resetEnd();load();cd=3;cdLast=0};ck('oexit').onclick=()=>{leaveEndless();showTitle()};ck('srbtn').onclick=()=>{if(srun){srun=false;srLabel()}else startRun()};srLabel();
+ck('srun').onclick=chooseRun;ck('runcancel').onclick=closeRuns;ck('endbtn').onclick=startEndless;ck('again').onclick=()=>{ck('over').style.display='none';lastN=-1;resetEnd();load();cd=3;cdLast=0};ck('oexit').onclick=()=>{leaveEndless();showTitle()};ck('srbtn').onclick=()=>{if(srun){srun=false;srLabel()}else chooseRun()};srLabel();
 ck('winagain').onclick=endWin;ck('winpick').onclick=()=>{ck('pick').open=true};ck('winhome').onclick=()=>{endWin();showTitle()};
 ck('cont').onclick=()=>{started=true;ck('title').style.display='none'};
 let sure=0;
 ck('fresh').onclick=()=>{if(!sure){sure=1;ck('fresh').textContent='⚠ 정말요? 한 번 더 누르면 전부 지워져요';setTimeout(()=>{sure=0;ck('fresh').textContent='🔄 리셋하기 (처음부터)'},4000);return}
- times={};gemBest={};srun=false;srBest=undefined;try{LS.r('malang-sr')}catch(e){}srLabel();lastN=-1;done=new Set();spent=0;own=[0];skin=0;cown=[0];cloth=0;gown=[];glass=-1;shoes=0;bgOwn=[0];bgSel=0;bonus=0;used=[];best=0;n=0;deaths=0;won=false;
+ times={};gemBest={};srun=false;srBest={};try{LS.r('malang-sr')}catch(e){}srLabel();lastN=-1;done=new Set();spent=0;own=[0];skin=0;cown=[0];cloth=0;gown=[];glass=-1;shoes=0;bgOwn=[0];bgSel=0;bonus=0;used=[];best=0;n=0;deaths=0;won=false;
  try{LS.r('malang');LS.r('malang-best');LS.r('malang-times');LS.r('malang-gems');LS.r('malang-endless2');LS.r('malang-boss')}catch(e){}
  bossDone={};load();save();started=true;ck('title').style.display='none';sure=0};
 sel.onchange=()=>{n=+sel.value;won=false;load();sel.blur()};
 // 글자 키는 e.code로 확인해서 한글 입력 상태에서도 동작 (A 왼쪽, D 오른쪽, S·F·W 점프)
 const map={ArrowLeft:'l',ArrowRight:'r',KeyA:'l',KeyD:'r'},JUMPS=['Space','ArrowUp','KeyS','KeyF','KeyW'];
-onkeydown=e=>{if(e.target.id=='code'||e.metaKey||e.ctrlKey||e.altKey)return;if(picking&&started&&/^(Digit|Numpad)[123]$/.test(e.code))pickLevel(e.code.slice(-1)-1);else if(map[e.code])keys[map[e.code]]=1;else if(JUMPS.includes(e.code)&&!e.repeat){e.preventDefault();jump()}};
+onkeydown=e=>{if(e.target.id=='code'||e.metaKey||e.ctrlKey||e.altKey)return;if(picking&&started&&!choosingRun&&/^(Digit|Numpad)[123]$/.test(e.code))pickLevel(e.code.slice(-1)-1);else if(map[e.code])keys[map[e.code]]=1;else if(JUMPS.includes(e.code)&&!e.repeat){e.preventDefault();jump()}};
 onkeyup=e=>{if(e.code=='Space')e.preventDefault();if(map[e.code])keys[map[e.code]]=0};
 onblur=()=>{keys.l=keys.r=0};
 let last=0;
