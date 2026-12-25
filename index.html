@@ -49,7 +49,7 @@ nav button,#joy-pad{pointer-events:auto}
 </head>
 <body>
 <div><select id="s" aria-label="방 고르기" style="display:none;font:18px Jua,sans-serif;padding:4px 8px;border-radius:8px"></select> <details id="pick"><summary>스테이지</summary><p><small style="display:block;margin-bottom:6px;line-height:1.8"><b style="color:#2f9e44">■ 1~10 쉬움</b> <b style="color:#1c7ed6">■ 11~40 보통</b> <b style="color:#f08c00">■ 41~70 어려움</b> <b style="color:#e03131">■ 71~100 매우매우 어려움</b> <b style="color:#7048e8">■ 👹 보스 (10, 40, 70, 100)</b></small><span id="grid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px"></span><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details> <span id="h" aria-live="polite"></span>
-<details id="help"><summary>설명</summary><p>노란 문에 닿으면 다음 방이에요.<br>◀ ▶ 이동, 점프<br><b>2단 점프</b>: 점프를 누르고, 공중에서 한 번 더 누르기. 가장 높이 올라갔을 때 누르면 제일 높이 가요.<br>키보드: 방향키, 스페이스<br>또는 A 왼쪽, D 오른쪽, S·F·W 점프<br>흰 가시에 닿거나 떨어지면 그 방 처음부터.<br>숨은 가시, 가짜 바닥, 도망가는 문 조심!<br>뒤로 갈수록 어려워져요.<br>바닥 버튼: 밟으면 3초 동안 빨라지거나 느려져요. 색이 똑같아서 밟아 봐야 알아요.<br>깜빡이는 발판은 흐려지면 사라지고, 바람은 위로 띄워요.<br>노란 판은 스프링, 톱니는 닿으면 안 돼요.<br>설명을 열면 게임이 멈춰요.<br><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details>
+<details id="help"><summary>설명</summary><p>노란 문에 닿으면 다음 방이에요.<br>◀ ▶ 이동, 점프<br><b>2단 점프</b>: 점프를 누르고, 공중에서 한 번 더 누르기. 가장 높이 올라갔을 때 누르면 제일 높이 가요.<br>키보드: 방향키, 스페이스<br>또는 A 왼쪽, D 오른쪽, S·F·W 점프<br>흰 가시에 닿거나 떨어지면 그 방 처음부터.<br>보스전은 목숨이 2개예요. 한 번 맞아도 괜찮아요.<br>숨은 가시, 가짜 바닥, 도망가는 문 조심!<br>뒤로 갈수록 어려워져요.<br>바닥 버튼: 밟으면 3초 동안 빨라지거나 느려져요. 색이 똑같아서 밟아 봐야 알아요.<br>깜빡이는 발판은 흐려지면 사라지고, 바람은 위로 띄워요.<br>노란 판은 스프링, 톱니는 닿으면 안 돼요.<br>설명을 열면 게임이 멈춰요.<br><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details>
 <details id="set"><summary>게임설정</summary><p><input type="checkbox" id="spd" hidden><label><input type="checkbox" id="bgm"> 배경음악</label><br><label><input type="checkbox" id="joy"> 조이스틱 사용 (끄면 버튼)</label><br><label><input type="checkbox" id="snd"> 소리</label><br><label><input type="checkbox" id="slow"> 느리게 하기</label><br><label><input type="checkbox" id="big"> 큰 버튼</label><br><label><input type="checkbox" id="gemar"> 다이아 위치 표시 (화살표)</label><br><label><input type="checkbox" id="noclr"> 클리어 글씨 안 나오기</label><br><button id="reset" style="height:48px;width:100%">1번 방부터 다시</button><br><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details>
 <details id="shop"><summary>캐릭터</summary><p><b id="coin"></b> (방 하나 처음 깨면 2코인, 다이아를 다 먹고 깨면 2코인 더)<span id="items"></span><br><input id="code" placeholder="비밀 코드" aria-label="비밀 코드" autocomplete="off" style="width:100%;box-sizing:border-box;font:18px Jua,sans-serif;margin-top:10px;padding:8px;user-select:text;-webkit-user-select:text"><button id="ok" style="height:44px;width:100%;margin-top:6px;font-size:18px">확인</button><span id="res" aria-live="polite"></span><br><br><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details>
 <details id="cloth"><summary>옷</summary><p><b id="coin2"></b><span id="items2"></span><br><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details>
@@ -330,7 +330,9 @@ const fmt=t=>`${t/60|0}:${(t%60).toFixed(2).padStart(5,'0')}`;
 function srLabel(){ck('srbtn').textContent=srun?'⚡ 포기':'⚡ 스피드런';ck('srbest').textContent=srBest!==undefined?`⚡ 스피드런 최고 기록 ${fmt(srBest)}`:''}
 function startRun(){leaveEndless();srun=true;srT=0;n=0;lastN=-1;won=false;load();cd=3;cdLast=0;started=true;ck('title').style.display='none';ck('pick').open=false;srLabel()}
 function finishRun(){srun=false;const rec=srBest===undefined||srT<srBest;if(rec){srBest=+srT.toFixed(2);try{LS.s('malang-sr',srBest)}catch(e){}}note=`⚡ 완주! ${fmt(srT)}${rec?' 🏆 신기록!':''}`;noteT=9;srLabel()}
-function die(force){if(!dead){if(!force&&pinv>0)return;if(!force&&shield&&Math.random()<.25){pinv=1;beep(1000,1500,.25);return}beep(600,60,.5);dead=AB().rez||.7;if(!endless)deaths++;hud()}}
+function die(force){if(!dead){if(!force&&pinv>0)return;if(!force&&shield&&Math.random()<.25){pinv=1;beep(1000,1500,.25);return}
+ if(!force&&B&&B.life>1){B.life--;pinv=1.5;note='앗! 목숨이 하나 남았어요';noteT=1.5;beep(500,200,.3);return}
+ beep(600,60,.5);dead=AB().rez||.7;if(!endless)deaths++;hud()}}
 const hit=(x,y,w,h)=>p.x<x+w&&p.x+16>x&&p.y<y+h&&p.y+18>y;
 function step(dt){
  if(won||help.open||cfg.open||ck('shop').open||ck('cloth').open||ck('pick').open||!started)return;
@@ -504,6 +506,7 @@ function draw(dt=1/60){
   const stretch=grounded?-.24*(p.landingFx/.16)**2:Math.max(0,Math.min(.3,-p.vy/1430));
   p.landingFx=Math.max(0,p.landingFx-dt);
   g.save();g.translate(p.x+8,p.y+18);g.scale(1-stretch*.5,1+stretch);g.translate(-p.x-8,-p.y-18);
+  if(B&&pinv>0&&(clk*14|0)%2)g.globalAlpha=.35;
   const K=SKINS[skin]||SKINS[0];if(K[3]=='hero')heroBack();g.fillStyle=K[2]=='rainbow'?`hsl(${performance.now()/8%360},90%,62%)`:K[2];g.beginPath();g.roundRect(p.x,p.y,16,18,[8,8,4,4]);g.fill();
   const Gl=GLASSES[glass];
   if(Gl){const f=p.face*3,a=p.x+8+f-4,b=p.x+8+f+5,y=p.y+8.5;g.lineWidth=1.5;g.strokeStyle='#111';
@@ -538,7 +541,8 @@ function draw(dt=1/60){
  if((R.gems||[]).length&&!won&&!E){g.textAlign='right';g.fillStyle=R.gems.every(x=>x.got)?'#ffd45c':'#5be7ff';g.font='16px Jua,sans-serif';g.fillText(`💎 ${R.gems.filter(x=>x.got).length}/${R.gems.length}`,VW-8,18);g.textAlign='center'}
  for(const c of conf){g.fillStyle=c.c;g.fillRect(c.x,c.y,5,5)}
  g.textAlign='center';
- if(B){g.fillStyle='#fff';g.font='20px Jua,sans-serif';g.textAlign='center';g.fillText('👹 '+'❤'.repeat(Math.max(0,B.hp))+'🖤'.repeat(B.c.hp-Math.max(0,B.hp)),VW/2,30)}
+ if(B){g.fillStyle='#fff';g.font='20px Jua,sans-serif';g.textAlign='center';g.fillText('👹 '+'❤'.repeat(Math.max(0,B.hp))+'🖤'.repeat(B.c.hp-Math.max(0,B.hp)),VW/2,30);
+  g.font='16px Jua,sans-serif';g.textAlign='left';g.fillText('나 '+'🧡'.repeat(dead?0:B.life)+'🖤'.repeat(dead?2:2-B.life),8,30);g.textAlign='center'}
  if(/dark/.test(rooms[n].gm)&&!won){const x=p.x+8-cam,y=p.y+9-camy,v=g.createRadialGradient(x,y,45,x,y,110);v.addColorStop(0,'rgba(8,4,20,0)');v.addColorStop(1,'rgba(8,4,20,.97)');box(0,0,VW,VH,v)}
  // 다이아 화살표: 화면 안이면 다이아 바로 위(맨 위쪽이면 아래), 화면 밖이면 가장자리에서 가리킴
  if(showGem&&!won&&!E)for(const ge of R.gems||[]){if(ge.got||!gemOn(ge))continue;const sx=ge.x-cam,sy=ge.y+7-camy,on=sx>=0&&sx<=VW&&sy>=0&&sy<=VH;
@@ -664,7 +668,7 @@ function startEndless(){srun=false;srLabel();resetEnd();if(!endless){endPrev=n;r
 const sideRoom=()=>Math.max(0,(VW-(rooms[n].w||360))/2);
 const floors=()=>{const W=rooms[n].w||360,more=Math.ceil(sideRoom()/26)*26;
  return R.s.map(a=>{const [x,y,w]=a,l=y>=400&&x==0?more:0,e=y>=400&&x+w==W?more:0;return l||e?[x-l,y,w+l+e]:a})};
-const mkBoss=c=>({x:150,d:1,hp:c.hp,c,y:340,vy:0,inv:0,at:1.5,fb:3,k:0,dying:0,ht:2,lt:c.laser||0,lz:null,list:[],fire:[]});
+const mkBoss=c=>({life:2,x:150,d:1,hp:c.hp,c,y:340,vy:0,inv:0,at:1.5,fb:3,k:0,dying:0,ht:2,lt:c.laser||0,lz:null,list:[],fire:[]});
 function bossStep(dt){
  const b=B,c=b.c,side=sideRoom();
  if(b.dying){b.dying+=dt;if(b.dying>1.2){clearBonus();done.add(n);save();if(n<rooms.length-1){best=Math.max(best,n+1);n++;load()}else{won=true;hud()}}return}
@@ -680,7 +684,9 @@ function bossStep(dt){
  for(const o of b.fire){o.x+=o.v*dt;if(hit(o.x,384,14,14))die()}
  b.fire=b.fire.filter(o=>o.x>-40-side&&o.x<400+side);
  if(!b.inv&&hit(b.x,b.y,56,48)){
-  if(p.vy>0&&p.y+18<=b.y+13){b.hp--;b.inv=1.4;p.vy=-420;p.j=1;beep(700,200,.2);if(b.hp<=0){b.dying=.01;b.list=[];b.fire=[];b.lz=null}}
+  // 보스가 공중에 있을 때는 몸 위쪽 절반에 부딪히면 머리를 맞힌 것으로 친다
+  const rel=p.vy-b.vy,feet=p.y+18-Math.max(0,rel)*dt;
+  if(b.y<340?p.y+9<=b.y+24||rel>0&&feet<=b.y+20:p.vy>0&&feet<=b.y+13){b.hp--;b.inv=1.4;p.vy=-420;p.j=1;beep(700,200,.2);if(b.hp<=0){b.dying=.01;b.list=[];b.fire=[];b.lz=null}}
   else die()}
 }
 let cpG=[],cd=0,goT=0,cdLast=0,cpX=0,conf=[],gemBest={};try{gemBest=JSON.parse(LS.g('malang-gems'))||{}}catch(e){}
