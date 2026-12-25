@@ -149,7 +149,7 @@ const GLASSES=[['동그란 안경',15,'round'],['선글라스',20,'sun'],['하�
 let gown=[],glass=-1,shoes=0,spun='',spinning=0;
 try{const v=JSON.parse(LS.g('malang-shop'));if(v&&v.gown){gown=v.gown;glass=v.glass;shoes=v.shoes|0}}catch(e){}
 // 배경: [이름, 가격, 위색, 아래색, 효과]
-const BACKS=[['밤하늘',0,'#2b2150','#e58fb0','stars'],['노을',15,'#ff7e5f','#feb47b','sun'],['숲',25,'#1b4332','#74c69d','forest'],['바다',30,'#0077b6','#90e0ef','sea'],['우주',50,'#05010f','#2a0a4a','space'],['눈 내리는 밤',60,'#0b132b','#3a506b','snow'],['사이버',90,'#0d0221','#541388','grid'],['무지개 하늘',120,'','','rainbow']];
+const BACKS=[['밤하늘',0,'#2b2150','#e58fb0','stars'],['노을',15,'#ff7e5f','#feb47b','sun'],['숲',25,'#287a7c','#b5e3a1','forest'],['바다',30,'#0077b6','#90e0ef','sea'],['우주',50,'#05010f','#2a0a4a','space'],['눈 내리는 밤',60,'#0b132b','#3a506b','snow'],['사이버',90,'#0d0221','#541388','grid'],['무지개 하늘',120,'','','rainbow']];
 let bgOwn=[0],bgSel=0,growT=0; // growT: 숲 나무가 자라기 시작한 뒤 지난 시간
 try{const v=JSON.parse(LS.g('malang-shop'));if(v&&v.bgOwn){bgOwn=v.bgOwn;bgSel=v.bgSel|0}}catch(e){}
 const wrap=(value,period)=>((value%period)+period)%period;
@@ -168,19 +168,20 @@ const BACK_LAYERS={
   drawClouds(t,cam,lift,'rgba(255,228,201,.44)');
  },
  forest(t,cam,lift){
-  for(const [step,height,depth,speed,color,delay] of [
-   [44,.40,.26,.08,'#366c56',0],[94,.50,1,.22,'#184837',.35],
+  for(const [step,height,depth,speed,color,light,delay] of [
+   [60,.60,.26,.08,'#4f9a72','#62ad80',0],[122,.68,1,.22,'#14532d','#23733f',.35],
   ]){
    const base=VH+24+lift*depth,shift=wrap(cam*speed,step*5);
-   g.fillStyle=color;
    for(let i=-1;i*step<VW+step*6;i++){
     const kind=wrap(i*37,5),h=VH*height+(kind-2)*8,w=step*.66;
     const grow=Math.max(0,Math.min(1,(growT-delay-kind*.16)/1.5));
     const x=i*step-shift,y=base-h+(h+20)*(1-grow)**3;
-    g.beginPath();g.moveTo(x,y);g.lineTo(x+w*.55,y+h*.38);g.lineTo(x+w*.34,y+h*.38);
-    g.lineTo(x+w*.77,y+h*.66);g.lineTo(x+w*.49,y+h*.66);g.lineTo(x+w,y+h);
-    g.lineTo(x-w,y+h);g.lineTo(x-w*.49,y+h*.66);g.lineTo(x-w*.77,y+h*.66);
-    g.lineTo(x-w*.34,y+h*.38);g.lineTo(x-w*.55,y+h*.38);g.closePath();g.fill();
+    for(const [side,fill] of [[-w,color],[w,light]]){
+     g.fillStyle=fill;g.beginPath();g.moveTo(x,y);
+     g.lineTo(x+side*.55,y+h*.38);g.lineTo(x+side*.34,y+h*.38);
+     g.lineTo(x+side*.77,y+h*.66);g.lineTo(x+side*.49,y+h*.66);
+     g.lineTo(x+side,y+h);g.lineTo(x,y+h);g.closePath();g.fill();
+    }
    }
   }
   for(let i=0;i<3;i++){
