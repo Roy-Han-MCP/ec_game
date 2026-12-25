@@ -11,7 +11,7 @@ function doGet() {
   return reply({ ok: true, boards: boards(readRows(recordSheet())) });
 }
 
-// 게임이 기록을 올리거나 별명을 바꿀 때
+// 게임이 기록을 올리거나 없애거나 별명을 바꿀 때
 // 한 기기는 길이마다 가장 빠른 기록 하나만 남고, 별명은 늘 마지막에 정한 것으로 나온다
 function doPost(e) {
   let record;
@@ -28,6 +28,10 @@ function doPost(e) {
   try {
     const sheet = recordSheet();
     const rows = readRows(sheet);
+    if (record.remove) {
+      const removed = removeRows(sheet, rows, record);
+      return reply({ ok: true, removed, boards: boards(readRows(sheet)) });
+    }
     const name = record.name.trim();
     renameRows(sheet, rows, record.id, name);
     if (record.rename) return reply({ ok: true, boards: boards(readRows(sheet)) });
@@ -46,17 +50,31 @@ function doPost(e) {
 }
 
 function findProblem(record) {
-  if (!record || typeof record.name !== 'string' || !NAME_RULE.test(record.name) || !record.name.trim()) {
+  if (!record || typeof record.id !== 'string' || !/^[a-z0-9]{8,40}$/.test(record.id)) return '기기 번호가 이상해요';
+  if (!record.rename && !LENGTHS.includes(record.len)) return '없는 스피드런이에요';
+  if (record.remove) return '';
+  if (typeof record.name !== 'string' || !NAME_RULE.test(record.name) || !record.name.trim()) {
     return '별명은 한글, 영어, 숫자로 8글자까지예요';
   }
-  if (typeof record.id !== 'string' || !/^[a-z0-9]{8,40}$/.test(record.id)) return '기기 번호가 이상해요';
   if (record.rename) return '';
-  if (!LENGTHS.includes(record.len)) return '없는 스피드런이에요';
   // 방 하나에 1초도 안 걸리는 기록은 받지 않는다
   if (typeof record.sec !== 'number' || !(record.sec >= record.len && record.sec < 36000)) {
     return '올릴 수 없는 시간이에요';
   }
   return '';
+}
+
+// 같은 기기가 같은 길이로 올린 기록만 지운다. 줄 번호가 밀리지 않게 아래부터 지운다
+function removeRows(sheet, rows, record) {
+  let removed = 0;
+  for (let i = rows.length - 1; i >= 0; i--) {
+    if (rows[i].id === record.id && rows[i].len === record.len) {
+      sheet.deleteRow(i + 2);
+      removed++;
+    }
+  }
+  SpreadsheetApp.flush();
+  return removed;
 }
 
 function renameRows(sheet, rows, id, name) {
@@ -83,11 +101,14 @@ function readRows(sheet) {
   }));
 }
 
+// 별명이 같으면 가장 빠른 기록 하나만 보여 준다
 function boards(rows) {
   const result = {};
   for (const len of LENGTHS) {
     result[len] = rows.filter(r => r.len === len && r.sec > 0)
-      .sort((a, b) => a.sec - b.sec).slice(0, TOP)
+      .sort((a, b) => a.sec - b.sec)
+      .filter((r, i, all) => all.findIndex(o => o.name === r.name) === i)
+      .slice(0, TOP)
       .map(r => ({ name: r.name, sec: r.sec }));
   }
   return result;

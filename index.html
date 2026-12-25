@@ -64,6 +64,7 @@ nav button,#joy-pad{pointer-events:auto}
 #naming button,#ranks button{flex:none;height:52px;font-size:20px}
 #ranktabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:min(92vw,460px)}
 #ranktabs button{height:40px;font-size:17px;padding:0}
+#rankbtns{display:flex;gap:8px;width:min(92vw,460px)}#rankbtns button{flex:1;padding:0 4px;font-size:18px}
 #ranklist{width:min(92vw,460px);height:min(56vh,480px);overflow:auto;margin:0;padding:8px 14px;box-sizing:border-box;list-style:none;border-radius:12px;background:#2b2150;font-size:19px;line-height:1.7}
 #ranklist li{display:flex;gap:10px}#ranklist li span{flex:1;text-align:left}
 #ranklist li.me{color:#ffd45c}
@@ -88,8 +89,8 @@ nav button,#joy-pad{pointer-events:auto}
 <nav><div id="joy-pad" aria-label="조이스틱"><i></i></div><button id="l">◀</button><button id="r">▶</button><button id="j">점프</button></nav>
 <div id="lvl" style="display:none"><b id="lvlname"></b><div id="lvlbtns"></div></div>
 <div id="runs" style="display:none"><h1>⚡ 몇 번 방까지 달릴까요?</h1><div id="runbtns"></div><button id="runcancel" style="background:#495057;width:min(90vw,400px)">취소</button></div>
-<div id="naming" style="display:none"><h1>😀 별명을 정해요</h1><p>한글, 영어, 숫자로 8글자까지예요.<br>진짜 이름이나 전화번호는 쓰지 마세요.</p><form id="nameform"><input id="nick" maxlength="8" autocomplete="off" placeholder="별명"><button style="background:#2f9e44">정하기</button><button type="button" id="namelater" style="background:#495057">나중에</button></form></div>
-<div id="ranks" style="display:none"><h1>🏆 모두의 기록</h1><div id="ranktabs"></div><ol id="ranklist"></ol><button id="rankclose" style="background:#495057;width:min(92vw,460px)">닫기</button></div>
+<div id="naming" style="display:none"><h1>😀 별명을 정해요</h1><p>한글, 영어, 숫자로 8글자까지예요.<br>진짜 이름이나 전화번호는 쓰지 마세요.</p><form id="nameform"><input id="nick" maxlength="8" autocomplete="off" placeholder="별명"><button style="background:#2f9e44">확인</button><button type="button" id="namelater" style="background:#495057">나중에</button></form></div>
+<div id="ranks" style="display:none"><h1>🏆 모두의 기록</h1><div id="ranktabs"></div><ol id="ranklist"></ol><div id="rankbtns"><button id="rankdel" style="background:#c92a2a"></button><button id="rankclose" style="background:#495057">닫기</button></div></div>
 <div id="win" style="display:none"><div><h1>🎉 축하해요! 🎉</h1><p id="wininfo"></p><button id="winsend" style="display:none;width:100%;margin-bottom:10px;background:#b8860b">🏆 모두의 기록에 올리기</button><div id="winbtns"><button id="winagain" style="background:#2f9e44">🔁 처음부터</button><button id="winpick" style="background:#1c7ed6">🗺 스테이지</button><button id="winhome" style="background:#495057">🏠 홈으로</button></div></div></div>
 <div id="over" style="display:none"><h1>💀 게임 오버</h1><p id="oinfo"></p><button id="again">🔁 다시 하기</button><button id="oexit" style="background:#495057">🏠 나가기</button></div>
 <div id="title" style="display:none"><h1>속지 마 말랑이</h1><p id="tinfo"></p><button id="cont">▶ 이어서 하기</button><button id="srun" style="background:#c2255c">⚡ 스피드런 시작</button><button id="endbtn" style="background:#5f3dc4">♾ 무한모드</button><small id="endbest"></small><button id="rankbtn" style="background:#b8860b">🏆 모두의 기록</button><button id="namebtn"></button><button id="fresh">🔄 리셋하기 (처음부터)</button><small>처음부터 하면 코인, 캐릭터, 옷, 기록이 모두 사라져요</small></div>
@@ -386,18 +387,25 @@ function askName(next){afterName=next||null;ck('nick').value=nick;ck('naming').s
 function closeName(){ck('naming').style.display='none';ck('nick').blur();nameLabel()}
 function nameLabel(){ck('namebtn').textContent=nick?`😀 ${nick} · 별명 바꾸기`:'😀 별명 정하기'}
 function deviceId(){let id=LS.g('malang-id');if(!id){id=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');LS.s('malang-id',id)}return id}
-async function callRanks(options){const res=await fetch(rankUrl,{...options,signal:AbortSignal.timeout(20000)});if(!res.ok)throw new Error(`순위 서버 응답 ${res.status}`);const data=await res.json();if(!data.ok)throw new Error(data.error);boards=data.boards}
-function drawRanks(message){const tabs=ck('ranktabs'),list=ck('ranklist');tabs.innerHTML='';list.innerHTML='';
+async function callRanks(options){const res=await fetch(rankUrl,{...options,signal:AbortSignal.timeout(20000)});if(!res.ok)throw new Error(`순위 서버 응답 ${res.status}`);const data=await res.json();if(!data.ok)throw new Error(data.error);boards=data.boards;return data}
+function drawRanks(message){const tabs=ck('ranktabs'),list=ck('ranklist');tabs.innerHTML='';list.innerHTML='';delSure=false;ck('rankdel').disabled=!boards;ck('rankdel').textContent=`🗑 내 ${rankLen}번 기록 없애기`;
  for(const k of RUNS){const b=document.createElement('button');b.textContent=k;b.style.background=k==rankLen?'#b8860b':'#495057';b.onclick=()=>{rankLen=k;drawRanks(boards?'':message)};tabs.append(b)}
  const rows=boards&&!message?boards[rankLen]:[];if(!rows.length){list.textContent=message||'아직 기록이 없어요. 1등이 되어 봐요!';return}
  rows.forEach((o,i)=>{const li=document.createElement('li'),name=document.createElement('span'),place=document.createElement('b'),time=document.createElement('b');
   place.textContent=['🥇','🥈','🥉'][i]||`${i+1}등`;name.textContent=o.name;time.textContent=fmt(o.sec);if(o.name==nick&&o.sec==srBest[rankLen])li.className='me';li.append(place,name,time);list.append(li)})}
-// 별명을 바꾸면 이 기기가 올린 기록의 별명도 바꾼다. 실패하면 다음에 다시 보낸다
-async function syncName(){if(!LS.g('malang-rename'))return;const name=nick;try{await callRanks({method:'POST',body:JSON.stringify({rename:true,name,id:deviceId()})});if(name==nick)LS.r('malang-rename')}catch(e){console.warn('순위 별명 바꾸기 실패',e)}}
+// 순위에 나오는 별명(malang-ranked)이 지금 별명과 다르면 이 기기가 올린 기록의 별명을 모두 바꾼다. 실패하면 다음에 다시 보낸다
+async function syncName(){if(!nick||!LS.g('malang-id')||LS.g('malang-ranked')==nick)return;const name=nick;try{await callRanks({method:'POST',body:JSON.stringify({rename:true,name,id:deviceId()})});LS.s('malang-ranked',name)}catch(e){console.warn('순위 별명 바꾸기 실패',e)}}
+// 이 기기가 올린 기록 중 지금 보고 있는 길이의 것만 없앤다. 두 번 눌러야 지워진다
+let delSure=false;
+async function removeRun(){const b=ck('rankdel');if(!LS.g('malang-id')){b.textContent='올린 기록이 없어요';return}
+ if(!delSure){delSure=true;b.textContent='⚠ 정말요? 한 번 더';return}
+ b.disabled=true;b.textContent='없애는 중…';
+ try{const data=await callRanks({method:'POST',body:JSON.stringify({remove:true,len:rankLen,id:deviceId()})});drawRanks();b.textContent=data.removed?'✓ 없앴어요':'올린 기록이 없어요'}
+ catch(e){console.warn('기록 없애기 실패',e);delSure=false;b.disabled=false;b.textContent='⚠ 못 없앴어요. 다시 누르기'}}
 async function openRanks(len){rankLen=len;boards=null;ck('ranks').style.display='flex';drawRanks('불러오는 중…');
  try{await syncName();await callRanks();drawRanks()}catch(e){console.warn('순위 불러오기 실패',e);drawRanks('기록을 불러오지 못했어요. 인터넷을 확인하고 다시 열어 주세요.')}}
-async function sendRun(){if(!nick){askName(sendRun);return}const b=ck('winsend');b.disabled=true;b.textContent='올리는 중…';
- try{await callRanks({method:'POST',body:JSON.stringify({name:nick,len:srLen,sec:+srT.toFixed(2),id:deviceId()})});LS.r('malang-rename');b.textContent='✓ 올렸어요';rankLen=srLen;ck('ranks').style.display='flex';drawRanks()}
+async function sendRun(){if(!nick){askName(sendRun);return}const b=ck('winsend'),name=nick;b.disabled=true;b.textContent='올리는 중…';
+ try{await callRanks({method:'POST',body:JSON.stringify({name,len:srLen,sec:+srT.toFixed(2),id:deviceId()})});LS.s('malang-ranked',name);b.textContent='✓ 올렸어요';rankLen=srLen;ck('ranks').style.display='flex';drawRanks()}
  catch(e){console.warn('기록 올리기 실패',e);b.disabled=false;b.textContent='⚠ 못 올렸어요. 다시 누르기'}}
 function chooseRun(){choosingRun=true;const box=ck('runbtns');box.innerHTML='';RUNS.forEach(k=>{const b=document.createElement('button');b.style.background=k<=10?'#2f9e44':k<=40?'#1c7ed6':k<=70?'#e67700':'#e03131';
   b.innerHTML=`${k}번 방까지<small>${srBest[k]!==undefined?`🏆 ${fmt(srBest[k])}`:'기록 없음'}</small>`;b.onclick=()=>startRun(k);box.append(b)});ck('runs').style.display='flex'}
@@ -948,9 +956,9 @@ ck('srun').onclick=chooseRun;ck('runcancel').onclick=closeRuns;ck('endbtn').oncl
 ck('winagain').onclick=endWin;ck('winpick').onclick=()=>{ck('pick').open=true};ck('winhome').onclick=()=>{endWin();showTitle()};
 ck('cont').onclick=()=>{started=true;ck('title').style.display='none'};
 ck('namebtn').onclick=()=>askName();ck('namelater').onclick=()=>{afterName=null;closeName()};
-ck('nameform').onsubmit=e=>{e.preventDefault();const t=cleanName(ck('nick').value);if(!t){ck('nick').value='';ck('nick').placeholder='별명을 써 주세요';return}if(t!=nick&&LS.g('malang-id'))LS.s('malang-rename','1');nick=t;LS.s('malang-name',nick);const next=afterName;afterName=null;closeName();if(next)next();else syncName()};
+ck('nameform').onsubmit=e=>{e.preventDefault();const t=cleanName(ck('nick').value);if(!t){ck('nick').value='';ck('nick').placeholder='별명을 써 주세요';return}nick=t;LS.s('malang-name',nick);const next=afterName;afterName=null;closeName();if(next)next();else syncName()};
 syncName();
-ck('rankbtn').onclick=()=>openRanks(rankLen);ck('rankclose').onclick=()=>{ck('ranks').style.display='none'};ck('winsend').onclick=sendRun;
+ck('rankbtn').onclick=()=>openRanks(rankLen);ck('rankclose').onclick=()=>{ck('ranks').style.display='none'};ck('winsend').onclick=sendRun;ck('rankdel').onclick=removeRun;
 let sure=0;
 ck('fresh').onclick=()=>{if(!sure){sure=1;ck('fresh').textContent='⚠ 정말요? 한 번 더 누르면 전부 지워져요';setTimeout(()=>{sure=0;ck('fresh').textContent='🔄 리셋하기 (처음부터)'},4000);return}
  times={};gemBest={};srun=false;srBest={};try{LS.r('malang-sr')}catch(e){}srLabel();lastN=-1;done=new Set();spent=0;own=[0];skin=0;cown=[0];cloth=0;gown=[];glass=-1;shoes=0;bgOwn=[0];bgSel=0;bonus=0;used=[];best=0;n=0;deaths=0;won=false;
