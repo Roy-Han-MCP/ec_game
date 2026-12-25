@@ -67,10 +67,11 @@ const cv=document.getElementById('c'),g=cv.getContext('2d'),help=document.getEle
 let VW,VH;
 let PORT=true;
 function fit(){let hh=60;try{hh=document.querySelector('body>div').offsetHeight+16}catch(e){}
- const cw=innerWidth,ch=Math.max(200,innerHeight-hh);PORT=innerWidth<=innerHeight;
+ // innerWidth는 휴대폰에서 캔버스가 넘치면 같이 커져서 화면이 밀리므로 body 크기를 쓴다
+ const bw=document.body.clientWidth,bh=document.body.clientHeight,cw=bw,ch=Math.max(200,bh-hh);PORT=bw<=bh;
  if(PORT){VW=360;VH=Math.max(480,Math.min(760,Math.round(360*ch/cw)))}else{VH=360;VW=Math.max(480,Math.min(960,Math.round(360*cw/ch)))}
  cv.width=VW*2;cv.height=VH*2;g.setTransform(2,0,0,2,0,0);cv.style.width=cw+'px';cv.style.height=ch+'px'}
-addEventListener('resize',fit);fit();
+new ResizeObserver(fit).observe(document.body);fit();
 const keys={l:0,r:0};
 const rooms=[
  {s:[[0,400,130],[190,400,170]],k:[],t:[{type:'pop',x:240,y:400,at:205}],d:[320,400],msg:'문까지 가면 돼. 쉽지?'},
