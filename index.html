@@ -556,8 +556,10 @@ function draw(dt=1/60){
  const W=rooms[n].w||360,cam=W<VW?(W-VW)/2:Math.max(0,Math.min(p.x-VW*.35,W-VW));
  if(p.vy==0&&p.j==J0())p.groundY=p.y;
  // 점프 중에는 화면을 멈추고, 다른 높이에 올라서거나 떨어질 때와 화면 위로 벗어날 때만 따라간다
- const aim=Math.min(480-VH+(PORT?60:0),Math.max(p.groundY,p.y)-VH*.55);
+ // 위로 올라가는 방에서는 말랑이를 화면 아래쪽에 두어 위쪽을 더 보여 준다. 빨리 떨어져도 화면 밖으로 나가지 않게 한다
+ const low=480-VH+(PORT?60:0),up=rooms[n].d[1]<300,aim=Math.min(low,Math.max(p.groundY,p.y)-VH*(up?.82:.55));
  p.camy=Math.min(p.camy===undefined?aim:p.camy+(aim-p.camy)*(1-Math.exp(-8*dt)),p.y-30);
+ if(up)p.camy=Math.max(p.camy,Math.min(low,p.y+50-VH));
  const camy=p.camy;
  ck('win').style.display=won&&started&&!document.querySelector('details[open]')?'flex':'none';
  if(won){for(const c of conf){c.x+=c.vx*dt;c.y+=c.vy*dt}conf=conf.filter(c=>c.y<VH);if(conf.length<90&&Math.random()<dt*25)conf.push({x:Math.random()*VW,y:-10,vx:(Math.random()-.5)*90,vy:50+Math.random()*100,c:`hsl(${Math.random()*360},90%,60%)`})}
