@@ -340,11 +340,11 @@ function showLevels(){const c=rooms[n].boss,room=n;ck('lvlname').textContent=`${
   b.innerHTML=`${l.name}<small>내 목숨 ${l.life}<br>보스 체력 ${c.hp[k]}<br>${won1?'✓ 이겼어요':l.coin?`+${l.coin}코인`:'연습하기 좋아요'}</small>`;b.onclick=()=>pickLevel(k);box.append(b)})}
 function pickLevel(k){if(!picking)return;bossLevel=k;picking=false;load()}
 // 마지막 방을 깼을 때 나오는 축하 화면
-function showWin(){const gems=rooms.reduce((a,q)=>a+(q.gems||[]).length,0),got=rooms.reduce((a,q,i)=>a+Math.min(gemBest[i]|0,(q.gems||[]).length),0),all=done.size>=rooms.length;
- ck('wininfo').textContent=`${all?`👑 ${rooms.length}단계를 전부 깼어요!\n정말 대단한 말랑이예요!`:'👹 마지막 보스 마왕을 물리쳤어요!'}\n🚪 깬 방 ${done.size}/${rooms.length}   💎 다이아 ${got}/${gems}${noteT>0?'\n'+note:''}`;
+function showWin(run){const gems=rooms.reduce((a,q)=>a+(q.gems||[]).length,0),got=rooms.reduce((a,q,i)=>a+Math.min(gemBest[i]|0,(q.gems||[]).length),0),all=done.size>=rooms.length;
+ ck('wininfo').textContent=`${all?`👑 ${rooms.length}단계를 전부 깼어요!\n정말 대단한 말랑이예요!`:'👹 마지막 보스 마왕을 물리쳤어요!'}\n🚪 깬 방 ${done.size}/${rooms.length}   💎 다이아 ${got}/${gems}${run?'\n'+note:''}`;
  noteT=0;[523,659,784,1047,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,f,.18),i*170))}
 function endWin(){won=false;n=0;deaths=0;load()}
-function hud(){if(won){if(srun)finishRun();showWin()}if(!sel.length)rooms.forEach((_,i)=>sel.add(new Option(`${i+1}번 방`,i)));sel.value=n;for(let i=0;i<rooms.length&&!endless;i++)if(sel[i]){sel[i].disabled=false;sel[i].text=`${i+1}번 방${done.has(i)?' ✓':''}`}try{LS.s('malang-best',best)}catch(e){}document.getElementById('h').textContent=endless?'♾ 무한모드':won?`🎉 ${rooms.length}단계 클리어!`:`${n+1}/${rooms.length}번 방, 죽은 횟수 ${deaths}`;try{if(!endless)LS.s('malang',JSON.stringify(won?[0,0]:[n,deaths]))}catch(e){}}
+function hud(){if(won){const run=srun;if(run)finishRun();showWin(run)}if(!sel.length)rooms.forEach((_,i)=>sel.add(new Option(`${i+1}번 방`,i)));sel.value=n;for(let i=0;i<rooms.length&&!endless;i++)if(sel[i]){sel[i].disabled=false;sel[i].text=`${i+1}번 방${done.has(i)?' ✓':''}`}try{LS.s('malang-best',best)}catch(e){}document.getElementById('h').textContent=endless?'♾ 무한모드':won?`🎉 ${rooms.length}단계 클리어!`:`${n+1}/${rooms.length}번 방, 죽은 횟수 ${deaths}`;try{if(!endless)LS.s('malang',JSON.stringify(won?[0,0]:[n,deaths]))}catch(e){}}
 function jump(){
  if(cd>0||picking||won)return;
  if(!dead&&p.j>0){beep(p.j==J0()?440:660);p.vy=(p.j==J0()?-430:-360)*(AB().jump||1);p.j--;if(/single/.test(rooms[n].gm))p.j=0}
