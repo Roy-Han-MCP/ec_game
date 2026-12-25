@@ -130,6 +130,7 @@ function load(){
  const q=rooms[n];R={s:q.s,f:(q.f||[]).map(a=>({a,fall:0,v:0})),k:q.k,t:q.t.map(o=>({...o,on:0,v:0,cy:o.y}))};
  door={x:q.d[0],y:q.d[1],moved:0};wt=0;bt=0;clk=0;hist=[];shield=AB().hero?1:0;pinv=0;R.gems=(q.gems||[]).map((a,i)=>({x:a[0],y:a[1],hard:a[2],mid:a[3],got:cpX&&cpG[i]?1:0}));R.mon=(q.mon||[]).map(a=>({x0:a[0],amp:a[1],ph:a[2],sp:1.1,dead:0}));B=q.boss?mkBoss(q.boss):null;E=q.endless?mkE():null;
  p={x:cpX||20,y:382,vx:0,vy:0,j:J0(),face:1,groundY:382,backLift:0};
+ p.wasGrounded=true;p.landingFx=0;
  dead=0;if(cpX&&q.x==3)wt=(cpX-100)/75+1;hud();
 }
 const sel=document.getElementById('s');
@@ -410,7 +411,14 @@ function draw(dt=1/60){
  for(const o of R.t){if(o.type=='drop')spikes(o.x+(o.on?spikeSway(o.x):0),o.cy,28,1);else if(o.tm>(o.wait||0))spikes(o.x,o.y,28,-1)}
  box(door.x,door.y-30,20,30,'#ffd45c');box(door.x+13,door.y-16,4,4,'#2b2150');
  if(dead){g.fillStyle='#ff8c42';for(let i=0;i<8;i++){const d=(.7-dead)*130;g.fillRect(p.x+8+Math.cos(i*.8)*d,Math.min(p.y,450)+9+Math.sin(i*.8)*d,5,5)}g.fillStyle='#fff';g.font='34px Jua,sans-serif';g.fillText('앗!',cam+VW/2,camy+130)}
- else{const K=SKINS[skin]||SKINS[0];g.fillStyle=K[2]=='rainbow'?`hsl(${performance.now()/8%360},90%,62%)`:K[2];g.beginPath();g.roundRect(p.x,p.y,16,18,[8,8,4,4]);g.fill();
+ else{
+  const grounded=p.vy==0&&p.j==J0();
+  if(grounded&&!p.wasGrounded)p.landingFx=.16;
+  p.wasGrounded=grounded;
+  const stretch=grounded?-.24*(p.landingFx/.16)**2:Math.max(0,Math.min(.3,-p.vy/1430));
+  p.landingFx=Math.max(0,p.landingFx-dt);
+  g.save();g.translate(p.x+8,p.y+18);g.scale(1-stretch*.5,1+stretch);g.translate(-p.x-8,-p.y-18);
+  const K=SKINS[skin]||SKINS[0];g.fillStyle=K[2]=='rainbow'?`hsl(${performance.now()/8%360},90%,62%)`:K[2];g.beginPath();g.roundRect(p.x,p.y,16,18,[8,8,4,4]);g.fill();
   const Gl=GLASSES[glass];
   if(Gl){const f=p.face*3,a=p.x+8+f-4,b=p.x+8+f+5,y=p.y+8.5;g.lineWidth=1.5;g.strokeStyle='#111';
    if(Gl[2]=='round'){for(const x of [a,b]){g.beginPath();g.arc(x,y,3.5,0,7);g.stroke()}}
@@ -437,7 +445,7 @@ function draw(dt=1/60){
   if(K[3]=='bunny'){for(const e of [2,10])box(p.x+e,p.y-10,4,12,K[2])}
   if(K[3]=='horn'){for(const e of [1,11]){g.beginPath();g.moveTo(p.x+e,p.y+4);g.lineTo(p.x+e+(e>5?5:-1),p.y-6);g.lineTo(p.x+e+4,p.y+3);g.fill()}}
   if(K[3]=='ear'){for(const e of [0,10]){g.beginPath();g.moveTo(p.x+e,p.y+5);g.lineTo(p.x+e+3,p.y-5);g.lineTo(p.x+e+6,p.y+3);g.fill()}}
-  if(K[3]=='crown'){box(p.x+2,p.y-3,12,4,'#ffd45c');for(const e of [2,7,12])box(p.x+e,p.y-7,2,4,'#ffd45c')}box(p.x+8+p.face*3-4,p.y+6,3,5,'#2b2150');box(p.x+8+p.face*3+2,p.y+6,3,5,'#2b2150')}
+  if(K[3]=='crown'){box(p.x+2,p.y-3,12,4,'#ffd45c');for(const e of [2,7,12])box(p.x+e,p.y-7,2,4,'#ffd45c')}box(p.x+8+p.face*3-4,p.y+6,3,5,'#2b2150');box(p.x+8+p.face*3+2,p.y+6,3,5,'#2b2150');g.restore()}
  const trick=rooms[n].x;cv.style.transform=trick==2&&far()&&!won?'scaleY(-1)':'';
  if(trick==3){const x=wall();box(x-500,-900,500,1500,'#c0306a');g.fillStyle='#c0306a';for(let y=-900;y<600;y+=24){g.beginPath();g.moveTo(x,y);g.lineTo(x+18,y+12);g.lineTo(x,y+24);g.fill()}}
  g.restore();
