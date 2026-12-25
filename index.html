@@ -338,8 +338,7 @@ function step(dt){
  if(dead){dead-=dt;if(dead<=0){if(E){if(!E.over){E.over=1;endOver()}}else load()}return}
  bt-=dt;for(const [x,y,m] of rooms[n].pads)if(p.vy==0&&hit(x,y-4,16,6)){if(bt<=0||bm!=m)beep(m>1?500:300,m>1?1100:120,.2);bm=m;bt=3}
  if(rooms[n].x==1&&far())door.rev=1;const dx=(keys.r-keys.l)*(door.rev?-150:150)*(bt>0?bm:1)*(AB().spd||1);if(rooms[n].x==3){wt+=dt;if(p.x<wall())die()}if(dx)p.face=Math.sign(dx);
- const solids=R.s.concat(R.f.filter(f=>!f.fall).map(f=>f.a),(rooms[n].bl||[]).filter(b=>Math.sin(clk*2+b[3])>-.3).map(b=>[b[0],b[1],b[2],14])).map(a=>[a[0],a[1],a[2],a[3]||(a[1]==400?80:16)]);
- const side=arena();if(side)solids.push([-side,400,360+side*2,80]);
+ const side=sideRoom(),solids=floors().concat(R.f.filter(f=>!f.fall).map(f=>f.a),(rooms[n].bl||[]).filter(b=>Math.sin(clk*2+b[3])>-.3).map(b=>[b[0],b[1],b[2],14])).map(a=>[a[0],a[1],a[2],a[3]||(a[1]==400?80:16)]);
  const gm=rooms[n].gm;let mv=dx;if(/ice/.test(gm)){p.vx+=(dx-p.vx)*Math.min(1,3*dt);mv=p.vx}if(/gust/.test(gm)&&gusting())mv-=90;if(/single/.test(gm))p.j=Math.min(p.j,1);
  p.x=Math.max(-side,Math.min((rooms[n].w||360)-16+side,p.x+mv*dt));
  for(const s of solids)if(hit(...s))p.x=mv>0?s[0]-16:s[0]+s[2];
@@ -468,9 +467,7 @@ function draw(dt=1/60){
  g.strokeStyle='#17112e';g.fillStyle='#fff';
  g.strokeText(rooms[n].msg,VW/2,60);g.fillText(rooms[n].msg,VW/2,60);g.restore();
  g.save();g.translate(-cam,-camy);
- // 방이 화면보다 좁으면 방 끝에 닿은 바닥을 화면 끝까지 이어 그린다 (보이는 것만, 충돌은 그대로)
- const side=Math.max(0,Math.ceil(-cam/26)*26);
- R.s.forEach(a=>{const [x,y,w]=a,l=y>=400&&x==0?side:0,e=y>=400&&x+w==W?side:0;ground(l||e?[x-l,y,w+l+e]:a)});R.f.forEach(f=>ground(f.a));
+ floors().forEach(ground);R.f.forEach(f=>ground(f.a));
  for(const [x,y,m] of rooms[n].pads){g.fillStyle='#ff5d8f';g.fillRect(x,y-4,16,4)}
  for(const [x,y,a,ph,w] of rooms[n].m||[]){box(x+a*Math.sin(clk*1.6+ph),y,w,10,'#ffb3d1')}
  for(const [x,y] of rooms[n].sp||[]){box(x,y-6,24,6,'#ffd45c')}
@@ -663,11 +660,13 @@ function endOver(){const e=E;let b={dist:0,time:0};try{b=JSON.parse(LS.g('malang
  ck('oinfo').innerHTML=`📏 거리 <b>${e.dist}m</b><br>⏱ 버틴 시간 <b>${e.t.toFixed(1)}초</b><br>최고 기록 ${b.dist}m · ${b.time.toFixed(1)}초<br>코인 +${c}`;ck('over').style.display='flex'}
 function leaveEndless(){if(endless){endless=0;rooms.pop();n=endPrev;lastN=-1;E=null;load()}ck('over').style.display='none'}
 function startEndless(){srun=false;srLabel();resetEnd();if(!endless){endPrev=n;rooms.push(ENDROOM)}endless=1;n=rooms.length-1;lastN=-1;won=false;load();cd=3;cdLast=0;started=true;ck('title').style.display='none';ck('over').style.display='none'}
-// 보스 방은 화면이 넓으면 양옆으로 이만큼 더 넓게 싸운다
-const arena=()=>B?Math.max(0,(VW-360)/2):0;
+// 방이 화면보다 좁으면 양옆으로 이만큼 더 움직일 수 있고, 방 끝에 닿은 바닥도 화면 끝까지 이어진다
+const sideRoom=()=>Math.max(0,(VW-(rooms[n].w||360))/2);
+const floors=()=>{const W=rooms[n].w||360,more=Math.ceil(sideRoom()/26)*26;
+ return R.s.map(a=>{const [x,y,w]=a,l=y>=400&&x==0?more:0,e=y>=400&&x+w==W?more:0;return l||e?[x-l,y,w+l+e]:a})};
 const mkBoss=c=>({x:150,d:1,hp:c.hp,c,y:340,vy:0,inv:0,at:1.5,fb:3,k:0,dying:0,ht:2,lt:c.laser||0,lz:null,list:[],fire:[]});
 function bossStep(dt){
- const b=B,c=b.c,side=arena();
+ const b=B,c=b.c,side=sideRoom();
  if(b.dying){b.dying+=dt;if(b.dying>1.2){clearBonus();done.add(n);save();if(n<rooms.length-1){best=Math.max(best,n+1);n++;load()}else{won=true;hud()}}return}
  const rage=c.hp-b.hp;b.inv=Math.max(0,b.inv-dt);
  b.x+=b.d*(70*c.spd+rage*18)*dt;if(b.x<20-side){b.x=20-side;b.d=1}if(b.x>284+side){b.x=284+side;b.d=-1}
@@ -701,7 +700,7 @@ rooms.forEach((q,i)=>{
 });
 let bt=0,bm=1;
 let wt=0;
-const wall=()=>-150+Math.max(0,wt-1)*75;
+const wall=()=>-150-sideRoom()+Math.max(0,wt-1)*75;
 function far(){const q=rooms[n];return q.w>360?p.x>q.w/2:p.y<(400+q.d[1])/2}
 ck('reset').onclick=()=>{leaveEndless();srun=false;srLabel();lastN=-1;n=0;deaths=0;won=false;load();cfg.open=false};
 // 손을 떼지 않고 밀어서 방향 바꾸기
