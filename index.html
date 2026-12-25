@@ -467,7 +467,9 @@ function draw(dt=1/60){
  g.strokeStyle='#17112e';g.fillStyle='#fff';
  g.strokeText(rooms[n].msg,VW/2,60);g.fillText(rooms[n].msg,VW/2,60);g.restore();
  g.save();g.translate(-cam,-camy);
- R.s.forEach(ground);R.f.forEach(f=>ground(f.a));
+ // 방이 화면보다 좁으면 방 끝에 닿은 바닥을 화면 끝까지 이어 그린다 (보이는 것만, 충돌은 그대로)
+ const side=Math.max(0,Math.ceil(-cam/26)*26);
+ R.s.forEach(a=>{const [x,y,w]=a,l=y>=400&&x==0?side:0,e=y>=400&&x+w==W?side:0;ground(l||e?[x-l,y,w+l+e]:a)});R.f.forEach(f=>ground(f.a));
  for(const [x,y,m] of rooms[n].pads){g.fillStyle='#ff5d8f';g.fillRect(x,y-4,16,4)}
  for(const [x,y,a,ph,w] of rooms[n].m||[]){box(x+a*Math.sin(clk*1.6+ph),y,w,10,'#ffb3d1')}
  for(const [x,y] of rooms[n].sp||[]){box(x,y-6,24,6,'#ffd45c')}
@@ -495,7 +497,7 @@ function draw(dt=1/60){
  for(const [x,y,w] of rooms[n].sec||[])if(showGem||near(x+w/2,y,100))box(x,y,w,8,'rgba(91,231,255,.3)');
   R.k.forEach(k=>spikes(k[0],k[1],k[2],-1));
  for(const o of R.t){if(o.type=='drop')spikes(o.x+(o.on?spikeSway(o.x):0),o.cy,28,1);else if(o.tm>(o.wait||0))spikes(o.x,o.y,28,-1)}
- box(door.x,door.y-30,20,30,'#ffd45c');box(door.x+13,door.y-16,4,4,'#2b2150');
+ if(!B){box(door.x,door.y-30,20,30,'#ffd45c');box(door.x+13,door.y-16,4,4,'#2b2150')}
  if(dead){g.fillStyle='#ff8c42';for(let i=0;i<8;i++){const d=(.7-dead)*130;g.fillRect(p.x+8+Math.cos(i*.8)*d,Math.min(p.y,450)+9+Math.sin(i*.8)*d,5,5)}g.fillStyle='#fff';g.font='34px Jua,sans-serif';g.fillText('앗!',cam+VW/2,camy+130)}
  else{
   const grounded=p.vy==0&&p.j==J0();
