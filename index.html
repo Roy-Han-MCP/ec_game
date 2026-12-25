@@ -22,7 +22,8 @@ button:active{filter:brightness(1.3)}
 #joy-pad~#j{margin-left:auto}
 #help,#set,#shop,#pick,#cloth{display:inline-block;margin-left:0}
 body>div:first-of-type{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;max-width:96vw}
-#bar.tuck>details:not([open]),#bar.tuck>details>summary,#bar.tuck>button:not(#menubtn){display:none!important}
+#bar.tuck>details:not([open],#pick),#bar.tuck>details:not(#pick)>summary,#bar.tuck>button:not(#menubtn){display:none!important}
+@media(max-width:480px){#bar.tuck{gap:6px}#bar.tuck>#menubtn,#bar.tuck>#pick>summary{font-size:17px!important;padding:10px!important}#bar.tuck>#h{font-size:14px}}
 summary{list-style:none;cursor:pointer;padding:10px 16px;border-radius:14px;color:#fff;font-size:20px;font-weight:bold;box-shadow:0 3px 0 rgba(0,0,0,.35);background:var(--key)}
 summary::-webkit-details-marker{display:none}
 #pick>summary{background:#e8590c}
