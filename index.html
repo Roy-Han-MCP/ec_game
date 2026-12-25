@@ -126,7 +126,7 @@ function mirror(q){const W=q.w||360,fx=(x,w)=>W-x-w,a=v=>[fx(v[0],v[2]),...v.sli
   pads:q.pads.map(([x,...r])=>[fx(x,16),...r]),d:[fx(q.d[0],20),q.d[1]],run:q.run&&[fx(q.run[0],20),q.run[1]]}}
 function load(){
  if(swapped){rooms[swapped[0]]=swapped[1];swapped=null}
- if(lastN!==n){tm=0;lastN=n;cpX=0;cpG=[]}
+ if(lastN!==n){tm=0;growT=0;lastN=n;cpX=0;cpG=[]}
  const q=rooms[n];R={s:q.s,f:(q.f||[]).map(a=>({a,fall:0,v:0})),k:q.k,t:q.t.map(o=>({...o,on:0,v:0,cy:o.y}))};
  door={x:q.d[0],y:q.d[1],moved:0};wt=0;bt=0;clk=0;hist=[];shield=AB().hero?1:0;pinv=0;R.gems=(q.gems||[]).map((a,i)=>({x:a[0],y:a[1],hard:a[2],mid:a[3],got:cpX&&cpG[i]?1:0}));R.mon=(q.mon||[]).map(a=>({x0:a[0],amp:a[1],ph:a[2],sp:1.1,dead:0}));B=q.boss?mkBoss(q.boss):null;E=q.endless?mkE():null;
  p={x:cpX||20,y:382,vx:0,vy:0,j:J0(),face:1,groundY:382,backLift:0};
@@ -150,7 +150,7 @@ let gown=[],glass=-1,shoes=0,spun='',spinning=0;
 try{const v=JSON.parse(LS.g('malang-shop'));if(v&&v.gown){gown=v.gown;glass=v.glass;shoes=v.shoes|0}}catch(e){}
 // 배경: [이름, 가격, 위색, 아래색, 효과]
 const BACKS=[['밤하늘',0,'#2b2150','#e58fb0','stars'],['노을',15,'#ff7e5f','#feb47b','sun'],['숲',25,'#1b4332','#74c69d','forest'],['바다',30,'#0077b6','#90e0ef','sea'],['우주',50,'#05010f','#2a0a4a','space'],['눈 내리는 밤',60,'#0b132b','#3a506b','snow'],['사이버',90,'#0d0221','#541388','grid'],['무지개 하늘',120,'','','rainbow']];
-let bgOwn=[0],bgSel=0;
+let bgOwn=[0],bgSel=0,growT=0; // growT: 숲 나무가 자라기 시작한 뒤 지난 시간
 try{const v=JSON.parse(LS.g('malang-shop'));if(v&&v.bgOwn){bgOwn=v.bgOwn;bgSel=v.bgSel|0}}catch(e){}
 const wrap=(value,period)=>((value%period)+period)%period;
 function drawClouds(t,cam,lift,color){
@@ -168,13 +168,15 @@ const BACK_LAYERS={
   drawClouds(t,cam,lift,'rgba(255,228,201,.44)');
  },
  forest(t,cam,lift){
-  for(const [step,height,depth,speed,color] of [
-   [44,.40,.26,.08,'#366c56'],[94,.50,1,.22,'#184837'],
+  for(const [step,height,depth,speed,color,delay] of [
+   [44,.40,.26,.08,'#366c56',0],[94,.50,1,.22,'#184837',.35],
   ]){
    const base=VH+24+lift*depth,shift=wrap(cam*speed,step*5);
    g.fillStyle=color;
    for(let i=-1;i*step<VW+step*6;i++){
-    const x=i*step-shift,y=base-VH*height-(wrap(i*37,5)-2)*8,w=step*.66,h=base-y;
+    const kind=wrap(i*37,5),h=VH*height+(kind-2)*8,w=step*.66;
+    const grow=Math.max(0,Math.min(1,(growT-delay-kind*.16)/1.5));
+    const x=i*step-shift,y=base-h+(h+20)*(1-grow)**3;
     g.beginPath();g.moveTo(x,y);g.lineTo(x+w*.55,y+h*.38);g.lineTo(x+w*.34,y+h*.38);
     g.lineTo(x+w*.77,y+h*.66);g.lineTo(x+w*.49,y+h*.66);g.lineTo(x+w,y+h);
     g.lineTo(x-w,y+h);g.lineTo(x-w*.49,y+h*.66);g.lineTo(x-w*.77,y+h*.66);
@@ -300,7 +302,7 @@ function shop(){const box=document.getElementById('items');if(!box)return;box.in
  GLASSES.forEach((k,i)=>{const has=gown.includes(i);mk(`${k[0]} · ${i==glass?'쓰는 중':has?'쓰기':k[1]+'코인'}`,()=>{if(!has){spent+=k[1];gown.push(i)}glass=i;save()},i==glass,!has&&coins()<k[1],box2)});
  if(shoes)mk(`👟 3단 점프 신발 · ${shoes==2?'신는 중':'신기'}`,()=>{shoes=shoes==2?1:2;save()},shoes==2,0,box2);
  const hb=document.createElement('b');hb.textContent='배경';hb.style.cssText='display:block;margin-top:12px';box.append(hb);
- BACKS.forEach((k,i)=>{const has=bgOwn.includes(i);mk(`${k[0]} · ${i==bgSel?'사용 중':has?'바꾸기':k[1]+'코인'}`,()=>{if(!has){spent+=k[1];bgOwn.push(i)}bgSel=i;save()},i==bgSel,!has&&coins()<k[1])});
+ BACKS.forEach((k,i)=>{const has=bgOwn.includes(i);mk(`${k[0]} · ${i==bgSel?'사용 중':has?'바꾸기':k[1]+'코인'}`,()=>{if(!has){spent+=k[1];bgOwn.push(i)}if(bgSel!=i)growT=0;bgSel=i;save()},i==bgSel,!has&&coins()<k[1])});
  const h3=document.createElement('b');h3.textContent='룰렛 (10코인)';h3.style.cssText='display:block;margin-top:12px';box.append(h3);
  const info=document.createElement('small');info.style.display='block';info.textContent='꽝 60% · 20코인 12% · 50코인 5% · 안경 12% · 캐릭터 7% · 200코인 3.9% · 3단 점프 신발 0.1%';box.append(info);
  box.append(wcv);mk('돌리기',spin,0,spinning||coins()<10);
@@ -373,6 +375,7 @@ function draw(dt=1/60){
  if(p.vy==0&&p.j==J0())p.groundY=p.y;
  const lift=Math.max(0,Math.min(16,(p.groundY-p.y)*.19));
  p.backLift+=(lift-p.backLift)*(1-Math.exp(-13*dt));
+ if(started&&!ck('shop').open)growT+=dt;
  drawBack(cam,p.backLift);
  g.font='18px Jua,sans-serif';g.textAlign='center';g.save();g.lineJoin='round';g.lineWidth=3;
  g.strokeStyle='#17112e';g.fillStyle='#fff';
