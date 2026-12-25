@@ -339,8 +339,9 @@ function step(dt){
  bt-=dt;for(const [x,y,m] of rooms[n].pads)if(p.vy==0&&hit(x,y-4,16,6)){if(bt<=0||bm!=m)beep(m>1?500:300,m>1?1100:120,.2);bm=m;bt=3}
  if(rooms[n].x==1&&far())door.rev=1;const dx=(keys.r-keys.l)*(door.rev?-150:150)*(bt>0?bm:1)*(AB().spd||1);if(rooms[n].x==3){wt+=dt;if(p.x<wall())die()}if(dx)p.face=Math.sign(dx);
  const solids=R.s.concat(R.f.filter(f=>!f.fall).map(f=>f.a),(rooms[n].bl||[]).filter(b=>Math.sin(clk*2+b[3])>-.3).map(b=>[b[0],b[1],b[2],14])).map(a=>[a[0],a[1],a[2],a[3]||(a[1]==400?80:16)]);
+ const side=arena();if(side)solids.push([-side,400,360+side*2,80]);
  const gm=rooms[n].gm;let mv=dx;if(/ice/.test(gm)){p.vx+=(dx-p.vx)*Math.min(1,3*dt);mv=p.vx}if(/gust/.test(gm)&&gusting())mv-=90;if(/single/.test(gm))p.j=Math.min(p.j,1);
- p.x=Math.max(0,Math.min((rooms[n].w||360)-16,p.x+mv*dt));
+ p.x=Math.max(-side,Math.min((rooms[n].w||360)-16+side,p.x+mv*dt));
  for(const s of solids)if(hit(...s))p.x=mv>0?s[0]-16:s[0]+s[2];
  p.vy=Math.min(p.vy+1200*dt,600);p.y+=p.vy*dt;
  for(const s of solids)if(hit(...s)){
@@ -369,7 +370,7 @@ function step(dt){
  if(p.y>480)die(1);
  const q=rooms[n];
  if(q.run&&!door.moved&&(q.mir?p.x<door.x+50:p.x>door.x-50)&&p.y<(q.ry||300)){door={x:q.run[0],y:q.run[1],moved:1,fooled:door.fooled}}
- if(!dead&&hit(door.x,door.y-30,20,30)){if(q.x==4&&!door.fooled){const og=(R.gems||[]).map(g=>({...g})),i=n,m=mirror(q);load();swapped=[i,rooms[i]];rooms[i]=m;R={s:m.s,f:m.f.map(a=>({a,fall:0,v:0})),k:m.k,t:m.t.map(o=>({...o,on:0,v:0,cy:o.y}))};door={x:m.d[0],y:m.d[1],moved:0,fooled:1};p.x=(m.w||360)-36;p.face=-1;R.gems=og.map(g=>g.got?g:{...g,x:(m.w||360)-g.x});beep(900,200,.3)}else if(clearBonus(),done.add(n),save(),n<rooms.length-1){best=Math.max(best,n+1);n++;load()}else{won=true;hud()}}
+ if(!dead&&!B&&hit(door.x,door.y-30,20,30)){if(q.x==4&&!door.fooled){const og=(R.gems||[]).map(g=>({...g})),i=n,m=mirror(q);load();swapped=[i,rooms[i]];rooms[i]=m;R={s:m.s,f:m.f.map(a=>({a,fall:0,v:0})),k:m.k,t:m.t.map(o=>({...o,on:0,v:0,cy:o.y}))};door={x:m.d[0],y:m.d[1],moved:0,fooled:1};p.x=(m.w||360)-36;p.face=-1;R.gems=og.map(g=>g.got?g:{...g,x:(m.w||360)-g.x});beep(900,200,.3)}else if(clearBonus(),done.add(n),save(),n<rooms.length-1){best=Math.max(best,n+1);n++;load()}else{won=true;hud()}}
 }
 function box(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
 function spikes(x,y,w,dir){g.fillStyle='#f4f1ff';for(let i=0;i<w-5;i+=14){g.beginPath();g.moveTo(x+i,y);g.lineTo(x+i+7,y+17*dir);g.lineTo(x+i+14,y);g.fill()}}
@@ -662,21 +663,23 @@ function endOver(){const e=E;let b={dist:0,time:0};try{b=JSON.parse(LS.g('malang
  ck('oinfo').innerHTML=`📏 거리 <b>${e.dist}m</b><br>⏱ 버틴 시간 <b>${e.t.toFixed(1)}초</b><br>최고 기록 ${b.dist}m · ${b.time.toFixed(1)}초<br>코인 +${c}`;ck('over').style.display='flex'}
 function leaveEndless(){if(endless){endless=0;rooms.pop();n=endPrev;lastN=-1;E=null;load()}ck('over').style.display='none'}
 function startEndless(){srun=false;srLabel();resetEnd();if(!endless){endPrev=n;rooms.push(ENDROOM)}endless=1;n=rooms.length-1;lastN=-1;won=false;load();cd=3;cdLast=0;started=true;ck('title').style.display='none';ck('over').style.display='none'}
+// 보스 방은 화면이 넓으면 양옆으로 이만큼 더 넓게 싸운다
+const arena=()=>B?Math.max(0,(VW-360)/2):0;
 const mkBoss=c=>({x:150,d:1,hp:c.hp,c,y:340,vy:0,inv:0,at:1.5,fb:3,k:0,dying:0,ht:2,lt:c.laser||0,lz:null,list:[],fire:[]});
 function bossStep(dt){
- const b=B,c=b.c;
+ const b=B,c=b.c,side=arena();
  if(b.dying){b.dying+=dt;if(b.dying>1.2){clearBonus();done.add(n);save();if(n<rooms.length-1){best=Math.max(best,n+1);n++;load()}else{won=true;hud()}}return}
  const rage=c.hp-b.hp;b.inv=Math.max(0,b.inv-dt);
- b.x+=b.d*(70*c.spd+rage*18)*dt;if(b.x<20){b.x=20;b.d=1}if(b.x>284){b.x=284;b.d=-1}
+ b.x+=b.d*(70*c.spd+rage*18)*dt;if(b.x<20-side){b.x=20-side;b.d=1}if(b.x>284+side){b.x=284+side;b.d=-1}
  if(c.hop){b.ht-=dt;if(b.ht<=0&&b.y>=340){b.vy=-560;b.ht=Math.max(1.4,3-rage*.2)}b.vy+=1400*dt;b.y+=b.vy*dt;if(b.y>340){b.y=340;b.vy=0}}
- b.at-=dt;if(b.at<=0){b.at=Math.max(.7,c.sp-rage*.2);b.list.push({x:p.x-4,y:-40,t:.9,v:0});if(c.two)b.list.push({x:Math.max(0,Math.min(336,p.x+(b.k%2?-90:90))),y:-40,t:1.1,v:0})}
- b.fb-=dt;if(b.fb<=0){b.fb=Math.max(.9,c.fb-rage*.2);const L=b.k++%2;b.fire.push({x:L?-16:360,v:(L?1:-1)*(140+rage*12)})}
- if(c.laser){if(b.lz){b.lz.t-=dt;if(b.lz.t<-.45)b.lz=null}else{b.lt-=dt;if(b.lt<=0){b.lt=Math.max(1.8,c.laser-rage*.1);b.lz={x:[60,200,300,130,250][b.k++%5],t:.9}}}
+ b.at-=dt;if(b.at<=0){b.at=Math.max(.7,c.sp-rage*.2);b.list.push({x:p.x-4,y:-40,t:.9,v:0});if(c.two)b.list.push({x:Math.max(-side,Math.min(336+side,p.x+(b.k%2?-90:90))),y:-40,t:1.1,v:0})}
+ b.fb-=dt;if(b.fb<=0){b.fb=Math.max(.9,c.fb-rage*.2);const L=b.k++%2;b.fire.push({x:L?-16-side:360+side,v:(L?1:-1)*(140+rage*12)})}
+ if(c.laser){if(b.lz){b.lz.t-=dt;if(b.lz.t<-.45)b.lz=null}else{b.lt-=dt;if(b.lt<=0){b.lt=Math.max(1.8,c.laser-rage*.1);b.lz={x:[60,200,300,130,250][b.k++%5]*(360+side*2)/360-side,t:.9}}}
   if(b.lz&&b.lz.t<0&&hit(b.lz.x,-200,6,700))die()}
  for(const o of b.list){if(o.t>0)o.t-=dt;else{o.v+=1500*dt;o.y+=o.v*dt;if(hit(o.x,o.y,24,30))die()}}
  b.list=b.list.filter(o=>o.y<420);
  for(const o of b.fire){o.x+=o.v*dt;if(hit(o.x,384,14,14))die()}
- b.fire=b.fire.filter(o=>o.x>-40&&o.x<400);
+ b.fire=b.fire.filter(o=>o.x>-40-side&&o.x<400+side);
  if(!b.inv&&hit(b.x,b.y,56,48)){
   if(p.vy>0&&p.y+18<=b.y+13){b.hp--;b.inv=1.4;p.vy=-420;p.j=1;beep(700,200,.2);if(b.hp<=0){b.dying=.01;b.list=[];b.fire=[];b.lz=null}}
   else die()}
