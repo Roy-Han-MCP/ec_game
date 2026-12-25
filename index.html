@@ -805,6 +805,11 @@ for(let r=10;r<100;r++){const q=rooms[r];if(!q||q.boss||q.endless)continue;
 let showGem=false;try{showGem=localStorage.getItem(PFX+'malang-gemar')=='1'}catch(e){}
 ck('gemar').checked=showGem;ck('gemar').onchange=()=>{showGem=ck('gemar').checked;try{LS.s('malang-gemar',showGem?'1':'0')}catch(e){}};
 const near=(x,y,d)=>Math.hypot(p.x+8-x,p.y+9-y)<d;
+// 땅이 절반도 안 되는 방은 처음부터 끝까지 땅을 잇고, 땅 높이에 있던 발판·가짜 바닥·구덩이 가시는 뺀다
+for(const q of rooms){const above=a=>a[1]<400,low=q.s.filter(a=>!above(a));
+ if(low.reduce((sum,a)=>sum+a[2],0)>=q.w/2)continue;
+ q.s=[[0,400,q.w],...q.s.filter(above)];q.k=q.k.filter(a=>a[1]<=400);
+ for(const key of ['f','m','bl'])q[key]=(q[key]||[]).filter(above)}
 rooms[0].msg='◀ ▶ 로 움직이고, 점프로 가시를 넘어요!';rooms[1].msg='점프 중에 한 번 더 누르면 2단 점프!';rooms[2].msg='노란 문에 닿으면 클리어! 💎도 모아 봐요';
 
 
