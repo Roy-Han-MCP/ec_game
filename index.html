@@ -149,7 +149,7 @@ const GLASSES=[['동그란 안경',15,'round'],['선글라스',20,'sun'],['하�
 let gown=[],glass=-1,shoes=0,spun='',spinning=0;
 try{const v=JSON.parse(LS.g('malang-shop'));if(v&&v.gown){gown=v.gown;glass=v.glass;shoes=v.shoes|0}}catch(e){}
 // 배경: [이름, 가격, 위색, 아래색, 효과]
-const BACKS=[['밤하늘',0,'#2b2150','#e58fb0','stars'],['노을',15,'#ff7e5f','#feb47b','sun'],['숲',25,'#287a7c','#b5e3a1','forest'],['바다',30,'#0077b6','#90e0ef','sea'],['우주',50,'#05010f','#2a0a4a','space'],['눈 내리는 밤',60,'#0b132b','#3a506b','snow'],['사이버',90,'#0d0221','#541388','grid'],['무지개 하늘',120,'','','rainbow']];
+const BACKS=[['밤하늘',0,'#2b2150','#e58fb0','stars'],['노을',15,'#ff7e5f','#feb47b','sun'],['숲',25,'#287a7c','#e2f7c4','forest'],['바다',30,'#0077b6','#90e0ef','sea'],['우주',50,'#05010f','#2a0a4a','space'],['눈 내리는 밤',60,'#0b132b','#3a506b','snow'],['사이버',90,'#0d0221','#541388','grid'],['무지개 하늘',120,'','','rainbow']];
 let bgOwn=[0],bgSel=0,growT=0; // growT: 숲 나무가 자라기 시작한 뒤 지난 시간
 try{const v=JSON.parse(LS.g('malang-shop'));if(v&&v.bgOwn){bgOwn=v.bgOwn;bgSel=v.bgSel|0}}catch(e){}
 const wrap=(value,period)=>((value%period)+period)%period;
@@ -168,27 +168,32 @@ const BACK_LAYERS={
   drawClouds(t,cam,lift,'rgba(255,228,201,.44)');
  },
  forest(t,cam,lift){
-  for(const [step,height,depth,speed,color,light,delay] of [
-   [60,.60,.26,.08,'#4f9a72','#62ad80',0],[122,.68,1,.22,'#14532d','#23733f',.35],
+  // 땅(y=400)이 보이는 높이 바로 위에 숲 바닥을 두어 나무가 기둥까지 다 보이게 한다
+  const land=VH-(PORT?140:80);
+  for(const [step,height,rise,depth,speed,color,light,floor,delay] of [
+   [66,.40,44,.26,.08,'#5fae84','#7cc79b','#6db58c',0],
+   [128,.50,20,1,.22,'#17693a','#2f9450','#1d5236',.15],
   ]){
-   const base=VH+24+lift*depth,shift=wrap(cam*speed,step*5);
+   const base=land-rise+lift*depth,shift=wrap(cam*speed,step*5);
    for(let i=-1;i*step<VW+step*6;i++){
-    const kind=wrap(i*37,5),h=VH*height+(kind-2)*8,w=step*.66;
-    const grow=Math.max(0,Math.min(1,(growT-delay-kind*.16)/1.5));
+    const kind=wrap(i*37,5),h=VH*height+(kind-2)*8,w=step*.42,leaf=h*.86;
+    const grow=Math.max(0,Math.min(1,(growT-delay-kind*.08)/1.1));
     const x=i*step-shift,y=base-h+(h+20)*(1-grow)**3;
+    box(x-w*.13,y+leaf-2,w*.26,h-leaf+6,'#7a4a2b');
     for(const [side,fill] of [[-w,color],[w,light]]){
      g.fillStyle=fill;g.beginPath();g.moveTo(x,y);
-     g.lineTo(x+side*.55,y+h*.38);g.lineTo(x+side*.34,y+h*.38);
-     g.lineTo(x+side*.77,y+h*.66);g.lineTo(x+side*.49,y+h*.66);
-     g.lineTo(x+side,y+h);g.lineTo(x,y+h);g.closePath();g.fill();
+     g.lineTo(x+side*.55,y+leaf*.38);g.lineTo(x+side*.34,y+leaf*.38);
+     g.lineTo(x+side*.77,y+leaf*.66);g.lineTo(x+side*.49,y+leaf*.66);
+     g.lineTo(x+side,y+leaf);g.lineTo(x,y+leaf);g.closePath();g.fill();
     }
    }
+   box(0,base,VW,VH-base,floor);
   }
   for(let i=0;i<3;i++){
    const span=VW+360,x=wrap(i*span/3+t*10-cam*.15,span)-180,y=VH*(.56+i*.07)+lift*.56;
    g.save();g.translate(x,y);g.scale(164,15+i*4);
    const mist=g.createRadialGradient(0,0,0,0,0,1);
-   mist.addColorStop(0,'rgba(211,255,222,.25)');mist.addColorStop(1,'rgba(211,255,222,0)');
+   mist.addColorStop(0,'rgba(211,255,222,.12)');mist.addColorStop(1,'rgba(211,255,222,0)');
    box(-1,-1,2,2,mist);g.restore();
   }
  },
