@@ -46,6 +46,13 @@ nav button,#joy-pad{pointer-events:auto}
 #lvl button{height:auto;padding:10px 2px;font-size:20px;line-height:1.35}
 #lvl small{display:block;font-size:13px}
 @media(orientation:landscape){#lvl{bottom:12px}}
+#win{position:fixed;inset:0;z-index:15;background:rgba(15,10,35,.4);align-items:center;justify-content:center;padding:10px}
+#win>div{width:min(92vw,440px);max-height:94vh;overflow:auto;box-sizing:border-box;padding:16px;border-radius:18px;background:rgba(43,33,80,.94);border:4px solid #ffd45c;color:#fff;text-align:center;animation:pop .5s ease-out}
+@keyframes pop{from{transform:scale(.3)}70%{transform:scale(1.08)}to{transform:scale(1)}}
+#win h1{font-size:34px;margin:0;color:#ffd45c}
+#win p{font-size:19px;line-height:1.5;margin:8px 0 12px;white-space:pre-line}
+#winbtns{display:flex;gap:8px}
+#win button{flex:1;height:52px;padding:0 4px;font-size:17px}
 #title{position:fixed;inset:0;z-index:20;background:var(--bg);flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:env(safe-area-inset-top,0) 20px env(safe-area-inset-bottom,0);text-align:center}
 #title h1{font-size:34px;margin:0}#title p{font-size:22px;margin:0}
 #title button{flex:none;width:min(80vw,320px);height:68px;font-size:24px}
@@ -63,6 +70,7 @@ nav button,#joy-pad{pointer-events:auto}
 <canvas id="c" width="720" height="960"></canvas>
 <nav><div id="joy-pad" aria-label="조이스틱"><i></i></div><button id="l">◀</button><button id="r">▶</button><button id="j">점프</button></nav>
 <div id="lvl" style="display:none"><b id="lvlname"></b><div id="lvlbtns"></div></div>
+<div id="win" style="display:none"><div><h1>🎉 축하해요! 🎉</h1><p id="wininfo"></p><div id="winbtns"><button id="winagain" style="background:#2f9e44">🔁 처음부터</button><button id="winpick" style="background:#1c7ed6">🗺 스테이지</button><button id="winhome" style="background:#495057">🏠 홈으로</button></div></div></div>
 <div id="over" style="display:none"><h1>💀 게임 오버</h1><p id="oinfo"></p><button id="again">🔁 다시 하기</button><button id="oexit" style="background:#495057">🏠 나가기</button></div>
 <div id="title" style="display:none"><h1>속지 마 말랑이</h1><p id="tinfo"></p><button id="cont">▶ 이어서 하기</button><button id="srun" style="background:#c2255c">⚡ 스피드런 시작</button><small id="srbest"></small><button id="endbtn" style="background:#5f3dc4">♾ 무한모드</button><small id="endbest"></small><button id="fresh">🔄 리셋하기 (처음부터)</button><small>처음부터 하면 코인, 캐릭터, 옷, 기록이 모두 사라져요</small></div>
 <script>
@@ -331,10 +339,14 @@ function showLevels(){const c=rooms[n].boss,room=n;ck('lvlname').textContent=`${
  const box=ck('lvlbtns');box.innerHTML='';LEVELS.forEach((l,k)=>{const b=document.createElement('button'),won1=bossDone[room]&1<<k;b.style.background=l.col;
   b.innerHTML=`${l.name}<small>내 목숨 ${l.life}<br>보스 체력 ${c.hp[k]}<br>${won1?'✓ 이겼어요':l.coin?`+${l.coin}코인`:'연습하기 좋아요'}</small>`;b.onclick=()=>pickLevel(k);box.append(b)})}
 function pickLevel(k){if(!picking)return;bossLevel=k;picking=false;load()}
-function hud(){if(won&&srun)finishRun();if(!sel.length)rooms.forEach((_,i)=>sel.add(new Option(`${i+1}번 방`,i)));sel.value=n;for(let i=0;i<rooms.length&&!endless;i++)if(sel[i]){sel[i].disabled=false;sel[i].text=`${i+1}번 방${done.has(i)?' ✓':''}`}try{LS.s('malang-best',best)}catch(e){}document.getElementById('h').textContent=endless?'♾ 무한모드':won?`탈출 성공! 총 ${deaths}번 죽었어. 점프를 누르면 다시`:`${n+1}/${rooms.length}번 방, 죽은 횟수 ${deaths}`;try{if(!endless)LS.s('malang',JSON.stringify(won?[0,0]:[n,deaths]))}catch(e){}}
+// 마지막 방을 깼을 때 나오는 축하 화면
+function showWin(){const gems=rooms.reduce((a,q)=>a+(q.gems||[]).length,0),got=rooms.reduce((a,q,i)=>a+Math.min(gemBest[i]|0,(q.gems||[]).length),0),all=done.size>=rooms.length;
+ ck('wininfo').textContent=`${all?`👑 ${rooms.length}단계를 전부 깼어요!\n정말 대단한 말랑이예요!`:'👹 마지막 보스 마왕을 물리쳤어요!'}\n🚪 깬 방 ${done.size}/${rooms.length}   💎 다이아 ${got}/${gems}${noteT>0?'\n'+note:''}`;
+ noteT=0;[523,659,784,1047,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,f,.18),i*170))}
+function endWin(){won=false;n=0;deaths=0;load()}
+function hud(){if(won){if(srun)finishRun();showWin()}if(!sel.length)rooms.forEach((_,i)=>sel.add(new Option(`${i+1}번 방`,i)));sel.value=n;for(let i=0;i<rooms.length&&!endless;i++)if(sel[i]){sel[i].disabled=false;sel[i].text=`${i+1}번 방${done.has(i)?' ✓':''}`}try{LS.s('malang-best',best)}catch(e){}document.getElementById('h').textContent=endless?'♾ 무한모드':won?`🎉 ${rooms.length}단계 클리어!`:`${n+1}/${rooms.length}번 방, 죽은 횟수 ${deaths}`;try{if(!endless)LS.s('malang',JSON.stringify(won?[0,0]:[n,deaths]))}catch(e){}}
 function jump(){
- if(cd>0||picking)return;
- if(won){won=false;n=0;deaths=0;load();return}
+ if(cd>0||picking||won)return;
  if(!dead&&p.j>0){beep(p.j==J0()?440:660);p.vy=(p.j==J0()?-430:-360)*(AB().jump||1);p.j--;if(/single/.test(rooms[n].gm))p.j=0}
 }
 let shield=0,pinv=0,tm=0,lastN=-1,times={},note='',noteT=0;
@@ -491,6 +503,8 @@ function draw(dt=1/60){
  const aim=Math.min(480-VH+(PORT?60:0),Math.max(p.groundY,p.y)-VH*.55);
  p.camy=Math.min(p.camy===undefined?aim:p.camy+(aim-p.camy)*(1-Math.exp(-8*dt)),p.y-30);
  const camy=p.camy;
+ ck('win').style.display=won&&started&&!document.querySelector('details[open]')?'flex':'none';
+ if(won){for(const c of conf){c.x+=c.vx*dt;c.y+=c.vy*dt}conf=conf.filter(c=>c.y<VH);if(conf.length<90&&Math.random()<dt*25)conf.push({x:Math.random()*VW,y:-10,vx:(Math.random()-.5)*90,vy:50+Math.random()*100,c:`hsl(${Math.random()*360},90%,60%)`})}
  ck('lvl').style.display=picking&&started&&!document.querySelector('details[open]')?'block':'none';
  if(started&&!ck('shop').open)growT+=dt;
  drawBack(cam);
@@ -586,7 +600,6 @@ function draw(dt=1/60){
  if(bt>0){g.fillStyle='#fff';g.fillText(bm>1?'빨라짐!':'느려짐…',VW/2,140)}
  if(door.rev){g.fillStyle='#ffd45c';g.fillText('어? 왼쪽이 오른쪽?',VW/2,90)}
  if(door.fooled){g.fillStyle='#ffd45c';g.fillText('낚였지? 방이 뒤집혔어!',VW/2,115)}
- if(won){box(0,130,VW,90,'#2b2150');g.fillStyle='#ffd45c';g.font='34px Jua,sans-serif';g.fillText(rooms[n].boss?'보스 격파!':'탈출 성공!',VW/2,185)}
 }
 for(const id of ['l','r','j']){
  const b=document.getElementById(id);
@@ -878,12 +891,13 @@ let bgT=0,bgS=0;
 function wake(){try{ac=ac||new AudioContext();ac.resume()}catch(e){}}
 addEventListener('click',e=>{if(e.target&&e.target.tagName=='BUTTON')e.target.blur()});addEventListener('pointerdown',wake);addEventListener('keydown',wake);
 function tone(m,t,d,ty,v){if(!m)return;const o=ac.createOscillator(),g2=ac.createGain();o.type=ty;o.frequency.value=440*2**((m-69)/12);g2.gain.setValueAtTime(v,t);g2.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g2).connect(ac.destination);o.start(t);o.stop(t+d+.02)}
-function bgmTick(){if(!ac||ac.state!='running'||!ck('bgm').checked)return;const m=MUS[rooms[n].boss||rooms[n].endless?'boss':'calm'],sp=60/m.bpm/2;
+function bgmTick(){if(!ac||ac.state!='running'||!ck('bgm').checked)return;const m=MUS[(rooms[n].boss&&!won)||rooms[n].endless?'boss':'calm'],sp=60/m.bpm/2;
  if(bgT<ac.currentTime)bgT=ac.currentTime+.05;
  while(bgT<ac.currentTime+.35){const k=bgS%32;tone(m.mel[k],bgT,sp*.9,'square',.022);tone(m.bass[k],bgT,sp*1.8,'triangle',.07);bgT+=sp;bgS++}}
 setInterval(bgmTick,100);
 ck('bgm').onchange=()=>{wake();apply()};
 ck('srun').onclick=startRun;ck('endbtn').onclick=startEndless;ck('again').onclick=()=>{ck('over').style.display='none';lastN=-1;resetEnd();load();cd=3;cdLast=0};ck('oexit').onclick=()=>{leaveEndless();showTitle()};ck('srbtn').onclick=()=>{if(srun){srun=false;srLabel()}else startRun()};srLabel();
+ck('winagain').onclick=endWin;ck('winpick').onclick=()=>{ck('pick').open=true};ck('winhome').onclick=()=>{endWin();showTitle()};
 ck('cont').onclick=()=>{started=true;ck('title').style.display='none'};
 let sure=0;
 ck('fresh').onclick=()=>{if(!sure){sure=1;ck('fresh').textContent='⚠ 정말요? 한 번 더 누르면 전부 지워져요';setTimeout(()=>{sure=0;ck('fresh').textContent='🔄 리셋하기 (처음부터)'},4000);return}
