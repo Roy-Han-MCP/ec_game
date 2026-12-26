@@ -82,8 +82,8 @@ nav button,#joy-pad{pointer-events:auto}
 </head>
 <body>
 <div id="bar"><button id="menubtn" style="flex:none;height:auto;padding:10px 14px;font-size:20px;border-radius:14px;background:#343a40;box-shadow:0 3px 0 rgba(0,0,0,.35)"></button><select id="s" aria-label="방 고르기" style="display:none;font:18px Jua,sans-serif;padding:4px 8px;border-radius:8px"></select> <details id="pick"><summary>스테이지</summary><p><small style="display:block;margin-bottom:6px;line-height:1.8"><b style="color:#2f9e44">■ 1~10 쉬움</b> <b style="color:#1c7ed6">■ 11~40 보통</b> <b style="color:#f08c00">■ 41~70 어려움</b> <b style="color:#e03131">■ 71~100 매우매우 어려움</b> <b style="color:#7048e8">■ 👹 보스 (10, 40, 70, 100)</b></small><span id="grid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px"></span><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details> <span id="h" aria-live="polite"></span>
-<details id="help"><summary>설명</summary><p>노란 문에 닿으면 다음 방이에요.<br>◀ ▶ 이동, 점프<br><b>2단 점프</b>: 점프를 누르고, 공중에서 한 번 더 누르기. 가장 높이 올라갔을 때 누르면 제일 높이 가요.<br>키보드: 방향키, 스페이스<br>또는 A 왼쪽, D 오른쪽, S·F·W 점프<br>흰 가시에 닿거나 떨어지면 그 방 처음부터.<br>보스전은 이지·노말·익스퍼트 중에 골라요. 목숨은 3개·2개·1개예요. 키보드는 1·2·3으로 골라요.<br>숨은 가시, 가짜 바닥, 도망가는 문 조심!<br>뒤로 갈수록 어려워져요.<br>한 방에서 5번 죽으면 <b>쉽게 하기</b>가 켜져요. 하트 3개가 생기고 장애물이 느려져요. 버튼으로 끄고 켤 수 있어요.<br>바닥 버튼: 밟으면 3초 동안 빨라지거나 느려져요. 색이 똑같아서 밟아 봐야 알아요.<br>깜빡이는 발판은 흐려지면 사라지고, 바람은 위로 띄워요.<br>노란 판은 스프링, 톱니는 닿으면 안 돼요.<br>설명을 열면 게임이 멈춰요.<br><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details>
-<details id="set"><summary>게임설정</summary><p><input type="checkbox" id="spd" hidden><label><input type="checkbox" id="bgm"> 배경음악</label><br><label><input type="checkbox" id="joy"> 조이스틱 사용 (끄면 버튼)</label><br><label><input type="checkbox" id="snd"> 소리</label><br><label><input type="checkbox" id="slow"> 장애물 느리게 하기</label><br><label><input type="checkbox" id="big"> 큰 버튼</label><br><label><input type="checkbox" id="gemar"> 다이아 위치 표시 (화살표)</label><br><label><input type="checkbox" id="noclr"> 클리어 글씨 안 나오기</label><br><button id="reset" style="height:48px;width:100%">1번 방부터 다시</button><br><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details>
+<details id="help"><summary>설명</summary><p>노란 문에 닿으면 다음 방이에요.<br>◀ ▶ 이동, 점프<br><b>2단 점프</b>: 점프를 누르고, 공중에서 한 번 더 누르기. 가장 높이 올라갔을 때 누르면 제일 높이 가요.<br>키보드: 방향키, 스페이스<br>또는 A 왼쪽, D 오른쪽, S·F·W 점프<br>흰 가시에 닿거나 떨어지면 그 방 처음부터.<br>보스전은 이지·노말·익스퍼트 중에 골라요. 목숨은 3개·2개·1개예요. 키보드는 1·2·3으로 골라요.<br>숨은 가시, 가짜 바닥, 가짜 다이아, 도망가는 문 조심!<br>뒤로 갈수록 어려워져요.<br>한 방에서 5번 죽으면 <b>쉽게 하기</b>가 켜져서 목숨이 2개, 10번 죽으면 3개가 돼요. 장애물도 느려져요. 화면 버튼이나 게임설정에서 끌 수 있어요.<br>바닥 버튼: 밟으면 3초 동안 빨라지거나 느려져요. 색이 똑같아서 밟아 봐야 알아요.<br>깜빡이는 발판은 흐려지면 사라지고, 바람은 위로 띄워요.<br>노란 판은 스프링, 톱니는 닿으면 안 돼요.<br>설명을 열면 게임이 멈춰요.<br><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details>
+<details id="set"><summary>게임설정</summary><p><input type="checkbox" id="spd" hidden><label><input type="checkbox" id="bgm"> 배경음악</label><br><label><input type="checkbox" id="joy"> 조이스틱 사용 (끄면 버튼)</label><br><label><input type="checkbox" id="snd"> 소리</label><br><label><input type="checkbox" id="slow"> 장애물 느리게 하기</label><br><label><input type="checkbox" id="big"> 큰 버튼</label><br><label><input type="checkbox" id="ezauto"> 쉽게 하기 (끄면 쉽게 하기 취소)</label><br><label><input type="checkbox" id="gemar"> 다이아 위치 표시 (화살표)</label><br><label><input type="checkbox" id="noclr"> 클리어 글씨 안 나오기</label><br><button id="reset" style="height:48px;width:100%">1번 방부터 다시</button><br><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details>
 <details id="shop"><summary>캐릭터</summary><p><b id="coin"></b> (방 하나 처음 깨면 2코인, 다이아를 다 먹고 깨면 2코인 더, 보스를 처음 이기면 노말 3코인·익스퍼트 10코인 더)<span id="items"></span><br><input id="code" placeholder="비밀 코드" aria-label="비밀 코드" autocomplete="off" style="width:100%;box-sizing:border-box;font:18px Jua,sans-serif;margin-top:10px;padding:8px;user-select:text;-webkit-user-select:text"><button id="ok" style="height:44px;width:100%;margin-top:6px;font-size:18px">확인</button><span id="res" aria-live="polite"></span><br><br><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details>
 <details id="cloth"><summary>옷</summary><p><b id="coin2"></b><span id="items2"></span><br><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details>
 <button id="homebtn" style="flex:none;height:auto;padding:10px 14px;font-size:20px;border-radius:14px;background:#495057;box-shadow:0 3px 0 rgba(0,0,0,.35)">🏠</button>
@@ -115,7 +115,7 @@ function fit(){let hh=60;try{hh=document.querySelector('body>div').offsetHeight+
  for(const e of document.querySelectorAll('nav>*')){const b=e.getBoundingClientRect();if(!b.height)continue;
   navH=Math.max(navH,(c.bottom-b.top)*z);
   if(e.id=='j')navR=(b.left-c.left)*z;else navL=Math.max(navL,(b.right-c.left)*z)}}
-new ResizeObserver(fit).observe(document.body);fit();
+const sizes=new ResizeObserver(fit);sizes.observe(document.body);sizes.observe(document.getElementById('bar'));fit();
 const keys={l:0,r:0};
 const rooms=[
  {s:[[0,400,130],[190,400,170]],k:[],t:[{type:'pop',x:240,y:400,at:205}],d:[320,400],msg:'문까지 가면 돼. 쉽지?'},
@@ -172,21 +172,22 @@ function mirror(q){const W=q.w||360,fx=(x,w)=>W-x-w,a=v=>[fx(v[0],v[2]),...v.sli
   t:q.t.map(o=>({...o,x:fx(o.x,28),at:W-o.at-16,l:o.ty?fx(o.l,90):0,mir:1})),
   m:(q.m||[]).map(([x,y,am,ph,w])=>[fx(x,w),y,-am,ph,w]),sp:(q.sp||[]).map(([x,y])=>[fx(x,24),y]),z:(q.z||[]).map(([x,...r])=>[W-x,...r]),
   pads:q.pads.map(([x,...r])=>[fx(x,16),...r]),d:[fx(q.d[0],20),q.d[1]],run:q.run&&[fx(q.run[0],20),q.run[1]]}}
-// 쉽게 하기: 한 방에서 EZ_FAILS번 죽으면 켜진다. fails는 이 방에서 죽은 횟수, ezOff는 취소했는지, stand는 마지막으로 선 바닥
-const EZ_FAILS=5,EZ_HEARTS=3;let fails=0,ez=false,ezOff=false,hearts=0,stand=null;
-function setEasy(on){ez=on;hearts=on?EZ_HEARTS:0}
+// 쉽게 하기: 한 방에서 EZ_FAILS번 죽으면 목숨 2개, 그 두 배로 죽으면 3개가 된다. hearts는 덤 목숨으로, 다 쓴 뒤 한 번 더 맞으면 죽는다.
+// fails는 이 방에서 죽은 횟수, ezOff는 취소했는지, stand는 마지막으로 선 바닥
+const EZ_FAILS=5;let fails=0,ez=false,ezOff=false,hearts=0,extra=0,stand=null;
+function setEasy(on){ez=on;hearts=extra=on?(fails>=EZ_FAILS*2?2:1):0}
 // 하트 하나로 버틴다. 구멍에 빠졌으면 마지막으로 선 바닥으로 돌아가고 가짜 바닥도 되돌린다
-function useHeart(fell){hearts--;pinv=1.5;note=`앗! 하트가 ${hearts}개 남았어요`;noteT=1.5;beep(500,200,.3);if(!fell)return;
+function useHeart(fell){hearts--;pinv=1.5;note=`앗! 목숨이 ${hearts+(B?B.life:1)}개 남았어요`;noteT=1.5;beep(500,200,.3);if(!fell)return;
  p.x=stand.x;p.y=stand.y;p.vx=p.vy=0;p.j=J0();R.f=(rooms[n].f||[]).map(a=>({a,fall:0,v:0}))}
 function load(){
  if(swapped){rooms[swapped[0]]=swapped[1];swapped=null}
- if(lastN!==n){fails=0;ezOff=false;tm=0;growT=0;lastN=n;cpX=0;cpG=[];bossLevel=1;picking=!!rooms[n].boss&&!srun;if(picking)showLevels()}
+ if(lastN!==n){trickT=0;fails=0;ezOff=false;tm=0;growT=0;lastN=n;cpX=0;cpG=[];bossLevel=1;picking=!!rooms[n].boss&&!srun;if(picking)showLevels()}
  const q=rooms[n];if(tall!=q.d[1]<300){tall=!tall;fit()}
  R={s:q.s,f:(q.f||[]).map(a=>({a,fall:0,v:0})),k:q.k,t:q.t.map(o=>({...o,on:0,v:0,cy:o.y}))};
- door={x:q.d[0],y:q.d[1],moved:0};wt=0;bt=0;clk=0;hist=[];ghostT=0;shield=AB().hero?1:0;pinv=0;R.gems=(q.gems||[]).map((a,i)=>({x:a[0],y:a[1],hard:a[2],mid:a[3],got:cpX&&cpG[i]?1:0}));R.mon=(q.mon||[]).map(a=>({x0:a[0],amp:a[1],ph:a[2],sp:1.1,dead:0}));B=q.boss?mkBoss(q.boss):null;E=q.endless?mkE():null;
+ door={x:q.d[0],y:q.d[1],moved:0};wt=0;bt=0;clk=0;hist=[];ghostT=0;shield=AB().hero?1:0;pinv=0;R.gems=(q.gems||[]).map((a,i)=>({x:a[0],y:a[1],hard:a[2],mid:a[3],got:cpX&&cpG[i]?1:0}));R.fake=(q.fake||[]).map(a=>({x:a[0],y:a[1],hard:n>9,got:0}));R.mon=(q.mon||[]).map(a=>({x0:a[0],amp:a[1],ph:a[2],sp:1.1,dead:0}));B=q.boss?mkBoss(q.boss):null;E=q.endless?mkE():null;
  p={x:cpX||20,y:382,vx:0,vy:0,j:J0(),face:1,groundY:382};
  p.wasGrounded=true;p.landingFx=0;stand={x:p.x,y:p.y};
- const was=ez;setEasy(fails>=EZ_FAILS&&!ezOff&&!srun&&!endless);if(ez&&!was){note='😊 쉽게 하기!\n하트 3개, 장애물은 느리게';noteT=3}
+ const was=extra;setEasy(fails>=EZ_FAILS&&ck('ezauto').checked&&!ezOff&&!srun&&!endless);if(extra>was){note=`😊 쉽게 하기!\n목숨 ${B?extra+'개 더':extra+1+'개'}, 장애물은 느리게`;noteT=3}
  dead=0;if(cpX&&q.x==3)wt=(cpX-100)/75+1;hud();
 }
 const sel=document.getElementById('s');
@@ -388,7 +389,8 @@ function jump(){
  if(cd>0||picking||choosingRun||won)return;
  if(!dead&&p.j>0){beep(p.j==J0()?440:660);p.vy=(p.j==J0()?-430:-360)*(AB().jump||1);p.j--;if(/single/.test(rooms[n].gm))p.j=0}
 }
-let shield=0,pinv=0,tm=0,lastN=-1,times={},note='',noteT=0;
+let shield=0,pinv=0,tm=0,lastN=-1,times={},note='',noteT=0,trickT=0; // trickT: 가짜 다이아에 속았다는 큰 글씨가 남은 시간
+
 try{times=JSON.parse(LS.g('malang-times'))||{}}catch(e){}
 // 스피드런: 1번부터 고른 방(10·20·…·100)까지 한 번에 달리는 총 시간. srBest는 {방 수: 최고 기록}
 const RUNS=[10,20,30,40,50,60,70,80,90,100];
@@ -450,8 +452,8 @@ function step(dt,od=dt){
   if(p.vy>0){if(i<still.length)stand={x:Math.max(s[0],Math.min(s[0]+s[2]-16,p.x)),y:s[1]-18};p.y=s[1]-18;p.j=J0();for(const f of R.f)if(f.a[0]==s[0]&&f.a[1]==s[1])f.fall=1}
   else p.y=s[1]+s[3];
   p.vy=0}
- clk+=od;for(const c of rooms[n].cps||[])if(p.x>c+8&&cpX<c+20){cpX=c+20;cpG=(R.gems||[]).map(g=>g.got);beep(800,1300,.12)}for(const ge of R.gems||[])if(ge.mid&&!ge.seen&&gemOn(ge)){ge.seen=1;note='💎 가운데에 다이아가 나타났어요!';noteT=2.5;beep(900,1800,.25)}for(const ge of R.gems||[])if(!ge.got&&gemOn(ge)&&hit(ge.x-18,ge.y-16,36,46)){ge.got=1;beep(1000,1700,.08);if(R.gems.every(x=>x.got)){if(!ck('noclr').checked){note='💎 다이아를 전부 먹었어요!';noteT=2.5}beep(1200,2000,.3)}}conf=conf.filter(c=>(c.x+=c.vx*dt,c.y+=c.vy*dt,c.vy+=320*dt,c.y<VH+20));for(const m of R.mon||[])if(!m.dead){const mx=m.x0+m.amp*Math.sin(clk*m.sp+m.ph);if(hit(mx-9,384,18,16)){if(p.vy>0&&p.y+18<=392){m.dead=1;p.vy=-380;p.j=1;beep(500,900,.12)}else die()}}
- tm+=dt;if(srun)srT+=dt;noteT=Math.max(0,noteT-dt);pinv=Math.max(0,pinv-dt);const q0=rooms[n];if(B)bossStep(dt,od);if(E)endlessStep(dt,od);
+ clk+=od;for(const c of rooms[n].cps||[])if(p.x>c+8&&cpX<c+20){cpX=c+20;cpG=(R.gems||[]).map(g=>g.got);beep(800,1300,.12)}for(const ge of R.gems||[])if(ge.mid&&!ge.seen&&gemOn(ge)){ge.seen=1;note='💎 가운데에 다이아가 나타났어요!';noteT=2.5;beep(900,1800,.25)}for(const ge of R.gems||[])if(!ge.got&&gemOn(ge)&&hit(ge.x-18,ge.y-16,36,46)){ge.got=1;beep(1000,1700,.08);if(R.gems.every(x=>x.got)){if(!ck('noclr').checked){note='💎 다이아를 전부 먹었어요!';noteT=2.5}beep(1200,2000,.3)}}for(const ge of R.fake||[])if(!ge.got&&hit(ge.x-18,ge.y-16,36,46)){ge.got=1;trickT=1.5;beep(900,150,.3)}conf=conf.filter(c=>(c.x+=c.vx*dt,c.y+=c.vy*dt,c.vy+=320*dt,c.y<VH+20));for(const m of R.mon||[])if(!m.dead){const mx=m.x0+m.amp*Math.sin(clk*m.sp+m.ph);if(hit(mx-9,384,18,16)){if(p.vy>0&&p.y+18<=392){m.dead=1;p.vy=-380;p.j=1;beep(500,900,.12)}else die()}}
+ tm+=dt;if(srun)srT+=dt;noteT=Math.max(0,noteT-dt);trickT=Math.max(0,trickT-dt);pinv=Math.max(0,pinv-dt);const q0=rooms[n];if(B)bossStep(dt,od);if(E)endlessStep(dt,od);
  if(/meteor/.test(gm))for(const [x,y] of meteors())if(hit(x-9,y-9,18,18))die();
  if(/press/.test(gm))for(const [x,b] of presses())if(hit(x,-200,30,b+200))die();
  if(/laser/.test(gm))for(const [x,on] of lasers())if(on&&hit(x,-200,4,700))die();
@@ -570,7 +572,7 @@ const BOSS_LOOKS={
   for(const x of [-4,10])shape('#fff',0,()=>{g.moveTo(x-3,44);g.lineTo(x+3,44);g.lineTo(x,38)});
  },
 };
-function drawEasy(){const b=ck('ezbtn'),show=fails>=EZ_FAILS&&!srun&&!endless&&!won&&!picking&&started;b.style.display=show?'block':'none';if(!show)return;
+function drawEasy(){const b=ck('ezbtn'),show=fails>=EZ_FAILS&&ck('ezauto').checked&&!srun&&!endless&&!won&&!picking&&started;b.style.display=show?'block':'none';if(!show)return;
  const c=cv.getBoundingClientRect(),text=ez?'✕ 쉽게 하기 취소':'😊 쉽게 하기';b.style.top=c.top+70*c.height/VH+'px';if(b.textContent!=text){b.textContent=text;b.style.background=ez?'#495057':'#2f9e44'}}
 function draw(dt=1/60){
  const W=rooms[n].w||360,cam=W<VW?(W-VW)/2:Math.max(0,Math.min(p.x-VW*.35,W-VW));
@@ -619,7 +621,7 @@ function draw(dt=1/60){
   for(const o of b.fire){g.fillStyle='#ff7a3d';g.beginPath();g.arc(o.x+7,391,8,0,7);g.fill()}}
  if(E){const x=E.wx;box(x-500,-900,500,1500,'#c0306a');g.fillStyle='#c0306a';for(let y=-900;y<600;y+=24){g.beginPath();g.moveTo(x,y);g.lineTo(x+18,y+12);g.lineTo(x,y+24);g.fill()}}
  for(const c of rooms[n].cps||[]){const on=cpX>=c+20;box(c+8,370,2,30,'#ddd');g.fillStyle=on?'#4ddb7a':'#888';g.beginPath();g.moveTo(c+10,370);g.lineTo(c+24,376);g.lineTo(c+10,382);g.fill()}
- for(const ge of R.gems||[])if(!ge.got&&gemOn(ge)&&(!ge.hard||showGem||near(ge.x,ge.y+7,80))){const b=Math.sin(clk*4+ge.x)*2;g.fillStyle='#5be7ff';g.beginPath();g.moveTo(ge.x,ge.y+b);g.lineTo(ge.x+7,ge.y+7+b);g.lineTo(ge.x,ge.y+14+b);g.lineTo(ge.x-7,ge.y+7+b);g.fill();g.fillStyle='#fff';g.fillRect(ge.x-2,ge.y+3+b,3,3)}
+ for(const ge of [...(R.gems||[]),...(R.fake||[])])if(!ge.got&&gemOn(ge)&&(!ge.hard||showGem||near(ge.x,ge.y+7,80))){const b=Math.sin(clk*4+ge.x)*2;g.fillStyle='#5be7ff';g.beginPath();g.moveTo(ge.x,ge.y+b);g.lineTo(ge.x+7,ge.y+7+b);g.lineTo(ge.x,ge.y+14+b);g.lineTo(ge.x-7,ge.y+7+b);g.fill();g.fillStyle='#fff';g.fillRect(ge.x-2,ge.y+3+b,3,3)}
  for(const m of R.mon||[])if(!m.dead){const mx=m.x0+m.amp*Math.sin(clk*m.sp+m.ph),dir=Math.cos(clk*m.sp+m.ph)>0?1:-1,wob=Math.sin(clk*14)*1.5;
   g.fillStyle='#9c36b5';g.beginPath();g.roundRect(mx-9,384,18,14,[8,8,3,3]);g.fill();box(mx-9,398,6,2+wob/1.5,'#5f1f73');box(mx+3,398,6,2-wob/1.5,'#5f1f73');
   box(mx-5,388,4,5,'#fff');box(mx+1,388,4,5,'#fff');box(mx-4+dir,390,2,3,'#111');box(mx+2+dir,390,2,3,'#111');box(mx-9,384,3,3,'#ffd45c');box(mx+6,384,3,3,'#ffd45c')}
@@ -672,12 +674,14 @@ function draw(dt=1/60){
  g.textAlign='center';
  if(B){g.fillStyle='#fff';g.font='20px Jua,sans-serif';g.textAlign='center';g.fillText('👹 '+'❤'.repeat(Math.max(0,B.hp))+'🖤'.repeat(B.c.hp-Math.max(0,B.hp)),VW/2,30);
   g.font='16px Jua,sans-serif';g.textAlign='left';g.fillText('나 '+'🧡'.repeat(dead?0:B.life)+'🖤'.repeat(dead?B.c.life:B.c.life-B.life),8,30);if(!picking)g.fillText(B.c.mark+B.c.name,8,50);g.textAlign='center'}
- if(ez&&!won){g.fillStyle='#fff';g.font='16px Jua,sans-serif';g.textAlign='left';g.fillText('😊 '+'💚'.repeat(hearts)+'🖤'.repeat(EZ_HEARTS-hearts),8,B?70:18);g.textAlign='center'}
+ if(ez&&!won){g.fillStyle='#fff';g.font='16px Jua,sans-serif';g.textAlign='left';const own=B?0:1,left=hearts+(dead?0:own);g.fillText('😊 '+'💚'.repeat(left)+'🖤'.repeat(extra+own-left),8,B?70:18);g.textAlign='center'}
  if(/dark/.test(rooms[n].gm)&&!won){const x=p.x+8-cam,y=p.y+9-camy,v=g.createRadialGradient(x,y,45,x,y,110);v.addColorStop(0,'rgba(8,4,20,0)');v.addColorStop(1,'rgba(8,4,20,.97)');box(0,0,VW,VH,v)}
  // 다이아 화살표: 화면 안이면 다이아 바로 위(맨 위쪽이면 아래), 화면 밖이면 가장자리에서 가리킴
  if(showGem&&!won&&!E)for(const ge of R.gems||[]){if(ge.got||!gemOn(ge))continue;const sx=ge.x-cam,sy=ge.y+7-camy,on=sx>=0&&sx<=VW&&sy>=0&&sy<=VH;
   const cx=Math.max(16,Math.min(VW-16,sx)),cy=on?sy+(sy<66?28:-28):Math.max(40,Math.min(VH-100,sy)),an=Math.atan2(sy-cy,sx-cx);
   g.save();g.translate(cx,cy);g.globalAlpha=.85;g.fillStyle='#5be7ff';g.beginPath();g.arc(0,0,11,0,7);g.fill();g.rotate(an);g.fillStyle='#17112e';g.beginPath();g.moveTo(8,0);g.lineTo(-3,-5);g.lineTo(-3,5);g.fill();g.restore()}
+ if(trickT>0){g.save();g.textAlign='center';g.lineJoin='round';g.lineWidth=8;g.strokeStyle='#17112e';g.fillStyle='#ffd45c';g.globalAlpha=Math.min(1,trickT*3);
+  for(const [text,size,y] of [['속았지?',64,0],['가짜 다이아!',42,56]]){g.font=size+'px Jua,sans-serif';const ty=VH*(PORT?.45:.32)+y;g.strokeText(text,VW/2,ty);g.fillText(text,VW/2,ty)}g.restore()}
  if(noteT>0){g.save();g.textAlign='center';g.fillStyle='#ffd45c';g.font='22px Jua,sans-serif';note.split('\n').forEach((s,i)=>g.fillText(s,VW/2,(fails>=EZ_FAILS?142:110)+i*28));g.restore()}
  // 보스 낙하 공격 예고는 카메라가 움직여도 화면 위쪽에 표시한다.
  if(B)for(const o of B.list)if(o.t>0){
@@ -696,9 +700,9 @@ for(const id of ['l','r','j']){
 const cfg=document.getElementById('set'),ck=id=>document.getElementById(id);
 let ac;
 function beep(f,to=f,d=.09){if(!ck('snd').checked)return;try{ac=ac||new AudioContext();ac.resume();const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime;o.type='square';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+d);v.gain.value=.06;o.connect(v).connect(ac.destination);o.start();o.stop(t+d)}catch(e){}}
-const opts=['snd','slow','big','joy','bgm','spd','noclr'],joy=ck('joy-pad');
+const opts=['snd','slow','big','joy','bgm','spd','noclr','ezauto'],joy=ck('joy-pad');
 function apply(){const j=ck('joy').checked;joy.style.display=j?'block':'none';ck('l').style.display=ck('r').style.display=j?'none':'';for(const id of ['l','r','j'])ck(id).style.height=ck('big').checked?'96px':'';joy.style.transform=ck('big').checked?'scale(1.15)':'';keys.l=keys.r=0;fit();try{LS.s('malang-cfg2',JSON.stringify(opts.map(i=>ck(i).checked)));LS.s('malang-spd',ck('spd').checked?'1':'0')}catch(e){}}
-ck('snd').checked=true;ck('bgm').checked=true;try{ck('spd').checked=LS.g('malang-spd')=='1'}catch(e){}
+ck('snd').checked=ck('bgm').checked=ck('ezauto').checked=true;try{ck('spd').checked=LS.g('malang-spd')=='1'}catch(e){}
 try{const v=JSON.parse(LS.g('malang-cfg2'));if(v)opts.forEach((i,k)=>{if(v[k]!==undefined&&i!='spd')ck(i).checked=v[k]})}catch(e){}
 for(const i of opts)ck(i).onchange=apply;
 apply();shop();
@@ -952,6 +956,11 @@ for(const q of rooms){const above=a=>a[1]<400,low=q.s.filter(a=>!above(a));
  if(low.reduce((sum,a)=>sum+a[2],0)>=q.w/2)continue;
  q.s=[[0,400,q.w],...q.s.filter(above)];q.k=q.k.filter(a=>a[1]<=400);
  for(const key of ['f','m','bl'])q[key]=(q[key]||[]).filter(above)}
+// 가짜 다이아: 진짜와 똑같이 생겼지만 닿으면 사라진다. 4번 방부터 1개, 41번부터 2개이고, 둘 자리가 없는 방은 뺀다. 진짜·문·가시·출발 자리와 떨어진 바닥 위에 둔다
+for(let r=3;r<100;r++){const q=rooms[r];if(q.boss)continue;q.fake=[];const spots=[];
+ for(const [x,y,w] of q.s)for(let gx=x+20;gx<=x+w-20;gx+=10){const gy=y==400?335:y-26,far=(a,b,d)=>Math.hypot(a-gx,b-gy)>d;
+  if((y<400||gx>=100)&&gx<=(q.w||360)-20&&q.gems.every(e=>far(e[0],e[1],80))&&far(q.d[0]+10,q.d[1]-20,70)&&!q.k.some(k=>k[1]==y&&k[0]<gx+16&&k[0]+k[2]>gx-16))spots.push([gx,gy])}
+ for(let k=0;k<(r<40?1:2);k++){const free=spots.filter(a=>q.fake.every(b=>Math.hypot(a[0]-b[0],a[1]-b[1])>100));if(free.length)q.fake.push(free[(r*37+k*53)%free.length])}}
 rooms[0].msg='◀ ▶ 로 움직이고, 점프로 가시를 넘어요!';rooms[1].msg='점프 중에 한 번 더 누르면 2단 점프!';rooms[2].msg='노란 문에 닿으면 클리어! 💎도 모아 봐요';
 
 
@@ -992,6 +1001,8 @@ syncName();
 function showBar(on){ck('bar').classList.toggle('tuck',!on);ck('menubtn').textContent=on?'✕ 버튼 숨기기':'☰ 버튼 보기';if(!on)document.querySelectorAll('#bar details[open]').forEach(d=>d.open=false);fit()}
 // 끄면 하던 자리에서 이어 하고, 다시 켜면 하트를 거듭 채우지 못하게 방 처음부터 한다
 ck('ezbtn').onclick=()=>{ezOff=ez;ck('ezbtn').blur();if(ezOff){setEasy(false);note='쉽게 하기를 껐어요';noteT=2}else load()};
+// 게임설정에서 끄면 모든 방에서 안 켜지고, 켜면 5번 넘게 죽은 방은 쉽게 다시 시작한다
+ck('ezauto').addEventListener('change',()=>{ezOff=false;if(!ck('ezauto').checked)setEasy(false);else if(fails>=EZ_FAILS&&!srun&&!endless&&!won)load()});
 ck('menubtn').onclick=()=>{const on=ck('bar').classList.contains('tuck');LS.s('malang-bar',on?'1':'0');showBar(on);ck('menubtn').blur()};showBar(LS.g('malang-bar')=='1');
 ck('rankbtn').onclick=()=>openRanks(rankLen);ck('rankclose').onclick=()=>{ck('ranks').style.display='none'};ck('winsend').onclick=sendRun;ck('rankdel').onclick=removeRun;
 let sure=0;
