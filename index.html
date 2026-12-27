@@ -22,8 +22,9 @@ button:active{filter:brightness(1.3)}
 #joy-pad~#j{margin-left:auto}
 #help,#set,#shop,#pick,#cloth,#quest{display:inline-block;margin-left:0}
 body>div:first-of-type{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;max-width:96vw}
-#bar.tuck>details:not([open],#pick),#bar.tuck>details:not(#pick)>summary,#bar.tuck>button:not(#menubtn){display:none!important}
-@media(max-width:480px){#bar.tuck{gap:6px}#bar.tuck>#menubtn,#bar.tuck>#pick>summary{font-size:17px!important;padding:10px!important}#bar.tuck>#h{font-size:14px}}
+#bar.tuck>details:not([open],#pick),#bar.tuck>details:not(#pick)>summary,#bar.tuck>button:not(#menubtn,#homebtn){display:none!important}
+#bar.tuck>#h{order:1}
+@media(max-width:480px){#bar.tuck{gap:5px}#bar.tuck>#menubtn,#bar.tuck>#homebtn,#bar.tuck>#pick>summary{font-size:15px!important;padding:11px 8px!important}#bar.tuck>#homebtn{height:41px!important;line-height:1;padding:0 10px!important}#bar.tuck>#h{font-size:12px}}
 summary{list-style:none;cursor:pointer;padding:10px 16px;border-radius:14px;color:#fff;font-size:20px;font-weight:bold;box-shadow:0 3px 0 rgba(0,0,0,.35);background:var(--key)}
 summary::-webkit-details-marker{display:none}
 #pick>summary{background:#e8590c}
@@ -31,6 +32,11 @@ summary::-webkit-details-marker{display:none}
 #shop>summary{background:#d6336c}
 #cloth>summary{background:#9c36b5}
 #quest>summary{background:#b8860b}
+#gift{gap:10px}#gift h1,#gift p{margin:0}#gift>button{flex:none;width:min(80vw,320px);height:60px}
+#giftdays{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(90vw,360px)}
+#giftdays span{padding:10px 2px;border-radius:12px;background:#495057;font-size:17px;line-height:1.4}
+#giftdays span.ok{background:#2f9e44}#giftdays span.now{background:#b8860b;outline:3px solid #ffd45c}#giftdays span:last-child{grid-column:span 2}
+@media(orientation:landscape){#giftdays{grid-template-columns:repeat(8,1fr);width:min(94vw,700px)}}
 .goal{display:block;margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(106,85,194,.16);line-height:1.35;font-size:16px}
 .goal b{float:right;margin-left:8px;color:#b8860b}
 .goal progress{display:block;width:100%;height:10px;margin-top:5px;accent-color:#2f9e44}
@@ -46,7 +52,7 @@ nav button,#joy-pad{pointer-events:auto}
  nav button{flex:0 0 84px;height:72px}
  #j{flex:0 0 120px;margin-left:auto}
 }
-#over,#runs,#naming,#ranks{position:fixed;inset:0;z-index:21;background:rgba(15,10,35,.93);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+#over,#runs,#naming,#ranks,#gift{position:fixed;inset:0;z-index:21;background:rgba(15,10,35,.93);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
 #over button{flex:none;width:min(80vw,320px);height:64px;font-size:24px}
 #lvl{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(94vw,460px);box-sizing:border-box;padding:12px;border-radius:14px;background:rgba(15,10,35,.93);border:3px solid var(--key);color:#fff;text-align:center;z-index:6}
 #lvl div{display:flex;gap:8px;margin-top:10px}
@@ -87,7 +93,7 @@ nav button,#joy-pad{pointer-events:auto}
 </head>
 <body>
 <div id="bar"><button id="menubtn" style="flex:none;height:auto;padding:10px 14px;font-size:20px;border-radius:14px;background:#343a40;box-shadow:0 3px 0 rgba(0,0,0,.35)"></button><select id="s" aria-label="방 고르기" style="display:none;font:18px Jua,sans-serif;padding:4px 8px;border-radius:8px"></select> <details id="pick"><summary>스테이지</summary><p><small style="display:block;margin-bottom:6px;line-height:1.8"><b style="color:#2f9e44">■ 1~10 쉬움</b> <b style="color:#1c7ed6">■ 11~40 보통</b> <b style="color:#f08c00">■ 41~70 어려움</b> <b style="color:#e03131">■ 71~100 매우매우 어려움</b> <b style="color:#7048e8">■ 👹 보스 (10, 40, 70, 100)</b></small><span id="grid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px"></span><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details> <span id="h" aria-live="polite"></span>
-<details id="help"><summary>설명</summary><p>노란 문에 닿으면 다음 방이에요.<br>◀ ▶ 이동, 점프<br><b>2단 점프</b>: 점프를 누르고, 공중에서 한 번 더 누르기. 가장 높이 올라갔을 때 누르면 제일 높이 가요.<br>키보드: 방향키, 스페이스<br>또는 A 왼쪽, D 오른쪽, S·F·W 점프<br>흰 가시에 닿거나 떨어지면 그 방 처음부터.<br>보스전은 이지·노말·익스퍼트 중에 골라요. 목숨은 3개·2개·1개예요. 가끔 이동 버튼의 왼쪽과 오른쪽이 바뀌어요. 키보드는 1·2·3으로 골라요.<br>숨은 가시, 가짜 바닥, 가짜 다이아, 도망가는 문 조심!<br><b>📜 미션</b>: 날마다 바뀌는 퀘스트 3개와 어려운 미션 11개를 하면 코인을 받아요.<br>뒤로 갈수록 어려워져요.<br>한 방에서 5번 죽으면 <b>쉽게 하기</b>가 켜져서 목숨이 2개, 10번 죽으면 3개가 돼요. 장애물도 느려져요. 화면 버튼이나 게임설정에서 끌 수 있어요.<br>바닥 버튼: 밟으면 3초 동안 빨라지거나 느려져요. 색이 똑같아서 밟아 봐야 알아요.<br>깜빡이는 발판은 흐려지면 사라지고, 바람은 위로 띄워요.<br>노란 판은 스프링, 톱니는 닿으면 안 돼요.<br>설명을 열면 게임이 멈춰요.<br><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details>
+<details id="help"><summary>설명</summary><p>노란 문에 닿으면 다음 방이에요.<br>◀ ▶ 이동, 점프<br><b>2단 점프</b>: 점프를 누르고, 공중에서 한 번 더 누르기. 가장 높이 올라갔을 때 누르면 제일 높이 가요.<br>키보드: 방향키, 스페이스<br>또는 A 왼쪽, D 오른쪽, S·F·W 점프<br>흰 가시에 닿거나 떨어지면 그 방 처음부터.<br>보스전은 이지·노말·익스퍼트 중에 골라요. 목숨은 3개·2개·1개예요. 가끔 이동 버튼의 왼쪽과 오른쪽이 바뀌어요. 키보드는 1·2·3으로 골라요.<br>숨은 가시, 가짜 바닥, 가짜 다이아, 도망가는 문 조심!<br><b>📜 미션</b>: 날마다 바뀌는 퀘스트 3개와 어려운 미션 11개를 하면 코인을 받아요. 일일 보상도 하루에 한 번 받을 수 있어요.<br>뒤로 갈수록 어려워져요.<br>한 방에서 5번 죽으면 <b>쉽게 하기</b>가 켜져서 목숨이 2개, 10번 죽으면 3개가 돼요. 장애물도 느려져요. 화면 버튼이나 게임설정에서 끌 수 있어요.<br>바닥 버튼: 밟으면 3초 동안 빨라지거나 느려져요. 색이 똑같아서 밟아 봐야 알아요.<br>깜빡이는 발판은 흐려지면 사라지고, 바람은 위로 띄워요.<br>노란 판은 스프링, 톱니는 닿으면 안 돼요.<br>설명을 열면 게임이 멈춰요.<br><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details>
 <details id="set"><summary>게임설정</summary><p><input type="checkbox" id="spd" hidden><label><input type="checkbox" id="bgm"> 배경음악</label><br><label><input type="checkbox" id="joy"> 조이스틱 사용 (끄면 버튼)</label><br><label><input type="checkbox" id="snd"> 소리</label><br><label><input type="checkbox" id="slow"> 장애물 느리게 하기</label><br><label><input type="checkbox" id="big"> 큰 버튼</label><br><label><input type="checkbox" id="ezauto"> 많이 죽으면 쉽게 하기</label><br><label><input type="checkbox" id="gemar"> 다이아 위치 표시 (화살표)</label><br><label><input type="checkbox" id="noclr"> 클리어 글씨 안 나오기</label><br><button id="reset" style="height:48px;width:100%">1번 방부터 다시</button><br><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details>
 <details id="shop"><summary>캐릭터</summary><p><b id="coin"></b> (방 하나 처음 깨면 2코인, 다이아를 다 먹고 깨면 2코인 더, 보스를 처음 이기면 노말 3코인·익스퍼트 10코인 더)<span id="items"></span><br><input id="code" placeholder="비밀 코드" aria-label="비밀 코드" autocomplete="off" style="width:100%;box-sizing:border-box;font:18px Jua,sans-serif;margin-top:10px;padding:8px;user-select:text;-webkit-user-select:text"><button id="ok" style="height:44px;width:100%;margin-top:6px;font-size:18px">확인</button><span id="res" aria-live="polite"></span><br><br><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details>
 <details id="cloth"><summary>옷</summary><p><b id="coin2"></b><span id="items2"></span><br><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details>
@@ -102,6 +108,7 @@ nav button,#joy-pad{pointer-events:auto}
 <div id="naming" style="display:none"><h1>😀 별명을 정해요</h1><p>한글, 영어, 숫자로 8글자까지예요.<br>진짜 이름이나 전화번호는 쓰지 마세요.</p><form id="nameform"><input id="nick" maxlength="8" autocomplete="off" placeholder="별명"><button style="background:#2f9e44">확인</button><button type="button" id="namelater" style="background:#495057">나중에</button></form></div>
 <div id="ranks" style="display:none"><h1>🏆 모두의 기록</h1><div id="ranktabs"></div><ol id="ranklist"></ol><div id="rankbtns"><button id="rankdel" style="background:#c92a2a"></button><button id="rankclose" style="background:#495057">닫기</button></div></div>
 <div id="win" style="display:none"><div><h1>🎉 축하해요! 🎉</h1><p id="wininfo"></p><button id="winsend" style="display:none;width:100%;margin-bottom:10px;background:#b8860b">🏆 모두의 기록에 올리기</button><div id="winbtns"><button id="winagain" style="background:#2f9e44">🔁 처음부터</button><button id="winpick" style="background:#1c7ed6">🗺 스테이지</button><button id="winhome" style="background:#495057">🏠 홈으로</button></div></div></div>
+<div id="gift" style="display:none"><h1>🎁 일일 보상</h1><div id="giftdays"></div><p>날마다 이어서 받으면 코인이 점점 많아져요!</p><button id="giftok" style="background:#2f9e44"></button></div>
 <div id="over" style="display:none"><h1>💀 게임 오버</h1><p id="oinfo"></p><button id="again">🔁 다시 하기</button><button id="oexit" style="background:#495057">🏠 나가기</button></div>
 <div id="title" style="display:none"><h1>속지 마 말랑이</h1><p id="tinfo"></p><button id="cont">▶ 이어서 하기</button><button id="srun" style="background:#c2255c">⚡ 스피드런 시작</button><button id="endbtn" style="background:#5f3dc4">♾ 무한모드</button><small id="endbest"></small><button id="rankbtn" style="background:#b8860b">🏆 모두의 기록</button><button id="namebtn"></button><button id="fresh">🔄 리셋하기 (처음부터)</button><small>처음부터 하면 코인, 캐릭터, 옷, 기록이 모두 사라져요</small></div>
 <script>
@@ -379,11 +386,21 @@ function shop(){const box=document.getElementById('items');if(!box)return;box.in
 // 일일 퀘스트: 날마다 DAILY에서 3개를 고른다. id는 questEvent로 들어오는 사건 이름이고, 다 하면 코인을 바로 준다
 const DAILY=[['rooms','방 8개 깨기',8,5],['safe','안 죽고 방 4개 이어서 깨기',4,8],['gems','다이아 10개 먹고 방 깨기',10,6],['boss','보스 한 번 이기기',1,10],
  ['fake','가짜 다이아 3개 찾기',3,5],['mon','괴물 5마리 밟기',5,5],['endless','무한모드에서 300m 가기',300,6],['srun','스피드런 끝까지 하기',1,10]];
-const DAILY_BONUS=10,today=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
+const DAILY_BONUS=10,today=(ago=0)=>{const d=new Date();d.setDate(d.getDate()-ago);return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
 // feats: run은 안 죽고 이어서 깬 방 번호들, clean은 안 맞고 보스를 이겼는지, got은 받은 미션
 const newFeats=()=>({run:[],clean:0,got:[]}),newDay=()=>({day:today(),num:{},got:[],all:0});
 let feats=newFeats(),daily=newDay(),cheers=[];
 try{feats={...feats,...JSON.parse(LS.g('malang-mission'))};const d=JSON.parse(LS.g('malang-daily'));if(d&&d.day==today())daily=d}catch(e){console.warn('미션 불러오기 실패',e)}
+// 일일 보상: 하루에 한 번 받는다. days는 이어서 받은 날 수이고, 하루를 거르면 1일째부터, 7일째 다음도 1일째부터다
+const GIFTS=[3,4,5,6,7,8,20];let gift={day:'',days:0};try{gift={...gift,...JSON.parse(LS.g('malang-gift'))}}catch(e){console.warn('일일 보상 불러오기 실패',e)}
+const giftReady=()=>gift.day!=today(),giftIndex=()=>giftReady()?(gift.day==today(1)?gift.days%GIFTS.length:0):(gift.days-1)%GIFTS.length;
+let giftOpen=false;
+function showGift(){giftOpen=true;const at=giftIndex(),ready=giftReady(),box=ck('giftdays');box.innerHTML='';
+ GIFTS.forEach((coin,i)=>{const el=document.createElement('span'),got=i<at||i==at&&!ready;el.className=got?'ok':i==at?'now':'';el.innerHTML=`${i+1}일째<br>${got?'✓':`+${coin}`}`;box.append(el)});
+ ck('giftok').textContent=ready?`${GIFTS[at]}코인 받기`:'닫기 (내일 또 와요)';ck('gift').style.display='flex'}
+function takeGift(){ck('gift').style.display='none';ck('giftok').blur();giftOpen=false;if(!giftReady())return;
+ const at=giftIndex();gift={day:today(),days:at+1};try{LS.s('malang-gift',JSON.stringify(gift))}catch(e){console.warn('일일 보상 저장 실패',e)}
+ cheer(`🎁 일일 보상 ${at+1}일째`,GIFTS[at]);save();if(ck('quest').open)drawGoals()}
 function dailyList(){if(daily.day!=today())daily=newDay();let seed=[...daily.day].reduce((a,c)=>(a*31+c.charCodeAt(0))%99991,7);const pool=[...DAILY],list=[];
  while(list.length<3){seed=(seed*137+41)%99991;list.push(pool.splice(seed%pool.length,1)[0])}return list}
 function saveGoals(){try{LS.s('malang-mission',JSON.stringify(feats));LS.s('malang-daily',JSON.stringify(daily))}catch(e){console.warn('미션 저장 실패',e)}}
@@ -394,14 +411,15 @@ function roomCleared(gems){questEvent('rooms');questEvent('safe');questEvent('ge
  if(ez)return;if(!feats.run.includes(n))feats.run.push(n);if(B&&!B.hurt&&bossLevel)feats.clean=1}
 function runBroken(){feats.run=[];const goal=DAILY.find(q=>q[0]=='safe')[2];if((daily.num.safe|0)<goal)daily.num.safe=0;saveGoals()}
 function giveGoals(){const list=dailyList();
- for(const [id,name,goal,coin] of list)if(!daily.got.includes(id)&&(daily.num[id]|0)>=goal){daily.got.push(id);cheer('📅 '+name,coin)}
+ for(const [id,name,goal,coin] of list)if(!daily.got.includes(id)&&(daily.num[id]|0)>=goal){daily.got.push(id);cheer(name,coin)}
  if(!daily.all&&list.every(q=>daily.got.includes(q[0]))){daily.all=1;cheer('🎁 오늘 퀘스트 모두 성공',DAILY_BONUS)}
  for(const [id,name,goal,coin,now] of MISSIONS)if(!feats.got.includes(id)&&now()>=goal){feats.got.push(id);cheer('🏅 '+name,coin)}
  saveGoals()}
 function drawGoals(){const box=ck('goals'),title=t=>{const b=document.createElement('b');b.style.cssText='display:block;margin-top:10px;font-size:20px';b.textContent=t;box.append(b)};box.innerHTML='';
  const row=(name,now,goal,coin,ok)=>{const el=document.createElement('span'),c=document.createElement('b'),bar=document.createElement('progress');el.className='goal'+(ok?' ok':'');c.textContent=ok?'✓ 성공':`+${coin}코인`;
   bar.max=goal;bar.value=ok?goal:Math.min(now,goal);el.append(c,`${name} (${bar.value}/${goal})`,bar);box.append(el)};
- title('📅 일일 퀘스트');for(const [id,name,goal,coin] of dailyList())row(name,daily.num[id]|0,goal,coin,daily.got.includes(id));
+ const gb=document.createElement('button');gb.style.cssText=`height:48px;width:100%;font-size:18px;background:${giftReady()?'#2f9e44':'#495057'}`;gb.textContent=giftReady()?'🎁 일일 보상 받기':'🎁 일일 보상 (오늘은 받았어요)';gb.onclick=showGift;box.append(gb);
+ title('일일 퀘스트');for(const [id,name,goal,coin] of dailyList())row(name,daily.num[id]|0,goal,coin,daily.got.includes(id));
  row('오늘 퀘스트 3개 모두 하기',daily.got.length,3,DAILY_BONUS,daily.all);
  const note=document.createElement('small');note.textContent='밤 12시가 지나면 새 퀘스트로 바뀌어요.';box.append(note);
  title(`🏅 어려운 미션 ${feats.got.length}/${MISSIONS.length}`);for(const [id,name,goal,coin,now] of MISSIONS)row(name,now(),goal,coin,feats.got.includes(id))}
@@ -424,7 +442,7 @@ function showWin(run){const send=ck('winsend');send.style.display=run?'block':'n
 function endWin(){won=false;n=0;deaths=0;load()}
 function hud(){if(won){const run=srun;if(run)finishRun();showWin(run)}if(!sel.length)rooms.forEach((_,i)=>sel.add(new Option(`${i+1}번 방`,i)));sel.value=n;for(let i=0;i<rooms.length&&!endless;i++)if(sel[i]){sel[i].disabled=false;sel[i].text=`${i+1}번 방${done.has(i)?' ✓':''}`}try{LS.s('malang-best',best)}catch(e){}document.getElementById('h').textContent=endless?'♾ 무한모드':won?`🎉 ${n+1}단계 클리어!`:`${n+1}/${rooms.length}번 방, 죽은 횟수 ${deaths}`;try{if(!endless)LS.s('malang',JSON.stringify(won?[0,0]:[n,deaths]))}catch(e){}}
 function jump(){
- if(cd>0||picking||choosingRun||won)return;
+ if(cd>0||picking||choosingRun||giftOpen||won)return;
  if(!dead&&p.j>0){beep(p.j==J0()?440:660);p.vy=(p.j==J0()?-430:-360)*(AB().jump||1);p.j--;if(/single/.test(rooms[n].gm))p.j=0}
 }
 let shield=0,pinv=0,tm=0,lastN=-1,times={},note='',noteT=0,trickT=0; // trickT: 가짜 다이아에 속았다는 큰 글씨가 남은 시간
@@ -476,7 +494,7 @@ function die(force){if(!dead){if(!force&&pinv>0)return;if(!force&&shield&&Math.r
 const hit=(x,y,w,h)=>p.x<x+w&&p.x+16>x&&p.y<y+h&&p.y+18>y;
 // dt는 말랑이의 시간, od는 장애물의 시간 (장애물 느리게 하기를 켜면 od만 짧아진다)
 function step(dt,od=dt){
- if(won||picking||choosingRun||help.open||cfg.open||ck('shop').open||ck('cloth').open||ck('pick').open||ck('quest').open||!started)return;
+ if(won||picking||choosingRun||help.open||cfg.open||ck('shop').open||ck('cloth').open||ck('pick').open||ck('quest').open||giftOpen||!started)return;
  if(cd>0){const c=Math.ceil(cd);if(c!=cdLast){cdLast=c;beep(c>1?500:700,c>1?500:700,.12)}cd-=dt;if(cd<=0){goT=.7;beep(900,1500,.25)}return}goT=Math.max(0,goT-dt);
  if(dead){dead-=dt;if(dead<=0){if(E){if(!E.over){E.over=1;endOver()}}else load()}return}
  bt-=dt;for(const [x,y,m] of rooms[n].pads)if(p.vy==0&&hit(x,y-4,16,6)){if(bt<=0||bm!=m)beep(m>1?500:300,m>1?1100:120,.2);bm=m;bt=3}
@@ -1039,7 +1057,7 @@ setInterval(bgmTick,100);
 ck('bgm').onchange=()=>{wake();apply()};
 ck('srun').onclick=chooseRun;ck('runcancel').onclick=closeRuns;ck('endbtn').onclick=startEndless;ck('again').onclick=()=>{ck('over').style.display='none';lastN=-1;resetEnd();load();cd=3;cdLast=0};ck('oexit').onclick=()=>{leaveEndless();showTitle()};ck('srbtn').onclick=()=>{if(srun){srun=false;srLabel()}else chooseRun()};srLabel();
 ck('winagain').onclick=endWin;ck('winpick').onclick=()=>{ck('pick').open=true};ck('winhome').onclick=()=>{endWin();showTitle()};
-ck('cont').onclick=()=>{started=true;ck('title').style.display='none'};
+ck('cont').onclick=()=>{started=true;ck('title').style.display='none';if(giftReady())showGift()};ck('giftok').onclick=takeGift;
 ck('namebtn').onclick=()=>askName();ck('namelater').onclick=()=>{afterName=null;closeName()};
 ck('nameform').onsubmit=e=>{e.preventDefault();const t=cleanName(ck('nick').value);if(!t){ck('nick').value='';ck('nick').placeholder='별명을 써 주세요';return}nick=t;LS.s('malang-name',nick);const next=afterName;afterName=null;closeName();if(next)next();else syncName()};
 syncName();
@@ -1056,7 +1074,7 @@ let sure=0;
 ck('fresh').onclick=()=>{if(!sure){sure=1;ck('fresh').textContent='⚠ 정말요? 한 번 더 누르면 전부 지워져요';setTimeout(()=>{sure=0;ck('fresh').textContent='🔄 리셋하기 (처음부터)'},4000);return}
  times={};gemBest={};srun=false;srBest={};try{LS.r('malang-sr')}catch(e){}srLabel();lastN=-1;done=new Set();spent=0;own=[0];skin=0;cown=[0];cloth=0;gown=[];glass=-1;shoes=0;bgOwn=[0];bgSel=0;bonus=0;used=[];best=0;n=0;deaths=0;won=false;
  try{LS.r('malang');LS.r('malang-best');LS.r('malang-times');LS.r('malang-gems');LS.r('malang-endless2');LS.r('malang-boss')}catch(e){}
- feats=newFeats();daily=newDay();cheers=[];bossDone={};load();save();started=true;ck('title').style.display='none';sure=0};
+ feats=newFeats();daily=newDay();cheers=[];gift={day:'',days:0};LS.r('malang-gift');bossDone={};load();save();started=true;ck('title').style.display='none';sure=0};
 sel.onchange=()=>{n=+sel.value;won=false;load();sel.blur()};
 // 글자 키는 e.code로 확인해서 한글 입력 상태에서도 동작 (A 왼쪽, D 오른쪽, S·F·W 점프)
 const map={ArrowLeft:'l',ArrowRight:'r',KeyA:'l',KeyD:'r'},JUMPS=['Space','ArrowUp','KeyS','KeyF','KeyW'];
