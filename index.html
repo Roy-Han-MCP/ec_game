@@ -23,8 +23,11 @@ button:active{filter:brightness(1.3)}
 #help,#set,#shop,#pick,#cloth,#quest{display:inline-block;margin-left:0}
 body>div:first-of-type{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;max-width:96vw}
 #bar.tuck>details:not([open],#pick),#bar.tuck>details:not(#pick)>summary,#bar.tuck>button:not(#menubtn,#homebtn){display:none!important}
-#bar.tuck>#h{order:1}
-@media(max-width:480px){#bar.tuck{gap:5px}#bar.tuck>#menubtn,#bar.tuck>#homebtn,#bar.tuck>#pick>summary{font-size:15px!important;padding:11px 8px!important}#bar.tuck>#homebtn{height:41px!important;line-height:1;padding:0 10px!important}#bar.tuck>#h{font-size:12px}}
+#bar.tuck>#info{order:1}
+#info{display:flex;flex-direction:column;align-items:center;gap:3px}
+#purse{display:flex;align-items:center;gap:6px;padding:2px 10px 2px 6px;border-radius:12px;background:#17112e;color:#ffd45c;font-size:18px;line-height:1.2}
+#purse::before{content:'';width:10px;height:10px;border-radius:50%;background:#ffd45c;border:3px solid #b8860b}
+@media(max-width:480px){#bar.tuck{gap:5px}#bar.tuck>#menubtn,#bar.tuck>#homebtn,#bar.tuck>#pick>summary{font-size:15px!important;padding:11px 8px!important}#bar.tuck>#homebtn{height:41px!important;line-height:1;padding:0 10px!important}#bar.tuck #h{font-size:12px}}
 summary{list-style:none;cursor:pointer;padding:10px 16px;border-radius:14px;color:#fff;font-size:20px;font-weight:bold;box-shadow:0 3px 0 rgba(0,0,0,.35);background:var(--key)}
 summary::-webkit-details-marker{display:none}
 #pick>summary{background:#e8590c}
@@ -52,7 +55,9 @@ nav button,#joy-pad{pointer-events:auto}
  nav button{flex:0 0 84px;height:72px}
  #j{flex:0 0 120px;margin-left:auto}
 }
-#over,#runs,#naming,#ranks,#gift,#duel{position:fixed;inset:0;z-index:21;background:rgba(15,10,35,.93);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+#over,#runs,#naming,#ranks,#gift,#duel,#evdays{position:fixed;inset:0;z-index:21;background:rgba(15,10,35,.93);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+#evdays h1,#evdays p{margin:0}#evdays p{font-size:18px;line-height:1.5}#evdays button{flex:none;width:min(90vw,400px);height:54px;font-size:20px}
+#evlist{width:min(90vw,400px);text-align:left}#evlist .goal{background:#2b2350;font-size:18px;padding:12px}#evlist .goal b{color:#ffd45c}#evlist .goal.ok{background:#2f9e44}#evlist .goal.ok b{color:#fff}
 #over button{flex:none;width:min(80vw,320px);height:64px;font-size:24px}
 #lvl{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(94vw,460px);box-sizing:border-box;padding:12px;border-radius:14px;background:rgba(15,10,35,.93);border:3px solid var(--key);color:#fff;text-align:center;z-index:6}
 #lvl div{display:flex;gap:8px;margin-top:10px}
@@ -91,16 +96,17 @@ nav button,#joy-pad{pointer-events:auto}
 #title{position:fixed;inset:0;z-index:20;background:var(--bg);flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:env(safe-area-inset-top,0) 20px env(safe-area-inset-bottom,0);text-align:center}
 #title h1{font-size:34px;margin:0}#title p{font-size:22px;margin:0}
 #title button{flex:none;width:min(80vw,320px);height:68px;font-size:24px}
-#title #namebtn{height:44px;font-size:18px;background:#495057}
+#title #namebtn,#title #evt{height:44px;font-size:18px;background:#495057}#title #evt{background:#c2255c}
+@media(orientation:portrait) and (max-height:760px){#title{gap:9px}#title p{font-size:18px}#title button{height:54px}#title #namebtn,#title #evt{height:42px}}
 @media(orientation:landscape) and (max-height:520px){.pair{display:contents}#title .pair button{flex:none;width:min(44vw,300px)}#title{flex-flow:row wrap;align-content:center;gap:8px 12px}#title h1{font-size:26px}#title p{font-size:18px}#title h1,#title p,#title small{flex:0 0 100%}#title small:empty{display:none}
-#title button,#title #namebtn{width:min(44vw,300px);height:50px;font-size:20px}#ranktabs{grid-template-columns:repeat(12,1fr);width:min(94vw,700px)}#ranktabs button:last-child{grid-column:span 2}#ranks,#naming{gap:8px}#ranklist{height:44vh}#nameform{gap:8px}}
+#title button,#title #namebtn,#title #evt{width:min(44vw,300px);height:50px;font-size:20px}#title #evt{font-size:17px}#evdays{gap:8px}#evlist{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:min(94vw,700px)}#evlist .goal{margin:0;padding:8px 12px;font-size:16px}#ranktabs{grid-template-columns:repeat(12,1fr);width:min(94vw,700px)}#ranktabs button:last-child{grid-column:span 2}#ranks,#naming{gap:8px}#ranklist{height:44vh}#nameform{gap:8px}}
 #fresh{background:#e8590c}
 #ezbtn{position:fixed;right:8px;z-index:2;flex:none;height:40px;padding:0 12px;font-size:16px;border-radius:12px;opacity:.9}
 </style>
 </head>
 <body>
-<div id="bar"><button id="menubtn" style="flex:none;height:auto;padding:10px 14px;font-size:20px;border-radius:14px;background:#343a40;box-shadow:0 3px 0 rgba(0,0,0,.35)"></button><select id="s" aria-label="방 고르기" style="display:none;font:18px Jua,sans-serif;padding:4px 8px;border-radius:8px"></select> <details id="pick"><summary>스테이지</summary><p><small style="display:block;margin-bottom:6px;line-height:1.8"><b style="color:#2f9e44">■ 1~10 쉬움</b> <b style="color:#1c7ed6">■ 11~40 보통</b> <b style="color:#f08c00">■ 41~70 어려움</b> <b style="color:#e03131">■ 71~100 매우매우 어려움</b> <b style="color:#7048e8">■ 👹 보스 (10, 40, 70, 100)</b></small><span id="grid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px"></span><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details> <span id="h" aria-live="polite"></span>
-<details id="help"><summary>설명</summary><p>노란 문에 닿으면 다음 방이에요.<br>◀ ▶ 이동, 점프<br><b>2단 점프</b>: 점프를 누르고, 공중에서 한 번 더 누르기. 가장 높이 올라갔을 때 누르면 제일 높이 가요.<br>키보드: 방향키, 스페이스<br>또는 A 왼쪽, D 오른쪽, S·F·W 점프<br>흰 가시에 닿거나 떨어지면 그 방 처음부터.<br>보스전은 이지·노말·익스퍼트 중에 골라요. 목숨은 3개·2개·1개예요. 가끔 이동 버튼의 왼쪽과 오른쪽이 바뀌어요. 키보드는 1·2·3으로 골라요.<br>숨은 가시, 가짜 바닥, 가짜 다이아, 도망가는 문 조심!<br><b>📜 미션</b>: 날마다 바뀌는 퀘스트 3개와 어려운 미션 14개를 하면 코인을 받아요. 어려운 미션은 2주마다 다시 할 수 있어요. 일일 보상도 하루에 한 번 받을 수 있어요.<br><b>코인 2배</b>: 새해 첫날, 밸런타인데이, 부활절, 할로윈, 크리스마스와 하루 전, 하루 뒤에는 코인이 2배예요. 다이아 코인과 룰렛은 그대로예요.<br>스피드런에는 다이아가 없어요.<br><b>🏁 친구 시합</b>: 첫 화면에서 방을 만들고 번호를 친구에게 알려 줘요. 같은 방 5개를 먼저 다 깨면 이겨요. 캐릭터 능력과 신발은 꺼져요.<br>뒤로 갈수록 어려워져요.<br>한 방에서 5번 죽으면 <b>쉽게 하기</b>가 켜져서 목숨이 2개, 10번 죽으면 3개가 돼요. 장애물도 느려져요. 화면 버튼이나 게임설정에서 끌 수 있어요.<br>바닥 버튼: 밟으면 3초 동안 빨라지거나 느려져요. 색이 똑같아서 밟아 봐야 알아요.<br>깜빡이는 발판은 흐려지면 사라지고, 바람은 위로 띄워요.<br>노란 판은 스프링, 톱니는 닿으면 안 돼요.<br>설명을 열면 게임이 멈춰요.<br><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details>
+<div id="bar"><button id="menubtn" style="flex:none;height:auto;padding:10px 14px;font-size:20px;border-radius:14px;background:#343a40;box-shadow:0 3px 0 rgba(0,0,0,.35)"></button><select id="s" aria-label="방 고르기" style="display:none;font:18px Jua,sans-serif;padding:4px 8px;border-radius:8px"></select> <details id="pick"><summary>스테이지</summary><p><small style="display:block;margin-bottom:6px;line-height:1.8"><b style="color:#2f9e44">■ 1~10 쉬움</b> <b style="color:#1c7ed6">■ 11~40 보통</b> <b style="color:#f08c00">■ 41~70 어려움</b> <b style="color:#e03131">■ 71~100 매우매우 어려움</b> <b style="color:#7048e8">■ 👹 보스 (10, 40, 70, 100)</b></small><span id="grid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px"></span><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details> <div id="info"><b id="purse" aria-label="내 코인"></b><span id="h" aria-live="polite"></span></div>
+<details id="help"><summary>설명</summary><p>노란 문에 닿으면 다음 방이에요.<br>◀ ▶ 이동, 점프<br><b>2단 점프</b>: 점프를 누르고, 공중에서 한 번 더 누르기. 가장 높이 올라갔을 때 누르면 제일 높이 가요.<br>키보드: 방향키, 스페이스<br>또는 A 왼쪽, D 오른쪽, S·F·W 점프<br>흰 가시에 닿거나 떨어지면 그 방 처음부터.<br>보스전은 이지·노말·익스퍼트 중에 골라요. 목숨은 3개·2개·1개예요. 가끔 이동 버튼의 왼쪽과 오른쪽이 바뀌어요. 키보드는 1·2·3으로 골라요.<br>숨은 가시, 가짜 바닥, 가짜 다이아, 도망가는 문 조심!<br><b>📜 미션</b>: 날마다 바뀌는 퀘스트 3개와 어려운 미션 14개를 하면 코인을 받아요. 어려운 미션은 2주마다 다시 할 수 있어요. 일일 보상도 하루에 한 번 받을 수 있어요.<br><b>코인 2배</b>: 새해 첫날, 밸런타인데이, 부활절, 할로윈, 크리스마스와 하루 전, 하루 뒤에는 코인이 2배예요. 날짜는 첫 화면의 <b>코인 2배 날</b> 버튼에서 봐요. 다이아 코인과 룰렛은 그대로예요.<br>스피드런에는 다이아가 없어요.<br><b>🏁 친구 시합</b>: 첫 화면에서 방을 만들고 번호를 친구에게 알려 줘요. 같은 방 5개를 먼저 다 깨면 이겨요. 캐릭터 능력과 신발은 꺼져요.<br>뒤로 갈수록 어려워져요.<br>한 방에서 5번 죽으면 <b>쉽게 하기</b>가 켜져서 목숨이 2개, 10번 죽으면 3개가 돼요. 장애물도 느려져요. 화면 버튼이나 게임설정에서 끌 수 있어요.<br>바닥 버튼: 밟으면 3초 동안 빨라지거나 느려져요. 색이 똑같아서 밟아 봐야 알아요.<br>깜빡이는 발판은 흐려지면 사라지고, 바람은 위로 띄워요.<br>노란 판은 스프링, 톱니는 닿으면 안 돼요.<br>설명을 열면 게임이 멈춰요.<br><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details>
 <details id="set"><summary>게임설정</summary><p><input type="checkbox" id="spd" hidden><label><input type="checkbox" id="bgm"> 배경음악</label><br><label><input type="checkbox" id="joy"> 조이스틱 사용 (끄면 버튼)</label><br><label><input type="checkbox" id="snd"> 소리</label><br><label><input type="checkbox" id="slow"> 장애물 느리게 하기</label><br><label><input type="checkbox" id="big"> 큰 버튼</label><br><label><input type="checkbox" id="ezauto"> 많이 죽으면 쉽게 하기</label><br><label><input type="checkbox" id="gemar"> 다이아 위치 표시 (화살표)</label><br><label><input type="checkbox" id="noclr"> 클리어 글씨 안 나오기</label><br><button id="reset" style="height:48px;width:100%">1번 방부터 다시</button><br><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details>
 <details id="shop"><summary>캐릭터</summary><p><b id="coin"></b> (방 하나 처음 깨면 2코인, 다이아를 다 먹고 깨면 2코인 더, 보스를 처음 이기면 노말 3코인·익스퍼트 10코인 더, 스피드런은 방 하나마다 3코인, 무한모드는 100m마다 2코인)<span id="items"></span><br><input id="code" placeholder="비밀 코드" aria-label="비밀 코드" autocomplete="off" style="width:100%;box-sizing:border-box;font:18px Jua,sans-serif;margin-top:10px;padding:8px;user-select:text;-webkit-user-select:text"><button id="ok" style="height:44px;width:100%;margin-top:6px;font-size:18px">확인</button><span id="res" aria-live="polite"></span><br><br><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details>
 <details id="cloth"><summary>옷</summary><p><b id="coin2"></b><span id="items2"></span><br><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details>
@@ -118,7 +124,8 @@ nav button,#joy-pad{pointer-events:auto}
 <div id="duel" style="display:none"><h1 id="dueltitle"></h1><b id="duelbig"></b><p id="duelinfo"></p><div id="duellevels"></div><form id="duelform"><input id="duelcode" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="친구 방 번호"><button style="background:#2f9e44;padding:0 14px">들어가기</button></form><button id="duelagain" style="background:#2f9e44">🔁 한 번 더</button><button id="duelexit" style="background:#495057">🏠 나가기</button></div>
 <div id="gift" style="display:none"><h1>🎁 일일 보상</h1><div id="giftdays"></div><p>날마다 이어서 받으면 코인이 점점 많아져요!</p><button id="giftok" style="background:#2f9e44"></button></div>
 <div id="over" style="display:none"><h1>💀 게임 오버</h1><p id="oinfo"></p><button id="endsend" style="background:#b8860b"></button><button id="again">🔁 다시 하기</button><button id="oexit" style="background:#495057">🏠 나가기</button></div>
-<div id="title" style="display:none"><h1>속지 마 말랑이</h1><p id="tinfo"></p><b id="evt" style="color:#d6336c;font-size:20px"></b><button id="cont">▶ 이어서 하기</button><button id="srun" style="background:#c2255c">⚡ 스피드런 시작</button><div class="pair"><button id="endbtn" style="background:#5f3dc4">♾ 무한모드</button><button id="duelbtn" style="background:#0b7285">🏁 친구 시합</button></div><small id="endbest"></small><button id="rankbtn" style="background:#b8860b">🏆 모두의 기록</button><button id="namebtn"></button><button id="fresh">🔄 리셋하기 (처음부터)</button><small>처음부터 하면 코인, 캐릭터, 옷, 기록이 모두 사라져요</small></div>
+<div id="evdays" style="display:none"><h1>🎉 코인 2배 날</h1><p>이날에는 코인을 2배로 받아요.<br>다이아 코인과 룰렛은 그대로예요.</p><div id="evlist"></div><button id="evclose" style="background:#495057">닫기</button></div>
+<div id="title" style="display:none"><h1>속지 마 말랑이</h1><p id="tinfo"></p><button id="cont">▶ 이어서 하기</button><button id="srun" style="background:#c2255c">⚡ 스피드런 시작</button><div class="pair"><button id="endbtn" style="background:#5f3dc4">♾ 무한모드</button><button id="duelbtn" style="background:#0b7285">🏁 친구 시합</button></div><small id="endbest"></small><button id="rankbtn" style="background:#b8860b">🏆 모두의 기록</button><button id="namebtn"></button><button id="evt"></button><button id="fresh">🔄 리셋하기 (처음부터)</button><small>처음부터 하면 코인, 캐릭터, 옷, 기록이 모두 사라져요</small></div>
 <script>
 const PFX='';
 const LS={g:k=>localStorage.getItem(PFX+k),s:(k,v)=>localStorage.setItem(PFX+k,v),r:k=>localStorage.removeItem(PFX+k)};
@@ -398,8 +405,12 @@ function easter(y){const a=y%19,b=y/100|0,c=y%100,h=(19*a+b-(b/4|0)-((b-((b+8)/2
  return `${k/31|0}/${k%31+1}`}
 function holiday(date,ago){const d=new Date(date);d.setDate(d.getDate()-ago);const key=`${d.getMonth()+1}/${d.getDate()}`;return HOLIDAYS[key]||(key==easter(d.getFullYear())?'부활절':undefined)}
 function eventOn(date){for(const [ago,when] of [[0,''],[-1,' 하루 전'],[1,' 하루 뒤']]){const name=holiday(date,ago);if(name)return name+when}return ''}
-// 어제부터 1년 안에 오는 특별한 날들 [이름, 날짜, 오늘이 이벤트 기간인지]
-function eventList(){const list=[];for(let i=-1;i<390;i++){const d=new Date();d.setDate(d.getDate()+i);const name=holiday(d,0);if(name&&!list.some(e=>e[0]==name))list.push([name,`${d.getMonth()+1}월 ${d.getDate()}일`,i<=1])}return list}
+// 어제부터 1년 안에 오는 특별한 날들 [이름, 2배 기간, 오늘이 그 기간인지]
+function eventList(){const list=[],day=ago=>{const d=new Date();d.setDate(d.getDate()+ago);return d},text=d=>`${d.getMonth()+1}월 ${d.getDate()}일`;
+ for(let i=-1;i<390;i++){const name=holiday(day(i),0);if(name&&!list.some(e=>e[0]==name))list.push([name,`${text(day(i-1))} ~ ${text(day(i+1))}`,i<=1])}return list}
+function showEvents(){const box=ck('evlist');box.innerHTML='';
+ for(const [name,days,on] of eventList()){const el=document.createElement('span'),b=document.createElement('b');el.className='goal'+(on?' ok':'');b.textContent=days;el.append(b,name+(on?' (지금!)':''));box.append(el)}
+ ck('evdays').style.display='flex'}
 let eventDay='',eventName='';
 function eventNow(){if(eventDay!=today()){eventDay=today();eventName=eventOn(new Date())}return eventName}
 const coinX=()=>eventNow()?2:1;
@@ -445,9 +456,9 @@ function drawGoals(){const box=ck('goals'),title=t=>{const b=document.createElem
  title('일일 퀘스트');for(const [id,name,goal,coin] of dailyList())row(name,daily.num[id]|0,goal,coin,daily.got.includes(id));
  row('오늘 퀘스트 3개 모두 하기',daily.got.length,3,DAILY_BONUS,daily.all);
  const note=document.createElement('small');note.textContent='밤 12시가 지나면 새 퀘스트로 바뀌어요.';box.append(note);
- title('코인 2배 날');const days=document.createElement('small');days.textContent='하루 전과 하루 뒤에도 코인이 2배예요. 다이아는 그대로예요.';box.append(days);
- for(const [name,date,on] of eventList()){const el=document.createElement('span'),b=document.createElement('b');el.className='goal'+(on?' ok':'');b.textContent=on?'지금 2배!':date;el.append(b,name);box.append(el)}
  title(`🏅 어려운 미션 ${feats.got.length}/${MISSIONS.length}`);const left=document.createElement('small');left.textContent=`2주마다 처음부터 다시 할 수 있어요. ${seasonLeft()}일 남았어요.`;box.append(left);for(const [id,name,goal,coin,now] of MISSIONS)row(name,now(),goal,coin,feats.got.includes(id))}
+// 가진 코인: 게임 글씨를 가리지 않게 맨 위 줄에 보여 준다
+function showCoins(){const text=String(coins());if(ck('purse').textContent!=text)ck('purse').textContent=text}
 function drawCheer(dt){const c=cheers[0];if(!c||!started)return;c.t-=dt;if(c.t<=0){cheers.shift();return}
  if(!c.on){c.on=1;beep(700,1500,.35)}
  let size=17;g.save();g.textAlign='center';do g.font=size--+'px Jua,sans-serif';while(g.measureText(c.text).width>VW-44);
@@ -816,7 +827,7 @@ function draw(dt=1/60){
  if(trickT>0){g.save();g.textAlign='center';g.lineJoin='round';g.lineWidth=8;g.strokeStyle='#17112e';g.fillStyle='#ffd45c';g.globalAlpha=Math.min(1,trickT*3);
   for(const [text,size,y] of [['속았지?',64,0],['가짜 다이아!',42,56]]){g.font=size+'px Jua,sans-serif';const ty=VH*(PORT?.45:.32)+y;g.strokeText(text,VW/2,ty);g.fillText(text,VW/2,ty)}g.restore()}
  if(noteT>0){g.save();g.textAlign='center';g.fillStyle='#ffd45c';g.font='22px Jua,sans-serif';note.split('\n').forEach((s,i)=>g.fillText(s,VW/2,(fails>=EZ_FAILS?142:110)+i*28));g.restore()}
- drawCheer(dt);if(RACE&&started)drawRace();
+ showCoins();drawCheer(dt);if(RACE&&started)drawRace();
  // 보스 낙하 공격 예고는 카메라가 움직여도 화면 위쪽에 표시한다.
  if(B)for(const o of B.list)if(o.t>0){
   const x=o.x+12-cam;g.fillStyle='#ff607a';
@@ -1116,7 +1127,7 @@ ck('ok').onclick=()=>{const c=ck('code').value.trim();let m='틀린 코드예요
 ck('pick').ontoggle=()=>{if(!ck('pick').open)return;if(srun||endless||RACE){ck('pick').open=false;return}const G=ck('grid');G.innerHTML='';rooms.forEach((_,i)=>{const b=document.createElement('button');b.innerHTML=`${i+1}${rooms[i].boss?'👹':''}${done.has(i)?'✓':''}${(rooms[i].gems||[]).length&&gemBest[i]>=rooms[i].gems.length?'💎':''}<small style="display:block;font-size:11px;font-weight:normal">${rooms[i].boss&&levelMarks(i)||'&nbsp;'}</small>`;const col=rooms[i].boss?'#7048e8':i<10?'#2f9e44':i<40?'#1c7ed6':i<70?'#f08c00':'#e03131';b.style.cssText=`height:52px;font-size:19px;font-weight:bold;color:#fff;border-radius:10px;padding:0;background:${col};`+(i==n?'outline:4px solid #fff;box-shadow:0 0 0 7px #111;':'');b.onclick=()=>{n=i;lastN=-1;won=false;load();ck('pick').open=false};G.append(b)})};
 function showTitle(){const has=n>0||deaths>0||done.size>0;started=false;ck('title').style.display='flex';
  ck('tinfo').textContent=has?`이어서 하기: ${n+1}번 스테이지 · 죽은 횟수 ${deaths}`:'새로 시작해 볼까요?';
- const ev=eventNow();ck('evt').textContent=ev?`🎉 ${ev}! 오늘은 코인 2배`:'';ck('evt').style.display=ev?'':'none';
+ ck('evt').textContent=eventNow()?'🎉 오늘은 코인 2배!':'🎉 코인 2배 날 보기';
  ck('cont').textContent=has?'▶ 이어서 하기':'▶ 게임 시작';try{const b=JSON.parse(LS.g('malang-endless2'));ck('endbest').textContent=b?`♾ 무한모드 최고 ${b.dist}m · ${b.time.toFixed(1)}초`:''}catch(e){}ck('fresh').style.display='';srLabel();nameLabel()}
 showTitle();if(!nick)askName();ck('homebtn').onclick=()=>{leaveEndless();showTitle()};
 // 배경음악: 일반 스테이지는 신나는 곡, 보스는 빠르고 긴장되는 곡
@@ -1136,7 +1147,7 @@ function bgmTick(){if(!ac||ac.state!='running'||!ck('bgm').checked)return;const 
 setInterval(bgmTick,100);
 ck('bgm').onchange=()=>{wake();apply()};
 ck('srun').onclick=chooseRun;ck('runcancel').onclick=closeRuns;ck('endbtn').onclick=startEndless;ck('again').onclick=()=>{ck('over').style.display='none';lastN=-1;resetEnd();load();cd=3;cdLast=0};ck('oexit').onclick=()=>{leaveEndless();showTitle()};ck('srbtn').onclick=()=>{if(srun){srun=false;srLabel()}else chooseRun()};srLabel();
-ck('duelbtn').onclick=openDuel;ck('duelagain').onclick=raceAgain;ck('duelexit').onclick=()=>{leaveRace();ck('duel').style.display='none';showTitle()};
+ck('evt').onclick=showEvents;ck('evclose').onclick=()=>{ck('evdays').style.display='none'};ck('duelbtn').onclick=openDuel;ck('duelagain').onclick=raceAgain;ck('duelexit').onclick=()=>{leaveRace();ck('duel').style.display='none';showTitle()};
 ck('duelform').onsubmit=e=>{e.preventDefault();joinDuel()};
 ck('winagain').onclick=endWin;ck('winpick').onclick=()=>{ck('pick').open=true};ck('winhome').onclick=()=>{endWin();showTitle()};
 ck('cont').onclick=()=>{started=true;ck('title').style.display='none';if(giftReady())showGift()};ck('giftok').onclick=takeGift;
