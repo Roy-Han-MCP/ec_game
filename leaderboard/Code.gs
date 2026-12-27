@@ -52,8 +52,10 @@ function doPost(e) {
 }
 
 // 친구와 달리기 시합: 방 번호와 두 사람의 진행 상황을 잠깐만 기억한다. 시트에는 아무것도 적지 않는다
+const TITLE_RULE = /^[가-힣ㄱ-ㅎㅏ-ㅣA-Za-z0-9 ]{0,4}$/; // 방 이름
 const RACE_KEEP = 3600; // 초
 const ID_RULE = /^[a-z0-9]{8,40}$/;
+const TRAIL_RULE = /^[0-9a-z]{0,1000}$/; // 친구 화면에 보여 줄, 지난 몇 초 동안 지나간 자리
 
 function race(record) {
   if (typeof record.id !== 'string' || !ID_RULE.test(record.id)) return { ok: false, error: '기기 번호가 이상해요' };
@@ -79,12 +81,16 @@ function makeRace(record) {
   for (let i = 0; i < 20; i++) {
     const code = String(1000 + Math.floor(Math.random() * 9000));
     if (cache.get('race' + code)) continue;
-    const room = { seed: Math.floor(Math.random() * 90000), level: record.level, players: [player(record)] };
+    const room = { seed: Math.floor(Math.random() * 90000), level: record.level, title: raceTitle(record), players: [player(record)] };
     cache.put('race' + code, JSON.stringify(room), RACE_KEEP);
     cache.removeAll(['race' + code + '-0', 'race' + code + '-1']);
-    return { ok: true, code, seed: room.seed, level: room.level };
+    return { ok: true, code, seed: room.seed, level: room.level, title: room.title };
   }
   return { ok: false, error: '지금은 방이 꽉 찼어요' };
+}
+
+function raceTitle(record) {
+  return typeof record.title === 'string' && TITLE_RULE.test(record.title) ? record.title.trim() : '';
 }
 
 function joinRace(record) {
@@ -98,7 +104,7 @@ function joinRace(record) {
   if (host && host.left) return { ok: false, error: '친구가 방에서 나갔어요' };
   room.players.push(player(record));
   cache.put('race' + record.code, JSON.stringify(room), RACE_KEEP);
-  return { ok: true, code: record.code, seed: room.seed, level: room.level };
+  return { ok: true, code: record.code, seed: room.seed, level: room.level, title: room.title };
 }
 
 // 내 소식을 적고 친구 소식을 돌려준다. 두 사람이 서로 다른 칸에 적어서 잠그지 않아도 된다
@@ -113,6 +119,7 @@ function syncRace(record) {
   const news = {
     round: Number(record.round) || 0, at: Number(record.at) || 0, t: Number(record.t) || 0,
     sec: typeof record.sec === 'number' ? record.sec : null, left: record.race === 'leave', when: Date.now(),
+    trail: typeof record.trail === 'string' && TRAIL_RULE.test(record.trail) ? record.trail : '',
   };
   cache.put(key + me, JSON.stringify(news), RACE_KEEP);
   const friend = players[1 - me];
