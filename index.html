@@ -22,12 +22,13 @@ button:active{filter:brightness(1.3)}
 #joy-pad~#j{margin-left:auto}
 #help,#set,#shop,#pick,#cloth,#quest{display:inline-block;margin-left:0}
 body>div:first-of-type{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;max-width:96vw}
-#bar.tuck>details:not([open],#pick),#bar.tuck>details:not(#pick)>summary,#bar.tuck>button:not(#menubtn,#homebtn){display:none!important}
+#bar.tuck>details:not([open],#pick),#bar.tuck>details:not(#pick)>summary,#bar.tuck>button:not(#menubtn,#homebtn,#giveup){display:none!important}
+#bar.race>#pick,#bar:not(.race)>#giveup{display:none!important}
 #bar.tuck>#info{order:1}
 #info{display:flex;flex-direction:column;align-items:center;gap:3px}
 #purse{display:flex;align-items:center;gap:6px;padding:2px 10px 2px 6px;border-radius:12px;background:#17112e;color:#ffd45c;font-size:18px;line-height:1.2}
 #purse::before{content:'';width:10px;height:10px;border-radius:50%;background:#ffd45c;border:3px solid #b8860b}
-@media(max-width:480px){#bar.tuck{gap:5px}#bar.tuck>#menubtn,#bar.tuck>#homebtn,#bar.tuck>#pick>summary{font-size:15px!important;padding:11px 8px!important}#bar.tuck>#homebtn{height:41px!important;line-height:1;padding:0 10px!important}#bar.tuck #h{font-size:12px}}
+@media(max-width:480px){#bar.tuck{gap:5px}#bar.tuck>#menubtn,#bar.tuck>#homebtn,#bar.tuck>#giveup,#bar.tuck>#pick>summary{font-size:15px!important;padding:11px 8px!important}#bar.tuck>#homebtn{height:41px!important;line-height:1;padding:0 10px!important}#bar.tuck #h{font-size:12px}}
 summary{list-style:none;cursor:pointer;padding:10px 16px;border-radius:14px;color:#fff;font-size:20px;font-weight:bold;box-shadow:0 3px 0 rgba(0,0,0,.35);background:var(--key)}
 summary::-webkit-details-marker{display:none}
 #pick>summary{background:#e8590c}
@@ -109,11 +110,12 @@ nav button,#joy-pad{pointer-events:auto}
 </head>
 <body>
 <div id="bar"><button id="menubtn" style="flex:none;height:auto;padding:10px 14px;font-size:20px;border-radius:14px;background:#343a40;box-shadow:0 3px 0 rgba(0,0,0,.35)"></button><select id="s" aria-label="방 고르기" style="display:none;font:18px Jua,sans-serif;padding:4px 8px;border-radius:8px"></select> <details id="pick"><summary>스테이지</summary><p><small style="display:block;margin-bottom:6px;line-height:1.8"><b style="color:#2f9e44">■ 1~10 쉬움</b> <b style="color:#1c7ed6">■ 11~40 보통</b> <b style="color:#f08c00">■ 41~70 어려움</b> <b style="color:#e03131">■ 71~100 매우매우 어려움</b> <b style="color:#7048e8">■ 👹 보스 (10, 40, 70, 100)</b></small><span id="grid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px"></span><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details> <div id="info"><b id="purse" aria-label="내 코인"></b><span id="h" aria-live="polite"></span></div>
-<details id="help"><summary>설명</summary><p>노란 문에 닿으면 다음 방이에요.<br>◀ ▶ 이동, 점프<br><b>2단 점프</b>: 점프를 누르고, 공중에서 한 번 더 누르기. 가장 높이 올라갔을 때 누르면 제일 높이 가요.<br>키보드: 방향키, 스페이스<br>또는 A 왼쪽, D 오른쪽, S·F·W 점프<br>흰 가시에 닿거나 떨어지면 그 방 처음부터.<br>보스전은 이지·노말·익스퍼트 중에 골라요. 목숨은 3개·2개·1개예요. 가끔 이동 버튼의 왼쪽과 오른쪽이 바뀌어요. 키보드는 1·2·3으로 골라요.<br>숨은 가시, 가짜 바닥, 가짜 다이아, 도망가는 문 조심!<br><b>📜 미션</b>: 날마다 바뀌는 퀘스트 3개와 어려운 미션 14개를 하면 코인을 받아요. 어려운 미션은 2주마다 다시 할 수 있어요. 일일 보상도 하루에 한 번 받을 수 있어요.<br><b>코인 2배</b>: 새해 첫날, 밸런타인데이, 부활절, 할로윈, 크리스마스와 하루 전, 하루 뒤에는 코인이 2배예요. 날짜는 첫 화면의 <b>코인 2배 날</b> 버튼에서 봐요. 다이아 코인과 룰렛은 그대로예요.<br>스피드런에는 다이아가 없어요.<br><b>🏁 친구 시합</b>: 첫 화면에서 방을 만들고 번호를 친구에게 알려 줘요. 같은 방 5개를 먼저 다 깨면 이겨요. 캐릭터 능력과 신발은 꺼져요.<br>뒤로 갈수록 어려워져요.<br>한 방에서 5번 죽으면 <b>쉽게 하기</b>가 켜져서 목숨이 2개, 10번 죽으면 3개가 돼요. 장애물도 느려져요. 화면 버튼이나 게임설정에서 끌 수 있어요.<br>바닥 버튼: 밟으면 3초 동안 빨라지거나 느려져요. 색이 똑같아서 밟아 봐야 알아요.<br>깜빡이는 발판은 흐려지면 사라지고, 바람은 위로 띄워요.<br>노란 판은 스프링, 톱니는 닿으면 안 돼요.<br>설명을 열면 게임이 멈춰요.<br><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details>
+<details id="help"><summary>설명</summary><p>노란 문에 닿으면 다음 방이에요.<br>◀ ▶ 이동, 점프<br><b>2단 점프</b>: 점프를 누르고, 공중에서 한 번 더 누르기. 가장 높이 올라갔을 때 누르면 제일 높이 가요.<br>키보드: 방향키, 스페이스<br>또는 A 왼쪽, D 오른쪽, S·F·W 점프<br>흰 가시에 닿거나 떨어지면 그 방 처음부터.<br>보스전은 이지·노말·익스퍼트 중에 골라요. 목숨은 3개·2개·1개예요. 가끔 이동 버튼의 왼쪽과 오른쪽이 바뀌어요. 키보드는 1·2·3으로 골라요.<br>숨은 가시, 가짜 바닥, 가짜 다이아, 도망가는 문 조심!<br><b>📜 미션</b>: 날마다 바뀌는 퀘스트 3개와 어려운 미션 14개를 하면 코인을 받아요. 어려운 미션은 2주마다 다시 할 수 있어요. 일일 보상도 하루에 한 번 받을 수 있어요.<br><b>코인 2배</b>: 새해 첫날, 밸런타인데이, 부활절, 할로윈, 크리스마스와 하루 전, 하루 뒤에는 코인이 2배예요. 날짜는 첫 화면의 <b>코인 2배 날</b> 버튼에서 봐요. 다이아 코인과 룰렛은 그대로예요.<br>스피드런에는 다이아가 없어요.<br><b>🏁 친구 시합</b>: 첫 화면에서 방을 만들고 번호를 친구에게 알려 줘요. 같은 방 5개를 먼저 다 깨면 이겨요. <b>포기하기</b>를 두 번 누르면 지고 끝나요. 캐릭터 능력과 신발은 꺼져요.<br>뒤로 갈수록 어려워져요.<br>한 방에서 5번 죽으면 <b>쉽게 하기</b>가 켜져서 목숨이 2개, 10번 죽으면 3개가 돼요. 장애물도 느려져요. 화면 버튼이나 게임설정에서 끌 수 있어요.<br>바닥 버튼: 밟으면 3초 동안 빨라지거나 느려져요. 색이 똑같아서 밟아 봐야 알아요.<br>깜빡이는 발판은 흐려지면 사라지고, 바람은 위로 띄워요.<br>노란 판은 스프링, 톱니는 닿으면 안 돼요.<br>설명을 열면 게임이 멈춰요.<br><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details>
 <details id="set"><summary>게임설정</summary><p><input type="checkbox" id="spd" hidden><label><input type="checkbox" id="bgm"> 배경음악</label><br><label><input type="checkbox" id="joy"> 조이스틱 사용 (끄면 버튼)</label><br><label><input type="checkbox" id="snd"> 소리</label><br><label><input type="checkbox" id="slow"> 장애물 느리게 하기</label><br><label><input type="checkbox" id="big"> 큰 버튼</label><br><label><input type="checkbox" id="ezauto"> 많이 죽으면 쉽게 하기</label><br><label><input type="checkbox" id="gemar"> 다이아 위치 표시 (화살표)</label><br><label><input type="checkbox" id="noclr"> 클리어 글씨 안 나오기</label><br><button id="reset" style="height:48px;width:100%">1번 방부터 다시</button><br><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details>
 <details id="shop"><summary>캐릭터</summary><p><b id="coin"></b> (방 하나 처음 깨면 2코인, 다이아를 다 먹고 깨면 2코인 더, 보스를 처음 이기면 노말 3코인·익스퍼트 10코인 더, 스피드런은 방 하나마다 3코인, 무한모드는 100m마다 2코인)<span id="items"></span><br><input id="code" placeholder="비밀 코드" aria-label="비밀 코드" autocomplete="off" style="width:100%;box-sizing:border-box;font:18px Jua,sans-serif;margin-top:10px;padding:8px;user-select:text;-webkit-user-select:text"><button id="ok" style="height:44px;width:100%;margin-top:6px;font-size:18px">확인</button><span id="res" aria-live="polite"></span><br><br><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details>
 <details id="cloth"><summary>옷</summary><p><b id="coin2"></b><span id="items2"></span><br><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details>
 <details id="quest"><summary>📜 미션</summary><p><span id="goals"></span><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:10px;font-size:18px">닫기</button></p></details>
+<button id="giveup" style="flex:none;height:auto;padding:10px 14px;font-size:20px;border-radius:14px;background:#c92a2a;box-shadow:0 3px 0 rgba(0,0,0,.35)">포기하기</button>
 <button id="homebtn" style="flex:none;height:auto;padding:10px 14px;font-size:20px;border-radius:14px;background:#495057;box-shadow:0 3px 0 rgba(0,0,0,.35)">🏠</button>
 <button id="srbtn" style="flex:none;height:auto;padding:10px 16px;font-size:20px;border-radius:14px;background:#c2255c;box-shadow:0 3px 0 rgba(0,0,0,.35)">⚡ 스피드런 시작</button></div>
 <canvas id="c" width="720" height="960"></canvas>
@@ -541,6 +543,7 @@ let mateOn=LS.g('malang-mate')!='0',mateBig=LS.g('malang-matebig')=='1';
 // 상대 화면: 게임 화면 오른쪽 위에 작게 보여 주고, 말랑이가 그 뒤로 가면 흐려진다. 크게 하면 화면을 matePart대로 나눈다
 function setPart(add){matePart=Math.max(PART_MIN,Math.min(PART_MAX,matePart+add));LS.s('malang-matepart',matePart);fit();draw(0)}
 function showMate(dt){const box=ck('mate'),run=!!RACE&&RACE.state=='run',half=run&&started&&mateOn&&mateBig,show=run&&(half||!document.querySelector('details[open]'));
+ ck('bar').classList.toggle('race',run&&started);
  if(half!=split){split=half;fit();draw(0);return}box.style.display=show?'flex':'none';if(!show)return;mateStep(dt);
  const c=cv.getBoundingClientRect(),z=c.height/VH,m=ck('matecv'),set=(id,text)=>{if(ck(id).textContent!=text)ck(id).textContent=text};
  box.className=half?'half':'';set('matebtn',half?'🙈':mateOn?'🙈 숨기기':`👀 ${RACE.ai?'AI':'친구'} 화면 보기`);set('matebig',half?'🔍':'🔍 크게');ck('matebig').style.display=mateOn&&started?'':'none';m.style.display=mateOn?'':'none';
@@ -602,20 +605,30 @@ function raceDoor(){RACE.at++;beep(800,1300,.15);if(RACE.at<RACE_ROOMS){n=RACE.l
  RACE.sec=+raceTime().toFixed(2);started=false;duelView('🏁 도착!',`내 시간 ${fmt(RACE.sec)}\n친구를 기다리는 중…`);judgeRace()}
 // 친구 시간은 조금 늦게 온다. 둘 다 끝났거나, 한쪽 시계가 다른 쪽이 끝난 시간을 지나면 승부가 난다
 function judgeRace(){const f=RACE.friend,mine=raceTime();if(!f)return;const now=f.round==RACE.round,his=now?f.sec:null;
+ if(his===GIVE_UP){raceResult('win');return}
  if(his!==null&&(RACE.sec!==null||mine>his)){const gap=RACE.sec===null?1:RACE.sec-his;raceResult(gap>0?'lose':gap<0?'win':'draw');return}
  if(RACE.sec!==null&&now&&f.t>RACE.sec){raceResult('win');return}
  if(f.left||f.age>FRIEND_GONE)endRace('친구가 나갔어요',RACE.sec!==null?`내 시간 ${fmt(RACE.sec)}`:'시합이 끝났어요.')}
+// 포기하면 이 시간으로 도착한 것으로 알려서 친구가 바로 이긴다. 예전 화면을 쓰는 친구도 다 깨면 이긴다
+const GIVE_UP=99999;
+let sureTimer=0;
+function askGiveUp(){const b=ck('giveup'),reset=()=>{clearTimeout(sureTimer);sureTimer=0;b.textContent='포기하기'};b.blur();
+ if(!sureTimer){b.textContent='정말요?';sureTimer=setTimeout(reset,3000);return}
+ reset();if(RACE&&RACE.state=='run'&&RACE.sec===null)giveUp()}
+// 친구가 소식을 받기 전에 다음 판으로 넘어가지 않게, 한 번 더 버튼은 조금 뒤에 보여 준다
+function giveUp(){const race=RACE;race.sec=GIVE_UP;raceResult('lose');if(race.ai)return;ck('duelagain').style.display='none';
+ setTimeout(()=>{if(RACE==race&&race.state=='end'&&!(race.friend&&race.friend.left))ck('duelagain').style.display=''},6000)}
 // 시합에서 이기면 받는 코인. 친구가 그냥 나갔을 때는 안 준다
 const WIN_COIN=50;
-function raceResult(result){const f=RACE.friend,coin=result=='win'?WIN_COIN*coinX():0,line=(name,sec)=>`${name}: ${sec===null?'아직 달리는 중이었어요':fmt(sec)}`;
+function raceResult(result){const f=RACE.friend,coin=result=='win'?WIN_COIN*coinX():0,line=(name,sec)=>`${name}: ${sec===null?'아직 달리는 중이었어요':sec===GIVE_UP?'포기했어요':fmt(sec)}`;
  const title={win:'🎉 이겼어요!',lose:'😢 졌어요',draw:'🤝 비겼어요!'}[result];RACE.state='end';RACE.since=performance.now();started=false;if(coin){bonus+=coin;save()}beep(result=='lose'?400:700,result=='lose'?200:1400,.4);
  duelView(title,`${line('나',RACE.sec)}\n${line(cleanName(f.name),f.round==RACE.round?f.sec:null)}${coin?`\n💰 +${coin}코인!`:''}`,{again:true})}
 function raceAgain(){RACE.round++;if(RACE.ai){startRace();return}RACE.at=0;RACE.t0=0;RACE.sec=null;RACE.state='wait';RACE.since=performance.now();waitView()}
 // 시합을 끝내고 하던 방으로 돌아간다. 화면에는 까닭을 남긴다
 function endRace(title,info){leaveRace();started=false;duelView(title,info)}
-function leaveRace(){entering++;if(!RACE)return;const {code,list,sending}=RACE;
+function leaveRace(){entering++;if(!RACE)return;const {code,list,sending,round,at,sec}=RACE;
  // 보내던 소식이 나간다는 소식을 덮어쓰지 않게, 그것이 끝난 뒤에 알린다
- if(!RACE.ai)Promise.allSettled([sending]).then(()=>callRace({race:'leave',code})).catch(e=>console.warn('시합 나가기 알리기 실패',e));RACE=null;if(list){n=racePrev;lastN=-1;cd=0;won=false;load()}}
+ if(!RACE.ai)Promise.allSettled([sending]).then(()=>callRace({race:'leave',code,round,at,sec})).catch(e=>console.warn('시합 나가기 알리기 실패',e));RACE=null;if(list){n=racePrev;lastN=-1;cd=0;won=false;load()}}
 function drawRace(){const f=RACE.friend,name=f?cleanName(f.name):'친구',at=f&&f.round==RACE.round?f.at:0;g.textAlign='left';g.fillStyle='#fff';g.font='16px Jua,sans-serif';
  g.fillText(`⏱ ${fmt(raceTime())}`,8,20);g.fillStyle='#ffd45c';const me=`나 ${RACE.at}/${RACE_ROOMS}`;g.fillText(me,8,42);
  const x=8+g.measureText(me).width+14;g.fillStyle='#5be7ff';g.fillText(`${name} ${at}/${RACE_ROOMS}`,x,42);g.textAlign='center'}
@@ -1232,7 +1245,7 @@ function bgmTick(){if(!ac||ac.state!='running'||!ck('bgm').checked)return;const 
 setInterval(bgmTick,100);
 ck('bgm').onchange=()=>{wake();apply()};
 ck('srun').onclick=chooseRun;ck('runcancel').onclick=closeRuns;ck('endbtn').onclick=startEndless;ck('again').onclick=()=>{ck('over').style.display='none';lastN=-1;resetEnd();load();cd=3;cdLast=0};ck('oexit').onclick=()=>{leaveEndless();showTitle()};ck('srbtn').onclick=()=>{if(srun){srun=false;srLabel()}else chooseRun()};srLabel();
-ck('evt').onclick=showEvents;ck('evclose').onclick=()=>{ck('evdays').style.display='none'};ck('duelbtn').onclick=openDuel;ck('aibtn').onclick=openAi;ck('matebtn').onclick=()=>{mateOn=!mateOn;LS.s('malang-mate',mateOn?'1':'0')};ck('mateless').onclick=()=>setPart(-10);ck('matemore').onclick=()=>setPart(10);ck('matebig').onclick=()=>{mateBig=!mateBig;LS.s('malang-matebig',mateBig?'1':'0')};ck('duelagain').onclick=raceAgain;ck('duelexit').onclick=()=>{leaveRace();ck('duel').style.display='none';showTitle()};
+ck('evt').onclick=showEvents;ck('evclose').onclick=()=>{ck('evdays').style.display='none'};ck('duelbtn').onclick=openDuel;ck('aibtn').onclick=openAi;ck('matebtn').onclick=()=>{mateOn=!mateOn;LS.s('malang-mate',mateOn?'1':'0')};ck('giveup').onclick=askGiveUp;ck('mateless').onclick=()=>setPart(-10);ck('matemore').onclick=()=>setPart(10);ck('matebig').onclick=()=>{mateBig=!mateBig;LS.s('malang-matebig',mateBig?'1':'0')};ck('duelagain').onclick=raceAgain;ck('duelexit').onclick=()=>{leaveRace();ck('duel').style.display='none';showTitle()};
 ck('duelmake').onsubmit=e=>{e.preventDefault();makeDuel()};
 ck('duelform').onsubmit=e=>{e.preventDefault();joinDuel()};
 ck('winagain').onclick=endWin;ck('winpick').onclick=()=>{ck('pick').open=true};ck('winhome').onclick=()=>{endWin();showTitle()};
