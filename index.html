@@ -88,7 +88,8 @@ nav button,#joy-pad{pointer-events:auto}
 #duelform button,#duelmake button{width:100px;padding:0!important}#duellevels button.off{opacity:.35}#duellevels button.on{outline:4px solid #fff}#duellevels,#duelform,#duelmake{display:flex;gap:8px;width:min(90vw,400px)}#duellevels button{flex:1;padding:0}
 #duelcode,#duelnew{flex:1;min-width:0;box-sizing:border-box;height:54px;border:3px solid var(--key);border-radius:12px;font:24px Jua,sans-serif;text-align:center;background:#fff;color:#17112e}
 #mate{position:fixed;right:8px;z-index:22;flex-direction:column;align-items:flex-end;gap:4px;pointer-events:none}#mate canvas{width:132px;height:108px;border:2px solid #5be7ff;border-radius:8px;box-sizing:border-box}
-#mate button{flex:none;pointer-events:auto;width:auto;height:34px;padding:0 10px;font-size:14px;border-radius:10px;opacity:.9;background:#495057}
+#mate button{flex:none;pointer-events:auto;width:auto;height:34px;padding:0 8px;font-size:14px;white-space:nowrap;border-radius:10px;opacity:.9;background:#495057}
+#matebtns{display:flex;gap:4px}#mate.half{z-index:1;right:auto}#mate.half canvas{width:100%;height:100%;border-radius:6px;opacity:1!important}#mate.half #matebtns{position:absolute;right:6px;top:36px}
 #duelbig{font-size:64px;letter-spacing:8px;color:#ffd45c}
 .pair{display:flex;gap:6px;width:min(92vw,360px)}#title .pair button{flex:1;width:auto;padding:0 2px;font-size:17px;white-space:nowrap}
 #rankbtns{display:flex;gap:8px;width:min(92vw,460px)}#rankbtns button{flex:1;padding:0 4px;font-size:18px}
@@ -123,7 +124,7 @@ nav button,#joy-pad{pointer-events:auto}
 <div id="naming" style="display:none"><h1>😀 별명을 정해요</h1><p>한글, 영어, 숫자로 8글자까지예요.<br>진짜 이름이나 전화번호는 쓰지 마세요.</p><form id="nameform"><input id="nick" maxlength="8" autocomplete="off" placeholder="별명"><button style="background:#2f9e44">확인</button><button type="button" id="namelater" style="background:#495057">나중에</button></form></div>
 <div id="ranks" style="display:none"><h1>🏆 모두의 기록</h1><div id="ranktabs"></div><ol id="ranklist"></ol><div id="rankbtns"><button id="rankdel" style="background:#c92a2a"></button><button id="rankclose" style="background:#495057">닫기</button></div></div>
 <div id="win" style="display:none"><div><h1>🎉 축하해요! 🎉</h1><p id="wininfo"></p><button id="winsend" style="display:none;width:100%;margin-bottom:10px;background:#b8860b">🏆 모두의 기록에 올리기</button><div id="winbtns"><button id="winagain" style="background:#2f9e44">🔁 처음부터</button><button id="winpick" style="background:#1c7ed6">🗺 스테이지</button><button id="winhome" style="background:#495057">🏠 홈으로</button></div></div></div>
-<div id="mate" style="display:none"><canvas id="matecv" width="264" height="216"></canvas><button id="matebtn"></button></div>
+<div id="mate" style="display:none"><canvas id="matecv" width="264" height="216"></canvas><div id="matebtns"><button id="matebig"></button><button id="matebtn"></button></div></div>
 <div id="duel" style="display:none"><h1 id="dueltitle"></h1><b id="duelbig"></b><p id="duelinfo"></p><div id="duellevels"></div><form id="duelmake"><input id="duelnew" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="내 방 번호 정하기"><button style="background:#2f9e44;padding:0 14px">확인</button></form><form id="duelform"><input id="duelcode" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="친구 방 번호"><button style="background:#2f9e44;padding:0 14px">들어가기</button></form><button id="duelagain" style="background:#2f9e44">🔁 한 번 더</button><button id="duelexit" style="background:#495057">🏠 나가기</button></div>
 <div id="gift" style="display:none"><h1>🎁 일일 보상</h1><div id="giftdays"></div><p>날마다 이어서 받으면 코인이 점점 많아져요!</p><button id="giftok" style="background:#2f9e44"></button></div>
 <div id="over" style="display:none"><h1>💀 게임 오버</h1><p id="oinfo"></p><button id="endsend" style="background:#b8860b"></button><button id="again">🔁 다시 하기</button><button id="oexit" style="background:#495057">🏠 나가기</button></div>
@@ -136,16 +137,20 @@ const safe=t=>String(t).replace(/[<>&"']/g,'');
 const cv=document.getElementById('c'),help=document.getElementById('help');
 let g=cv.getContext('2d'); // 그림을 그릴 곳. 상대 화면을 그릴 때만 잠깐 바뀐다
 let VW,VH;
+let split=false; // 시합에서 상대 화면과 반반으로 나눠 보는 중
 let PORT=true,tall=false,navH=0; // tall: 문이 높이 있어 위로 올라가는 방
 function fit(){let hh=60;try{hh=document.querySelector('body>div').offsetHeight+16}catch(e){}
  // innerWidth는 휴대폰에서 캔버스가 넘치면 같이 커져서 화면이 밀리므로 body 크기를 쓴다
- const bw=document.body.clientWidth,bh=document.body.clientHeight,cw=bw,ch=Math.max(200,bh-hh);PORT=bw<=bh;
- if(PORT){VW=360;VH=Math.max(480,Math.min(760,Math.round(360*ch/cw)))}else{VH=tall?460:360;VW=Math.round(Math.max(480,Math.min(960,360*cw/ch))*VH/360)}
- cv.width=VW*2;cv.height=VH*2;g.setTransform(2,0,0,2,0,0);cv.style.width=cw+'px';cv.style.height=ch+'px';
+ const bw=document.body.clientWidth,bh=document.body.clientHeight;let cw=bw,ch=Math.max(200,bh-hh);PORT=bw<=bh;
+ // 반반일 때 세로 화면은 위아래로, 가로 화면은 왼쪽 오른쪽으로 나눈다. 상대는 위쪽이나 왼쪽이다
+ cv.style.margin='';if(split){if(PORT){ch=(ch-4)/2;cv.style.marginTop=ch+4+'px'}else{cw=(cw-4)/2;cv.style.marginLeft=cw+4+'px'}}
+ if(PORT){VW=360;VH=Math.max(split?200:480,Math.min(760,Math.round(360*ch/cw)))}else{VH=tall?460:360;VW=Math.round(Math.max(split?360:480,Math.min(960,360*cw/ch))*VH/360)}
+ // 크기를 다시 적으면 그림이 지워지므로 바뀌었을 때만 적는다
+ if(cv.width!=VW*2)cv.width=VW*2;if(cv.height!=VH*2)cv.height=VH*2;g.setTransform(2,0,0,2,0,0);cv.style.width=cw+'px';cv.style.height=ch+'px';
  // 아래 버튼이 화면을 얼마나 가리는지 잰다
  const c=cv.getBoundingClientRect(),z=VH/ch;navH=0;
  for(const e of document.querySelectorAll('nav>*')){const b=e.getBoundingClientRect();if(b.height)navH=Math.max(navH,(c.bottom-b.top)*z)}}
-const sizes=new ResizeObserver(fit);sizes.observe(document.body);sizes.observe(document.getElementById('bar'));fit();
+const sizes=new ResizeObserver(()=>{fit();draw(0)});sizes.observe(document.body);sizes.observe(document.getElementById('bar'));fit();
 const keys={l:0,r:0};
 const rooms=[
  {s:[[0,400,130],[190,400,170]],k:[],t:[{type:'pop',x:240,y:400,at:205}],d:[320,400],msg:'문까지 가면 돼. 쉽지?'},
@@ -522,24 +527,30 @@ function addTrail(text){const seen=RACE.trail;for(const s of String(text||'').ma
  if(RACE.cur===null&&seen.length)RACE.cur=Math.max(0,seen[seen.length-1][3]-3)}
 const jumped=(a,b)=>a[0]!=b[0]||b[3]-a[3]>.4&&Math.hypot(b[1]-a[1],b[2]-a[2])>40;
 // 상대가 지금 있는 자리. 다시 태어나거나 방이 바뀌는 사이에는 앞 자리에 머문다. 마지막 값은 넘어졌는지
-function mateSpot(){const a=RACE.trail,i=Math.max(0,a.findLastIndex(o=>o[3]<=RACE.cur)),o=a[i],b=a[i+1];if(!b||jumped(o,b))return[...o,!!b&&b[0]==o[0]];
+function mateSpot(){const a=RACE.trail;if(!a.length){const f=RACE.friend;return[f&&f.round==RACE.round?Math.min(f.at,RACE_ROOMS-1):0,20,382,0,0,false]} // 아직 소식이 없으면 출발하는 자리
+ const i=Math.max(0,a.findLastIndex(o=>o[3]<=RACE.cur)),o=a[i],b=a[i+1];if(!b||jumped(o,b))return[...o,!!b&&b[0]==o[0]];
  const k=Math.max(0,Math.min(1,(RACE.cur-o[3])/(b[3]-o[3]||1)));return[o[0],...[1,2,3,4].map(j=>o[j]+(b[j]-o[j])*k),false]}
 // 내 자리를 적고 친구 화면의 시각을 흘려보낸다. 친구 소식은 몇 초씩 늦게 와서 3초쯤 뒤를 보여 주고, 많이 밀리면 빨리 따라간다
 function mateStep(dt){if(RACE.ai||!RACE.t0)return;const now=raceTime(),last=RACE.mine[RACE.mine.length-1];
  if(started&&!dead&&(!last||now-last[1]>=.15))RACE.mine.push([RACE.at+toSpot(p.x,p.y)+Math.round(now*100).toString(36).padStart(4,'0'),now]);
  if(RACE.cur===null)return;const end=RACE.trail[RACE.trail.length-1][3];RACE.cur=Math.min(end,RACE.cur+dt*(end-RACE.cur>7?1.5:1))}
 const myTrail=()=>RACE.mine.filter(o=>o[1]>raceTime()-9).map(o=>o[0]).join('');
-let mateOn=LS.g('malang-mate')!='0';
-// 상대 화면: 게임 화면 오른쪽 위에 작게 보여 준다. 말랑이가 그 뒤로 가면 흐려진다
-function showMate(dt){const box=ck('mate'),show=!!RACE&&RACE.state=='run'&&!(cd>0)&&!document.querySelector('details[open]');box.style.display=show?'flex':'none';if(!show)return;mateStep(dt);
- const c=cv.getBoundingClientRect(),z=c.height/VH,who=RACE.ai?'AI':'친구',text=mateOn?`🙈 ${who} 화면 숨기기`:`👀 ${who} 화면 보기`;
- box.style.top=c.top+72*z+'px';if(ck('matebtn').textContent!=text)ck('matebtn').textContent=text;ck('matecv').style.display=mateOn?'':'none';if(!mateOn)return;
- const x=c.left+(p.x+8-p.camx)*z,up=(p.y+9-p.camy)*z,y=cv.style.transform?c.bottom-up:c.top+up,m=ck('matecv').getBoundingClientRect();
- ck('matecv').style.opacity=started&&x>m.left-20&&y<m.bottom+20&&y>m.top-20?.3:.92;drawMate(ck('matecv').getContext('2d'))}
-function drawMate(c){const main=g,room=n,time=clk;g=c;g.setTransform(1,0,0,1,0,0);box(0,0,264,216,'#17112e');g.textAlign='center';
- try{if(RACE.cur===null){g.fillStyle='#fff';g.font='24px Jua,sans-serif';g.fillText('기다리는 중…',132,112);return}
-  const [at,x,y,,t,fell]=mateSpot(),z=1.1;n=RACE.list[Math.min(at,RACE_ROOMS-1)];clk=t;const q=rooms[n],W=q.w||360,view=264/z;
-  const left=W<view?(W-view)/2:Math.max(0,Math.min(x+8-view/2,W-view)),top=Math.min(460-216/z,y-60);
+let mateOn=LS.g('malang-mate')!='0',mateBig=LS.g('malang-matebig')=='1';
+// 상대 화면: 게임 화면 오른쪽 위에 작게 보여 주고, 말랑이가 그 뒤로 가면 흐려진다. 크게 하면 화면을 반반으로 나눈다
+function showMate(dt){const box=ck('mate'),run=!!RACE&&RACE.state=='run',half=run&&started&&mateOn&&mateBig,show=run&&(half||!document.querySelector('details[open]'));
+ if(half!=split){split=half;fit();draw(0);return}box.style.display=show?'flex':'none';if(!show)return;mateStep(dt);
+ const c=cv.getBoundingClientRect(),z=c.height/VH,m=ck('matecv'),set=(id,text)=>{if(ck(id).textContent!=text)ck(id).textContent=text};
+ box.className=half?'half':'';set('matebtn',mateOn?'🙈 숨기기':`👀 ${RACE.ai?'AI':'친구'} 화면 보기`);set('matebig',half?'🔍 작게':'🔍 크게');ck('matebig').style.display=mateOn&&started?'':'none';m.style.display=mateOn?'':'none';
+ const w=half?Math.round(c.width*2):264,h=half?Math.round(c.height*2):216;if(m.width!=w||m.height!=h){m.width=w;m.height=h}
+ if(half){box.style.left=(PORT?c.left:c.left-c.width-4)+'px';box.style.top=(PORT?c.top-c.height-4:c.top)+'px';box.style.width=c.width+'px';box.style.height=c.height+'px'}
+ else{box.style.left=box.style.width=box.style.height='';box.style.top=c.top+72*z+'px'}
+ if(!mateOn)return;
+ if(!half){const x=c.left+(p.x+8-p.camx)*z,up=(p.y+9-p.camy)*z,y=cv.style.transform?c.bottom-up:c.top+up,b=m.getBoundingClientRect();m.style.opacity=started&&x>b.left-20&&y<b.bottom+20&&y>b.top-20?.3:.92}
+ drawMate(m.getContext('2d'),half?2*z:1.1)}
+// z는 상대 방을 그리는 크기다
+function drawMate(c,z){const main=g,room=n,time=clk,{width:cw,height:ch}=c.canvas;g=c;g.setTransform(1,0,0,1,0,0);box(0,0,cw,ch,'#17112e');g.textAlign='center';
+ try{const [at,x,y,,t,fell]=mateSpot();n=RACE.list[Math.min(at,RACE_ROOMS-1)];clk=t;const q=rooms[n],W=q.w||360,view=cw/z;
+  const left=W<view?(W-view)/2:Math.max(0,Math.min(x+8-view/2,W-view)),top=Math.min((split?480:460)-ch/z,y-(split?ch/z*.6:60));
   g.setTransform(z,0,0,z,-left*z,-top*z);floors().forEach(ground);(q.f||[]).forEach(ground);
   for(const [mx,my,a,ph,w] of q.m||[])box(mx+a*Math.sin(clk*1.6+ph),my,w,10,'#ffb3d1');
   for(const [sx,sy] of q.sp||[])box(sx,sy-6,24,6,'#ffd45c');
@@ -553,7 +564,7 @@ function drawMate(c){const main=g,room=n,time=clk;g=c;g.setTransform(1,0,0,1,0,0
   if(fell){g.fillStyle='#fff';g.font='34px Jua,sans-serif';g.fillText('앗!',Math.max(left+30,x+8),Math.min(y,440))}
   else if(RACE.ai){box(x+7,y-7,2,8,'#dee2e6');box(x+5,y-10,6,5,'#ff6b6b');g.fillStyle='#adb5bd';g.beginPath();g.roundRect(x,y,16,18,3);g.fill();box(x+2,y+4,12,6,'#17112e');box(x+4,y+5,3,4,'#5be7ff');box(x+9,y+5,3,4,'#5be7ff')}
   else{g.fillStyle='#5be7ff';g.beginPath();g.roundRect(x,y,16,18,[8,8,4,4]);g.fill();box(x+4,y+6,3,5,'#2b2150');box(x+10,y+6,3,5,'#2b2150')}
-  g.setTransform(1,0,0,1,0,0);box(0,0,264,30,'rgba(23,17,46,.75)');g.fillStyle='#fff';g.font='22px Jua,sans-serif';g.fillText(`${RACE.ai?'🤖 AI':cleanName(RACE.friend.name)} · ${Math.min(at+1,RACE_ROOMS)}번째 방`,132,23)}
+  g.setTransform(1,0,0,1,0,0);const bar=split?1.8:1;box(0,0,cw,30*bar,'rgba(23,17,46,.75)');g.fillStyle='#fff';g.font=22*bar+'px Jua,sans-serif';g.fillText(`${RACE.ai?'🤖 AI':cleanName(RACE.friend.name)} · ${Math.min(at+1,RACE_ROOMS)}번째 방`,cw/2,23*bar)}
  finally{g=main;n=room;clk=time}}
 // 시합 창에서 보여 줄 것만 켠다. menu가 'ai'면 방 번호 칸은 숨긴다
 function duelView(title,info,{big='',menu=false,again=false}={}){ck('duel').style.display='flex';ck('dueltitle').textContent=title;ck('duelinfo').textContent=info;ck('duelbig').textContent=big;ck('duelbig').style.display=big?'':'none';
@@ -883,6 +894,7 @@ function draw(dt=1/60){
 
  if(srun&&!won){g.textAlign='left';g.fillText(`⚡ ${fmt(srT)} · ${n+1}/${srLen}`+(srBest[srLen]!==undefined?`  🏆 ${fmt(srBest[srLen])}`:''),8,36)}
  if(E){g.textAlign='center';g.fillStyle='#fff';g.font='20px Jua,sans-serif';g.fillText(`📏 ${E.dist}m  ·  ⏱ ${E.t.toFixed(1)}초  ·  LV ${E.lvl}`,VW/2,24)}
+ if(/dark/.test(rooms[n].gm)&&!won){const x=p.x+8-cam,y=p.y+9-camy,v=g.createRadialGradient(x,y,45,x,y,110);v.addColorStop(0,'rgba(8,4,20,0)');v.addColorStop(1,'rgba(8,4,20,.97)');box(0,0,VW,VH,v)}
  if(cd>0||goT>0){g.textAlign='center';g.lineWidth=7;g.strokeStyle='#17112e';g.fillStyle=cd>0?'#fff':'#ffd45c';g.font=(cd>0?'130px':'80px')+' Jua,sans-serif';const t=cd>0?String(Math.ceil(cd)):'GO!';g.strokeText(t,VW/2,VH*.45);g.fillText(t,VW/2,VH*.45)}
  if((R.gems||[]).length&&!won&&!E){g.textAlign='right';g.fillStyle=R.gems.every(x=>x.got)?'#ffd45c':'#5be7ff';g.font='16px Jua,sans-serif';g.fillText(`💎 ${R.gems.filter(x=>x.got).length}/${R.gems.length}`,VW-8,18);g.textAlign='center'}
  if(eventNow()&&!won){g.textAlign='right';g.fillStyle='#ffd45c';g.font='16px Jua,sans-serif';g.fillText('코인 2배!',VW-8,40);g.textAlign='center'}
@@ -891,7 +903,6 @@ function draw(dt=1/60){
  if(B){g.fillStyle='#fff';g.font='20px Jua,sans-serif';g.textAlign='center';g.fillText('👹 '+'❤'.repeat(Math.max(0,B.hp))+'🖤'.repeat(B.c.hp-Math.max(0,B.hp)),VW/2,30);
   g.font='16px Jua,sans-serif';g.textAlign='left';g.fillText('나 '+'🧡'.repeat(dead?0:B.life)+'🖤'.repeat(dead?B.c.life:B.c.life-B.life),8,30);if(!picking)g.fillText(B.c.mark+B.c.name,8,50);g.textAlign='center'}
  if(ez&&!won){g.fillStyle='#fff';g.font='16px Jua,sans-serif';g.textAlign='left';const own=B?0:1,left=hearts+(dead?0:own);g.fillText('😊 '+'💚'.repeat(left)+'🖤'.repeat(extra+own-left),8,B?70:18);g.textAlign='center'}
- if(/dark/.test(rooms[n].gm)&&!won){const x=p.x+8-cam,y=p.y+9-camy,v=g.createRadialGradient(x,y,45,x,y,110);v.addColorStop(0,'rgba(8,4,20,0)');v.addColorStop(1,'rgba(8,4,20,.97)');box(0,0,VW,VH,v)}
  // 다이아 화살표: 화면 안이면 다이아 바로 위(맨 위쪽이면 아래), 화면 밖이면 가장자리에서 가리킴
  if(showGem&&!won&&!E)for(const ge of R.gems||[]){if(ge.got||!gemOn(ge))continue;const sx=ge.x-cam,sy=ge.y+7-camy,on=sx>=0&&sx<=VW&&sy>=0&&sy<=VH;
   const cx=Math.max(16,Math.min(VW-16,sx)),cy=on?sy+(sy<66?28:-28):Math.max(40,Math.min(VH-100,sy)),an=Math.atan2(sy-cy,sx-cx);
@@ -1219,7 +1230,7 @@ function bgmTick(){if(!ac||ac.state!='running'||!ck('bgm').checked)return;const 
 setInterval(bgmTick,100);
 ck('bgm').onchange=()=>{wake();apply()};
 ck('srun').onclick=chooseRun;ck('runcancel').onclick=closeRuns;ck('endbtn').onclick=startEndless;ck('again').onclick=()=>{ck('over').style.display='none';lastN=-1;resetEnd();load();cd=3;cdLast=0};ck('oexit').onclick=()=>{leaveEndless();showTitle()};ck('srbtn').onclick=()=>{if(srun){srun=false;srLabel()}else chooseRun()};srLabel();
-ck('evt').onclick=showEvents;ck('evclose').onclick=()=>{ck('evdays').style.display='none'};ck('duelbtn').onclick=openDuel;ck('aibtn').onclick=openAi;ck('matebtn').onclick=()=>{mateOn=!mateOn;LS.s('malang-mate',mateOn?'1':'0')};ck('duelagain').onclick=raceAgain;ck('duelexit').onclick=()=>{leaveRace();ck('duel').style.display='none';showTitle()};
+ck('evt').onclick=showEvents;ck('evclose').onclick=()=>{ck('evdays').style.display='none'};ck('duelbtn').onclick=openDuel;ck('aibtn').onclick=openAi;ck('matebtn').onclick=()=>{mateOn=!mateOn;LS.s('malang-mate',mateOn?'1':'0')};ck('matebig').onclick=()=>{mateBig=!mateBig;LS.s('malang-matebig',mateBig?'1':'0')};ck('duelagain').onclick=raceAgain;ck('duelexit').onclick=()=>{leaveRace();ck('duel').style.display='none';showTitle()};
 ck('duelmake').onsubmit=e=>{e.preventDefault();makeDuel()};
 ck('duelform').onsubmit=e=>{e.preventDefault();joinDuel()};
 ck('winagain').onclick=endWin;ck('winpick').onclick=()=>{ck('pick').open=true};ck('winhome').onclick=()=>{endWin();showTitle()};
