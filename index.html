@@ -89,7 +89,7 @@ nav button,#joy-pad{pointer-events:auto}
 #duelcode,#duelnew{flex:1;min-width:0;box-sizing:border-box;height:54px;border:3px solid var(--key);border-radius:12px;font:24px Jua,sans-serif;text-align:center;background:#fff;color:#17112e}
 #mate{position:fixed;right:8px;z-index:22;flex-direction:column;align-items:flex-end;gap:4px;pointer-events:none}#mate canvas{width:132px;height:108px;border:2px solid #5be7ff;border-radius:8px;box-sizing:border-box}
 #mate button{flex:none;pointer-events:auto;width:auto;height:34px;padding:0 8px;font-size:14px;white-space:nowrap;border-radius:10px;opacity:.9;background:#495057}
-#matebtns{display:flex;gap:4px}#mate.half{z-index:1;right:auto}#mate.half canvas{width:100%;height:100%;border-radius:6px;opacity:1!important}#mate.half #matebtns{position:absolute;right:6px;left:6px;top:34px;flex-wrap:wrap;justify-content:flex-end}#matepart{display:none;gap:4px;align-items:center;font-size:16px;color:#ffd45c}#mate.half #matepart{display:flex}#matepart button{width:36px;font-size:20px}#matepart button:disabled{opacity:.35}#matepct{min-width:40px;text-align:center}
+#matebtns{display:flex;gap:4px}#mate.half{z-index:1;right:auto}#mate.half canvas{width:100%;height:100%;border-radius:6px;opacity:1!important}#mate.half #matebtns{position:absolute;right:6px;left:6px;top:6px;flex-wrap:wrap;justify-content:flex-end}#matepart{display:none;gap:4px;align-items:center;font-size:16px;color:#ffd45c}#mate.half #matepart{display:flex}#matepart button{width:36px;font-size:20px}#matepart button:disabled{opacity:.35}#matepct{min-width:40px;text-align:center}
 #duelbig{font-size:64px;letter-spacing:8px;color:#ffd45c}
 .pair{display:flex;gap:6px;width:min(92vw,360px)}#title .pair button{flex:1;width:auto;padding:0 2px;font-size:17px;white-space:nowrap}
 #rankbtns{display:flex;gap:8px;width:min(92vw,460px)}#rankbtns button{flex:1;padding:0 4px;font-size:18px}
@@ -543,7 +543,7 @@ function setPart(add){matePart=Math.max(PART_MIN,Math.min(PART_MAX,matePart+add)
 function showMate(dt){const box=ck('mate'),run=!!RACE&&RACE.state=='run',half=run&&started&&mateOn&&mateBig,show=run&&(half||!document.querySelector('details[open]'));
  if(half!=split){split=half;fit();draw(0);return}box.style.display=show?'flex':'none';if(!show)return;mateStep(dt);
  const c=cv.getBoundingClientRect(),z=c.height/VH,m=ck('matecv'),set=(id,text)=>{if(ck(id).textContent!=text)ck(id).textContent=text};
- box.className=half?'half':'';set('matebtn',mateOn?'🙈 숨기기':`👀 ${RACE.ai?'AI':'친구'} 화면 보기`);set('matebig',half?'🔍 작게':'🔍 크게');ck('matebig').style.display=mateOn&&started?'':'none';m.style.display=mateOn?'':'none';
+ box.className=half?'half':'';set('matebtn',half?'🙈':mateOn?'🙈 숨기기':`👀 ${RACE.ai?'AI':'친구'} 화면 보기`);set('matebig',half?'🔍':'🔍 크게');ck('matebig').style.display=mateOn&&started?'':'none';m.style.display=mateOn?'':'none';
  const [mw,mh]=mateSize,w=half?Math.round(mw*2):264,h=half?Math.round(mh*2):216;if(m.width!=w||m.height!=h){m.width=w;m.height=h}
  if(half){box.style.left=(PORT?c.left:c.left-mw-4)+'px';box.style.top=(PORT?c.top-mh-4:c.top)+'px';box.style.width=mw+'px';box.style.height=mh+'px';set('matepct',matePart+'%');ck('mateless').disabled=matePart<=PART_MIN;ck('matemore').disabled=matePart>=PART_MAX}
  else{box.style.left=box.style.width=box.style.height='';box.style.top=c.top+72*z+'px'}
@@ -564,10 +564,9 @@ function drawMate(c,z){const main=g,room=n,time=clk,{width:cw,height:ch}=c.canva
   if(/press/.test(q.gm))for(const [mx,b] of presses())box(mx,-200,30,b+200,'#8b86a8');
   if(/laser/.test(q.gm))for(const [lx,on] of lasers())box(lx,-200,4,700,on?'#ff3b5c':'rgba(255,59,92,.2)');
   box(q.d[0],q.d[1]-30,20,30,'#ffd45c');
-  if(fell){g.fillStyle='#fff';g.font='34px Jua,sans-serif';g.fillText('앗!',Math.max(left+30,x+8),Math.min(y,440))}
+  if(fell){g.fillStyle='#fff';g.font='34px Jua,sans-serif';g.fillText('💥',Math.max(left+30,x+8),Math.min(y,440))}
   else if(RACE.ai){box(x+7,y-7,2,8,'#dee2e6');box(x+5,y-10,6,5,'#ff6b6b');g.fillStyle='#adb5bd';g.beginPath();g.roundRect(x,y,16,18,3);g.fill();box(x+2,y+4,12,6,'#17112e');box(x+4,y+5,3,4,'#5be7ff');box(x+9,y+5,3,4,'#5be7ff')}
-  else{g.fillStyle='#5be7ff';g.beginPath();g.roundRect(x,y,16,18,[8,8,4,4]);g.fill();box(x+4,y+6,3,5,'#2b2150');box(x+10,y+6,3,5,'#2b2150')}
-  g.setTransform(1,0,0,1,0,0);const bar=split?Math.min(1.8,cw/200):1;box(0,0,cw,30*bar,'rgba(23,17,46,.75)');g.fillStyle='#fff';g.font=22*bar+'px Jua,sans-serif';g.fillText(`${RACE.ai?'🤖 AI':cleanName(RACE.friend.name)} · ${Math.min(at+1,RACE_ROOMS)}번째 방`,cw/2,23*bar)}
+  else{g.fillStyle='#5be7ff';g.beginPath();g.roundRect(x,y,16,18,[8,8,4,4]);g.fill();box(x+4,y+6,3,5,'#2b2150');box(x+10,y+6,3,5,'#2b2150')}}
  finally{g=main;n=room;clk=time}}
 // 시합 창에서 보여 줄 것만 켠다. menu가 'ai'면 방 번호 칸은 숨긴다
 function duelView(title,info,{big='',menu=false,again=false}={}){ck('duel').style.display='flex';ck('dueltitle').textContent=title;ck('duelinfo').textContent=info;ck('duelbig').textContent=big;ck('duelbig').style.display=big?'':'none';
