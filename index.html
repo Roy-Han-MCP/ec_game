@@ -903,7 +903,9 @@ const mkE=()=>({t:0,lvl:1,score:0,dist:0,wx:-120,genX:260,j:0,prev:'',pt:1,over:
 function resetEnd(){Object.assign(ENDROOM,{w:1e6,s:[[0,400,260]],f:[],k:[],t:[],m:[],z:[],sp:[],bl:[],wd:[]})}
 // 끝없이 이어지는 길: 거리가 멀수록 어려운 장치가 섞여요
 function genNext(){const q=ENDROOM,e=E,x=e.genX,d=x/1000;
- const pool=d<1.2?'PSFGDHMM':d<3?'PSFGDHAJBIMM':'PSFGDHAJBILCWMM';let c=pool[Math.random()*pool.length|0];if(c==e.prev)c=pool[(pool.indexOf(c)+1)%pool.length];e.prev=c;const j=e.j++,i=j;
+ const pool=d<1.2?'SFGDHMM':d<3?'SFGDHAJBIMM':'SFGDHAJBILCWMM';let c=pool[Math.random()*pool.length|0];if(c==e.prev)c=pool[(pool.indexOf(c)+1)%pool.length];
+ // 튀어나오는 가시(P)는 1000m에 25개쯤, 바로 이어서 두 번은 안 나와요
+ if(e.prev!='P'&&Math.random()<.55)c='P';e.prev=c;const j=e.j++,i=j;
  const addT=o=>{q.t.push(o);R.t.push({...o,on:0,v:0,cy:o.y})};let w=115;
  if(c=='G'||c=='F'){q.s.push([x,400,25],[x+95,400,20]);if(c=='F'){const a=[x+25,400,70];q.f.push(a);R.f.push({a,fall:0,v:0})}}
  else if(c=='H'){q.s.push([x+35,345,40]);q.k.push([x,470,115])}
