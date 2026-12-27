@@ -52,7 +52,7 @@ nav button,#joy-pad{pointer-events:auto}
  nav button{flex:0 0 84px;height:72px}
  #j{flex:0 0 120px;margin-left:auto}
 }
-#over,#runs,#naming,#ranks,#gift{position:fixed;inset:0;z-index:21;background:rgba(15,10,35,.93);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+#over,#runs,#naming,#ranks,#gift,#duel{position:fixed;inset:0;z-index:21;background:rgba(15,10,35,.93);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
 #over button{flex:none;width:min(80vw,320px);height:64px;font-size:24px}
 #lvl{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(94vw,460px);box-sizing:border-box;padding:12px;border-radius:14px;background:rgba(15,10,35,.93);border:3px solid var(--key);color:#fff;text-align:center;z-index:6}
 #lvl div{display:flex;gap:8px;margin-top:10px}
@@ -76,7 +76,14 @@ nav button,#joy-pad{pointer-events:auto}
 #nameform input{height:54px;box-sizing:border-box;width:100%;border:3px solid var(--key);border-radius:12px;font:24px Jua,sans-serif;text-align:center;background:#fff;color:#17112e}
 #naming button,#ranks button{flex:none;height:52px;font-size:20px}
 #ranktabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:min(92vw,460px)}
-#ranktabs button{height:40px;font-size:17px;padding:0}
+#ranktabs button{height:40px;font-size:17px;padding:0}#ranktabs button:last-child{grid-column:1/-1}
+#naming,#ranks{z-index:22}
+#duel{gap:12px}#duel h1,#duel p{margin:0}#duel h1{font-size:28px}#duel p{font-size:18px;line-height:1.5;white-space:pre-line}
+#duel button{flex:none;height:54px;font-size:20px}#duel>button,#duelform{width:min(90vw,400px)}
+#duellevels,#duelform{display:flex;gap:8px;width:min(90vw,400px)}#duellevels button{flex:1;padding:0}
+#duelcode{flex:1;min-width:0;box-sizing:border-box;height:54px;border:3px solid var(--key);border-radius:12px;font:24px Jua,sans-serif;text-align:center;background:#fff;color:#17112e}
+#duelbig{font-size:64px;letter-spacing:8px;color:#ffd45c}
+.pair{display:flex;gap:10px;width:min(80vw,320px)}#title .pair button{flex:1;width:auto;padding:0 4px;font-size:20px}
 #rankbtns{display:flex;gap:8px;width:min(92vw,460px)}#rankbtns button{flex:1;padding:0 4px;font-size:18px}
 #ranklist{width:min(92vw,460px);height:min(56vh,480px);overflow:auto;margin:0;padding:8px 14px;box-sizing:border-box;list-style:none;border-radius:12px;background:#2b2150;font-size:19px;line-height:1.7}
 #ranklist li{display:flex;gap:10px}#ranklist li span{flex:1;text-align:left}
@@ -85,17 +92,17 @@ nav button,#joy-pad{pointer-events:auto}
 #title h1{font-size:34px;margin:0}#title p{font-size:22px;margin:0}
 #title button{flex:none;width:min(80vw,320px);height:68px;font-size:24px}
 #title #namebtn{height:44px;font-size:18px;background:#495057}
-@media(orientation:landscape) and (max-height:520px){#title{flex-flow:row wrap;align-content:center;gap:8px 12px}#title h1{font-size:26px}#title p{font-size:18px}#title h1,#title p,#title small{flex:0 0 100%}#title small:empty{display:none}
-#title button,#title #namebtn{width:min(44vw,300px);height:50px;font-size:20px}#ranktabs{grid-template-columns:repeat(10,1fr);width:min(94vw,700px)}#ranks,#naming{gap:8px}#ranklist{height:44vh}#nameform{gap:8px}}
+@media(orientation:landscape) and (max-height:520px){.pair{display:contents}#title .pair button{flex:none;width:min(44vw,300px)}#title{flex-flow:row wrap;align-content:center;gap:8px 12px}#title h1{font-size:26px}#title p{font-size:18px}#title h1,#title p,#title small{flex:0 0 100%}#title small:empty{display:none}
+#title button,#title #namebtn{width:min(44vw,300px);height:50px;font-size:20px}#ranktabs{grid-template-columns:repeat(12,1fr);width:min(94vw,700px)}#ranktabs button:last-child{grid-column:span 2}#ranks,#naming{gap:8px}#ranklist{height:44vh}#nameform{gap:8px}}
 #fresh{background:#e8590c}
 #ezbtn{position:fixed;right:8px;z-index:2;flex:none;height:40px;padding:0 12px;font-size:16px;border-radius:12px;opacity:.9}
 </style>
 </head>
 <body>
 <div id="bar"><button id="menubtn" style="flex:none;height:auto;padding:10px 14px;font-size:20px;border-radius:14px;background:#343a40;box-shadow:0 3px 0 rgba(0,0,0,.35)"></button><select id="s" aria-label="방 고르기" style="display:none;font:18px Jua,sans-serif;padding:4px 8px;border-radius:8px"></select> <details id="pick"><summary>스테이지</summary><p><small style="display:block;margin-bottom:6px;line-height:1.8"><b style="color:#2f9e44">■ 1~10 쉬움</b> <b style="color:#1c7ed6">■ 11~40 보통</b> <b style="color:#f08c00">■ 41~70 어려움</b> <b style="color:#e03131">■ 71~100 매우매우 어려움</b> <b style="color:#7048e8">■ 👹 보스 (10, 40, 70, 100)</b></small><span id="grid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px"></span><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details> <span id="h" aria-live="polite"></span>
-<details id="help"><summary>설명</summary><p>노란 문에 닿으면 다음 방이에요.<br>◀ ▶ 이동, 점프<br><b>2단 점프</b>: 점프를 누르고, 공중에서 한 번 더 누르기. 가장 높이 올라갔을 때 누르면 제일 높이 가요.<br>키보드: 방향키, 스페이스<br>또는 A 왼쪽, D 오른쪽, S·F·W 점프<br>흰 가시에 닿거나 떨어지면 그 방 처음부터.<br>보스전은 이지·노말·익스퍼트 중에 골라요. 목숨은 3개·2개·1개예요. 가끔 이동 버튼의 왼쪽과 오른쪽이 바뀌어요. 키보드는 1·2·3으로 골라요.<br>숨은 가시, 가짜 바닥, 가짜 다이아, 도망가는 문 조심!<br><b>📜 미션</b>: 날마다 바뀌는 퀘스트 3개와 어려운 미션 14개를 하면 코인을 받아요. 어려운 미션은 2주마다 다시 할 수 있어요. 일일 보상도 하루에 한 번 받을 수 있어요.<br><b>코인 2배</b>: 새해 첫날, 밸런타인데이, 부활절, 할로윈, 크리스마스와 하루 전, 하루 뒤에는 코인이 2배예요. 다이아 코인과 룰렛은 그대로예요.<br>스피드런에는 다이아가 없어요.<br>뒤로 갈수록 어려워져요.<br>한 방에서 5번 죽으면 <b>쉽게 하기</b>가 켜져서 목숨이 2개, 10번 죽으면 3개가 돼요. 장애물도 느려져요. 화면 버튼이나 게임설정에서 끌 수 있어요.<br>바닥 버튼: 밟으면 3초 동안 빨라지거나 느려져요. 색이 똑같아서 밟아 봐야 알아요.<br>깜빡이는 발판은 흐려지면 사라지고, 바람은 위로 띄워요.<br>노란 판은 스프링, 톱니는 닿으면 안 돼요.<br>설명을 열면 게임이 멈춰요.<br><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details>
+<details id="help"><summary>설명</summary><p>노란 문에 닿으면 다음 방이에요.<br>◀ ▶ 이동, 점프<br><b>2단 점프</b>: 점프를 누르고, 공중에서 한 번 더 누르기. 가장 높이 올라갔을 때 누르면 제일 높이 가요.<br>키보드: 방향키, 스페이스<br>또는 A 왼쪽, D 오른쪽, S·F·W 점프<br>흰 가시에 닿거나 떨어지면 그 방 처음부터.<br>보스전은 이지·노말·익스퍼트 중에 골라요. 목숨은 3개·2개·1개예요. 가끔 이동 버튼의 왼쪽과 오른쪽이 바뀌어요. 키보드는 1·2·3으로 골라요.<br>숨은 가시, 가짜 바닥, 가짜 다이아, 도망가는 문 조심!<br><b>📜 미션</b>: 날마다 바뀌는 퀘스트 3개와 어려운 미션 14개를 하면 코인을 받아요. 어려운 미션은 2주마다 다시 할 수 있어요. 일일 보상도 하루에 한 번 받을 수 있어요.<br><b>코인 2배</b>: 새해 첫날, 밸런타인데이, 부활절, 할로윈, 크리스마스와 하루 전, 하루 뒤에는 코인이 2배예요. 다이아 코인과 룰렛은 그대로예요.<br>스피드런에는 다이아가 없어요.<br><b>🏁 친구 시합</b>: 첫 화면에서 방을 만들고 번호를 친구에게 알려 줘요. 같은 방 5개를 먼저 다 깨면 이겨요. 캐릭터 능력과 신발은 꺼져요.<br>뒤로 갈수록 어려워져요.<br>한 방에서 5번 죽으면 <b>쉽게 하기</b>가 켜져서 목숨이 2개, 10번 죽으면 3개가 돼요. 장애물도 느려져요. 화면 버튼이나 게임설정에서 끌 수 있어요.<br>바닥 버튼: 밟으면 3초 동안 빨라지거나 느려져요. 색이 똑같아서 밟아 봐야 알아요.<br>깜빡이는 발판은 흐려지면 사라지고, 바람은 위로 띄워요.<br>노란 판은 스프링, 톱니는 닿으면 안 돼요.<br>설명을 열면 게임이 멈춰요.<br><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details>
 <details id="set"><summary>게임설정</summary><p><input type="checkbox" id="spd" hidden><label><input type="checkbox" id="bgm"> 배경음악</label><br><label><input type="checkbox" id="joy"> 조이스틱 사용 (끄면 버튼)</label><br><label><input type="checkbox" id="snd"> 소리</label><br><label><input type="checkbox" id="slow"> 장애물 느리게 하기</label><br><label><input type="checkbox" id="big"> 큰 버튼</label><br><label><input type="checkbox" id="ezauto"> 많이 죽으면 쉽게 하기</label><br><label><input type="checkbox" id="gemar"> 다이아 위치 표시 (화살표)</label><br><label><input type="checkbox" id="noclr"> 클리어 글씨 안 나오기</label><br><button id="reset" style="height:48px;width:100%">1번 방부터 다시</button><br><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details>
-<details id="shop"><summary>캐릭터</summary><p><b id="coin"></b> (방 하나 처음 깨면 2코인, 다이아를 다 먹고 깨면 2코인 더, 보스를 처음 이기면 노말 3코인·익스퍼트 10코인 더)<span id="items"></span><br><input id="code" placeholder="비밀 코드" aria-label="비밀 코드" autocomplete="off" style="width:100%;box-sizing:border-box;font:18px Jua,sans-serif;margin-top:10px;padding:8px;user-select:text;-webkit-user-select:text"><button id="ok" style="height:44px;width:100%;margin-top:6px;font-size:18px">확인</button><span id="res" aria-live="polite"></span><br><br><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details>
+<details id="shop"><summary>캐릭터</summary><p><b id="coin"></b> (방 하나 처음 깨면 2코인, 다이아를 다 먹고 깨면 2코인 더, 보스를 처음 이기면 노말 3코인·익스퍼트 10코인 더, 스피드런은 방 하나마다 3코인, 무한모드는 100m마다 2코인)<span id="items"></span><br><input id="code" placeholder="비밀 코드" aria-label="비밀 코드" autocomplete="off" style="width:100%;box-sizing:border-box;font:18px Jua,sans-serif;margin-top:10px;padding:8px;user-select:text;-webkit-user-select:text"><button id="ok" style="height:44px;width:100%;margin-top:6px;font-size:18px">확인</button><span id="res" aria-live="polite"></span><br><br><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details>
 <details id="cloth"><summary>옷</summary><p><b id="coin2"></b><span id="items2"></span><br><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:8px;font-size:18px">닫기</button></p></details>
 <details id="quest"><summary>📜 미션</summary><p><span id="goals"></span><button onclick="this.closest('details').open=false" style="height:44px;width:100%;margin-top:10px;font-size:18px">닫기</button></p></details>
 <button id="homebtn" style="flex:none;height:auto;padding:10px 14px;font-size:20px;border-radius:14px;background:#495057;box-shadow:0 3px 0 rgba(0,0,0,.35)">🏠</button>
@@ -108,9 +115,10 @@ nav button,#joy-pad{pointer-events:auto}
 <div id="naming" style="display:none"><h1>😀 별명을 정해요</h1><p>한글, 영어, 숫자로 8글자까지예요.<br>진짜 이름이나 전화번호는 쓰지 마세요.</p><form id="nameform"><input id="nick" maxlength="8" autocomplete="off" placeholder="별명"><button style="background:#2f9e44">확인</button><button type="button" id="namelater" style="background:#495057">나중에</button></form></div>
 <div id="ranks" style="display:none"><h1>🏆 모두의 기록</h1><div id="ranktabs"></div><ol id="ranklist"></ol><div id="rankbtns"><button id="rankdel" style="background:#c92a2a"></button><button id="rankclose" style="background:#495057">닫기</button></div></div>
 <div id="win" style="display:none"><div><h1>🎉 축하해요! 🎉</h1><p id="wininfo"></p><button id="winsend" style="display:none;width:100%;margin-bottom:10px;background:#b8860b">🏆 모두의 기록에 올리기</button><div id="winbtns"><button id="winagain" style="background:#2f9e44">🔁 처음부터</button><button id="winpick" style="background:#1c7ed6">🗺 스테이지</button><button id="winhome" style="background:#495057">🏠 홈으로</button></div></div></div>
+<div id="duel" style="display:none"><h1 id="dueltitle"></h1><b id="duelbig"></b><p id="duelinfo"></p><div id="duellevels"></div><form id="duelform"><input id="duelcode" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="친구 방 번호"><button style="background:#2f9e44;padding:0 14px">들어가기</button></form><button id="duelagain" style="background:#2f9e44">🔁 한 번 더</button><button id="duelexit" style="background:#495057">🏠 나가기</button></div>
 <div id="gift" style="display:none"><h1>🎁 일일 보상</h1><div id="giftdays"></div><p>날마다 이어서 받으면 코인이 점점 많아져요!</p><button id="giftok" style="background:#2f9e44"></button></div>
-<div id="over" style="display:none"><h1>💀 게임 오버</h1><p id="oinfo"></p><button id="again">🔁 다시 하기</button><button id="oexit" style="background:#495057">🏠 나가기</button></div>
-<div id="title" style="display:none"><h1>속지 마 말랑이</h1><p id="tinfo"></p><b id="evt" style="color:#d6336c;font-size:20px"></b><button id="cont">▶ 이어서 하기</button><button id="srun" style="background:#c2255c">⚡ 스피드런 시작</button><button id="endbtn" style="background:#5f3dc4">♾ 무한모드</button><small id="endbest"></small><button id="rankbtn" style="background:#b8860b">🏆 모두의 기록</button><button id="namebtn"></button><button id="fresh">🔄 리셋하기 (처음부터)</button><small>처음부터 하면 코인, 캐릭터, 옷, 기록이 모두 사라져요</small></div>
+<div id="over" style="display:none"><h1>💀 게임 오버</h1><p id="oinfo"></p><button id="endsend" style="background:#b8860b"></button><button id="again">🔁 다시 하기</button><button id="oexit" style="background:#495057">🏠 나가기</button></div>
+<div id="title" style="display:none"><h1>속지 마 말랑이</h1><p id="tinfo"></p><b id="evt" style="color:#d6336c;font-size:20px"></b><button id="cont">▶ 이어서 하기</button><button id="srun" style="background:#c2255c">⚡ 스피드런 시작</button><div class="pair"><button id="endbtn" style="background:#5f3dc4">♾ 무한모드</button><button id="duelbtn" style="background:#0b7285">🏁 친구 시합</button></div><small id="endbest"></small><button id="rankbtn" style="background:#b8860b">🏆 모두의 기록</button><button id="namebtn"></button><button id="fresh">🔄 리셋하기 (처음부터)</button><small>처음부터 하면 코인, 캐릭터, 옷, 기록이 모두 사라져요</small></div>
 <script>
 const PFX='';
 const LS={g:k=>localStorage.getItem(PFX+k),s:(k,v)=>localStorage.setItem(PFX+k,v),r:k=>localStorage.removeItem(PFX+k)};
@@ -195,10 +203,10 @@ function load(){
  if(lastN!==n){trickT=0;fails=0;ezOff=false;tm=0;growT=0;lastN=n;cpX=0;cpG=[];bossLevel=1;picking=!!rooms[n].boss&&!srun;if(picking)showLevels()}
  const q=rooms[n];if(tall!=q.d[1]<300){tall=!tall;fit()}
  R={s:q.s,f:(q.f||[]).map(a=>({a,fall:0,v:0})),k:q.k,t:q.t.map(o=>({...o,on:0,v:0,cy:o.y}))};
- door={x:q.d[0],y:q.d[1],moved:0};wt=0;bt=0;clk=0;hist=[];ghostT=0;shield=AB().hero?1:0;pinv=0;R.gems=(srun?[]:q.gems||[]).map((a,i)=>({x:a[0],y:a[1],hard:a[2],mid:a[3],got:cpX&&cpG[i]?1:0}));R.fake=(srun?[]:q.fake||[]).map(a=>({x:a[0],y:a[1],hard:n>9,got:0}));R.mon=(q.mon||[]).map(a=>({x0:a[0],amp:a[1],ph:a[2],sp:1.1,dead:0}));B=q.boss?mkBoss(q.boss):null;E=q.endless?mkE():null;
+ door={x:q.d[0],y:q.d[1],moved:0};wt=0;bt=0;clk=0;hist=[];ghostT=0;shield=AB().hero?1:0;pinv=0;R.gems=(srun||RACE?[]:q.gems||[]).map((a,i)=>({x:a[0],y:a[1],hard:a[2],mid:a[3],got:cpX&&cpG[i]?1:0}));R.fake=(srun||RACE?[]:q.fake||[]).map(a=>({x:a[0],y:a[1],hard:n>9,got:0}));R.mon=(q.mon||[]).map(a=>({x0:a[0],amp:a[1],ph:a[2],sp:1.1,dead:0}));B=q.boss?mkBoss(q.boss):null;E=q.endless?mkE():null;
  p={x:cpX||20,y:382,vx:0,vy:0,j:J0(),face:1,groundY:382};
  p.wasGrounded=true;p.landingFx=0;stand={x:p.x,y:p.y};
- const was=extra;setEasy(fails>=EZ_FAILS&&ck('ezauto').checked&&!ezOff&&!srun&&!endless);if(extra>was){note=`😊 쉽게 하기!\n목숨 ${B?extra+'개 더':extra+1+'개'}, 장애물은 느리게`;noteT=3}
+ const was=extra;setEasy(fails>=EZ_FAILS&&ck('ezauto').checked&&!ezOff&&!srun&&!endless&&!RACE);if(extra>was){note=`😊 쉽게 하기!\n목숨 ${B?extra+'개 더':extra+1+'개'}, 장애물은 느리게`;noteT=3}
  dead=0;if(cpX&&q.x==3)wt=(cpX-100)/75+1;hud();
 }
 const sel=document.getElementById('s');
@@ -358,13 +366,13 @@ function spin(){if(spinning||coins()<10)return;spinning=1;spent+=10;const r=Math
 // 캐릭터 능력
 const AB_LIST=[{},{jump:1.06},{spd:1.06},{spike:2},{coin:1},{rez:.35},{roul:10},{spd:1.04,jump:1.04,rez:.45},{hero:1}];
 const AB_DESC=['능력 없음 (기본)','점프가 6% 높아요','달리기가 6% 빨라요','가시에 덜 닿아요','스테이지를 처음 깨면 코인 +1','다시 살아나는 게 빨라요','룰렛 꽝이면 10코인 돌려받아요','달리기·점프 4% 좋아지고 부활도 빨라요','죽을 때마다 25% 확률로 살아남아요'];
-const AB=()=>AB_LIST[skin]||{};
+const AB=()=>RACE?{}:AB_LIST[skin]||{};
 function clearBonus(){const old=times[n],rec=old===undefined||tm<old;if(rec)times[n]=+tm.toFixed(2);try{LS.s('malang-times',JSON.stringify(times))}catch(e){}
  const first=!done.has(n),tot=(R.gems||[]).length,got=(R.gems||[]).filter(x=>x.got).length,prev=gemBest[n]|0,gg=Math.max(0,got-prev),all=gg&&got==tot?2:0; // 새로 먹은 다이아 1개당 1코인, 처음 전부 먹으면 +2코인
- const clearCoin=first?(2+(AB().coin||0))*coinX():0;if(first)bonus+=clearCoin-2;if(gg){bonus+=gg+all;gemBest[n]=got;try{LS.s('malang-gems',JSON.stringify(gemBest))}catch(e){}}
+ const clearCoin=first?(2+(AB().coin||0))*coinX():0,runCoin=srun?3*coinX():0;if(first)bonus+=clearCoin-2;bonus+=runCoin;if(gg){bonus+=gg+all;gemBest[n]=got;try{LS.s('malang-gems',JSON.stringify(gemBest))}catch(e){}}
  const prize=B&&!(bossDone[n]&1<<bossLevel)?B.c.coin*coinX():0;if(B){bossDone[n]|=1<<bossLevel;bonus+=prize;try{LS.s('malang-boss',JSON.stringify(bossDone))}catch(e){}}
  roomCleared(got);
- if(!ck('noclr').checked){note=`✨ 클리어!${first?' +'+clearCoin+'코인':''}${tot?`  💎${got}/${tot}${got==tot?' 완벽!':''}${gg?' +'+gg+'코인':''}`:''}${srun?`  ⏱ ${tm.toFixed(2)}초`:''}${all?`\n💎 다이아 다 먹기 보너스 +${all}코인!`:''}${prize?`\n👹 ${B.c.name} 첫 승리 +${prize}코인!`:''}`;noteT=3}
+ if(!ck('noclr').checked){note=`✨ 클리어!${first||srun?' +'+(clearCoin+runCoin)+'코인':''}${tot?`  💎${got}/${tot}${got==tot?' 완벽!':''}${gg?' +'+gg+'코인':''}`:''}${srun?`  ⏱ ${tm.toFixed(2)}초`:''}${all?`\n💎 다이아 다 먹기 보너스 +${all}코인!`:''}${prize?`\n👹 ${B.c.name} 첫 승리 +${prize}코인!`:''}`;noteT=3}
  for(let i=0;i<50;i++)conf.push({x:Math.random()*VW,y:-10-Math.random()*60,vx:(Math.random()-.5)*90,vy:50+Math.random()*100,c:`hsl(${Math.random()*360},90%,60%)`})}
 function shop(){const box=document.getElementById('items');if(!box)return;box.innerHTML='';const t=document.getElementById('coin');t.textContent=`코인 ${coins()}`;
  SKINS.forEach((k,i)=>{if(k[4]&&!own.includes(i))return;const b=document.createElement('button'),has=own.includes(i);b.style.cssText='height:44px;width:100%;margin-top:6px;font-size:18px;background:'+(i==skin?'#2b8a5e':'');b.style.height='auto';b.style.minHeight='44px';b.textContent=`${k[0]} · ${i==skin?'사용 중':has?'바꾸기':k[1]+'코인'} — ${AB_DESC[i]}`;b.disabled=!has&&coins()<k[1];
@@ -421,7 +429,7 @@ function dailyList(){if(seasonLeft()<=0)feats=newFeats();if(daily.day!=today())d
 function saveGoals(){try{LS.s('malang-mission',JSON.stringify(feats));LS.s('malang-daily',JSON.stringify(daily))}catch(e){console.warn('미션 저장 실패',e)}}
 function cheer(text,base){const coin=base*coinX();bonus+=coin;cheers.push({text:`${text} +${coin}코인!`,t:3})}
 // value를 주면 더하지 않고 가장 큰 값으로 기록한다 (무한모드 거리)
-function questEvent(id,add=1,value){dailyList();const num=daily.num;num[id]=value===undefined?(num[id]|0)+add:Math.max(num[id]|0,value)}
+function questEvent(id,add=1,value){if(RACE)return;dailyList();const num=daily.num;num[id]=value===undefined?(num[id]|0)+add:Math.max(num[id]|0,value)}
 function roomCleared(gems){questEvent('rooms');questEvent('safe');questEvent('gems',gems);feats.gem[n]=Math.max(feats.gem[n]|0,gems);if(B){questEvent('boss');feats.boss[n]|=1<<bossLevel}
  if(ez)return;if(!feats.run.includes(n))feats.run.push(n);if(B&&!B.hurt&&bossLevel)feats.clean=1}
 function runBroken(){feats.run=[];const goal=DAILY.find(q=>q[0]=='safe')[2];if((daily.num.safe|0)<goal)daily.num.safe=0;saveGoals()}
@@ -457,7 +465,7 @@ function showWin(run){const send=ck('winsend');send.style.display=run?'block':'n
  ck('wininfo').textContent=run&&srLen<rooms.length?`⚡ 스피드런 ${srLen}번 방까지 완주했어요!\n${note}`:`${all?`👑 ${rooms.length}단계를 전부 깼어요!\n정말 대단한 말랑이예요!`:'👹 마지막 보스 마왕을 물리쳤어요!'}\n🚪 깬 방 ${done.size}/${rooms.length}   💎 다이아 ${got}/${gems}${run?'\n'+note:''}`;
  noteT=0;[523,659,784,1047,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,f,.18),i*170))}
 function endWin(){won=false;n=0;deaths=0;load()}
-function hud(){if(won){const run=srun;if(run)finishRun();showWin(run)}if(!sel.length)rooms.forEach((_,i)=>sel.add(new Option(`${i+1}번 방`,i)));sel.value=n;for(let i=0;i<rooms.length&&!endless;i++)if(sel[i]){sel[i].disabled=false;sel[i].text=`${i+1}번 방${done.has(i)?' ✓':''}`}try{LS.s('malang-best',best)}catch(e){}document.getElementById('h').textContent=endless?'♾ 무한모드':won?`🎉 ${n+1}단계 클리어!`:`${n+1}/${rooms.length}번 방, 죽은 횟수 ${deaths}`;try{if(!endless)LS.s('malang',JSON.stringify(won?[0,0]:[n,deaths]))}catch(e){}}
+function hud(){if(won){const run=srun;if(run)finishRun();showWin(run)}if(!sel.length)rooms.forEach((_,i)=>sel.add(new Option(`${i+1}번 방`,i)));sel.value=n;for(let i=0;i<rooms.length&&!endless;i++)if(sel[i]){sel[i].disabled=false;sel[i].text=`${i+1}번 방${done.has(i)?' ✓':''}`}try{LS.s('malang-best',best)}catch(e){}document.getElementById('h').textContent=RACE?`🏁 친구 시합 ${RACE.at+1}/${RACE_ROOMS}`:endless?'♾ 무한모드':won?`🎉 ${n+1}단계 클리어!`:`${n+1}/${rooms.length}번 방, 죽은 횟수 ${deaths}`;try{if(!endless&&!RACE)LS.s('malang',JSON.stringify(won?[0,0]:[n,deaths]))}catch(e){}}
 function jump(){
  if(cd>0||picking||choosingRun||giftOpen||won)return;
  if(!dead&&p.j>0){beep(p.j==J0()?440:660);p.vy=(p.j==J0()?-430:-360)*(AB().jump||1);p.j--;if(/single/.test(rooms[n].gm))p.j=0}
@@ -467,12 +475,62 @@ let shield=0,pinv=0,tm=0,lastN=-1,times={},note='',noteT=0,trickT=0; // trickT: 
 try{times=JSON.parse(LS.g('malang-times'))||{}}catch(e){}
 // 스피드런: 1번부터 고른 방(10·20·…·100)까지 한 번에 달리는 총 시간. srBest는 {방 수: 최고 기록}
 const RUNS=[10,20,30,40,50,60,70,80,90,100];
+// 친구 시합: 둘이 같은 방 RACE_ROOMS개를 달리고, 각자 기기에서 잰 시간이 짧은 쪽이 이긴다. 서버(Code.gs)는 방 번호와 진행 상황만 전해 준다
+// RACE: code 방 번호, seed·level 방 고르기, round 몇 번째 판, list 달릴 방들, at 깬 방 수, t0 출발한 때, sec 끝난 시간, friend 친구 소식, state는 wait·run·end
+const RACE_ROOMS=5,RACE_LEVELS=[['쉬움',0,20,'#2f9e44'],['보통',20,60,'#1c7ed6'],['어려움',60,100,'#e03131']],FRIEND_GONE=25,WAIT_LIMIT=600;
+let RACE=null,racePrev=0;
+const raceTime=()=>RACE.sec??(RACE.t0?(performance.now()-RACE.t0)/1000:0);
+function raceRooms(seed,round,level){const [,from,to]=RACE_LEVELS[level],pool=[],list=[];for(let i=from;i<to;i++)if(!rooms[i].boss&&rooms[i].x!=4)pool.push(i);
+ let k=(seed*31+round*7919)%99991;while(list.length<RACE_ROOMS){k=(k*137+41)%99991;list.push(pool.splice(k%pool.length,1)[0])}return list}
+async function callRace(data){const res=await fetch(rankUrl,{method:'POST',body:JSON.stringify({...data,id:deviceId()}),signal:AbortSignal.timeout(20000)});if(!res.ok)throw new Error(`시합 서버 응답 ${res.status}`);const reply=await res.json();if(!reply.ok)throw Object.assign(new Error(reply.error),{forPlayer:true});return reply}
+// 시합 창에서 보여 줄 것만 켠다
+function duelView(title,info,{big='',menu=false,again=false}={}){ck('duel').style.display='flex';ck('dueltitle').textContent=title;ck('duelinfo').textContent=info;ck('duelbig').textContent=big;ck('duelbig').style.display=big?'':'none';
+ ck('duellevels').style.display=ck('duelform').style.display=menu?'flex':'none';ck('duelagain').style.display=again?'':'none'}
+function openDuel(){if(!nick){askName(openDuel);return}ck('duelcode').value='';const box=ck('duellevels');box.innerHTML='';
+ RACE_LEVELS.forEach(([name,,,color],level)=>{const b=document.createElement('button');b.textContent=name;b.style.background=color;b.onclick=()=>enterDuel({race:'make',level});box.append(b)});
+ duelView('🏁 친구와 달리기 시합','난이도를 눌러 새 방을 만들거나,\n친구가 알려 준 방 번호를 쓰고 들어가요.',{menu:true})}
+function joinDuel(){const code=ck('duelcode').value.trim();if(!/^\d{4}$/.test(code)){duelView('🏁 친구와 달리기 시합','방 번호는 숫자 4개예요.',{menu:true});return}ck('duelcode').blur();enterDuel({race:'join',code})}
+let entering=0;
+async function enterDuel(data){const turn=++entering;duelView('🏁 친구와 달리기 시합','연결하는 중…');
+ try{const got=await callRace({...data,name:nick});if(turn!=entering)return;racePrev=n;RACE={code:got.code,seed:got.seed,level:got.level,round:1,state:'wait',since:performance.now(),at:0,t0:0,sec:null,friend:null};waitView();pollRace(RACE)}
+ catch(e){console.warn('시합 연결 실패',e);if(turn==entering)duelView('🏁 친구와 달리기 시합',e.forPlayer?e.message:'연결하지 못했어요. 인터넷을 확인해 주세요.',{menu:true})}}
+function waitView(){const again=RACE.round>1;duelView(again?'친구를 기다리는 중…':'방 번호',again?'친구도 "한 번 더"를 누르면 시작해요.':`친구에게 이 번호를 알려 주세요.\n친구가 들어오면 바로 시작해요. (${RACE_LEVELS[RACE.level][0]})`,{big:again?'':RACE.code})}
+// 서버에 내 소식을 보내고 친구 소식을 받는 일을 되풀이한다
+async function pollRace(race){let misses=0;while(RACE==race){
+ try{const got=await callRace({race:'sync',code:race.code,round:race.round,at:race.at,t:+raceTime().toFixed(2),sec:race.sec});if(RACE!=race)return;misses=0;race.friend=got.friend;raceNews()}
+ catch(e){if(RACE!=race)return;console.warn('시합 소식 받기 실패',e);if(++misses>=4){endRace('연결이 끊겼어요','인터넷을 확인하고 다시 만나요.');return}}
+ await new Promise(done=>setTimeout(done,1200))}}
+function raceNews(){const f=RACE.friend,waited=(performance.now()-RACE.since)/1000;
+ if(RACE.state=='wait'){if(f&&f.round>=RACE.round&&f.age<FRIEND_GONE&&!f.left)startRace();else if(f&&f.left&&RACE.round>1)endRace('친구가 나갔어요','다른 시합을 하려면 나가기를 눌러요.');else if(waited>WAIT_LIMIT)endRace('친구가 오지 않았어요','방을 새로 만들어 주세요.');return}
+ if(RACE.state=='end'){if(f&&f.left)endRace(ck('dueltitle').textContent,'친구가 나갔어요.');else if(waited>WAIT_LIMIT)endRace('시합이 끝났어요','오래 쉬어서 방을 닫았어요.');return}
+ judgeRace()}
+function startRace(){srun=false;srLabel();RACE.list=raceRooms(RACE.seed,RACE.round,RACE.level);RACE.at=0;RACE.t0=0;RACE.sec=null;RACE.state='run';n=RACE.list[0];lastN=-1;won=false;note='';cheers=[];load();cd=3;cdLast=0;started=true;
+ for(const id of ['duel','title','ranks','over'])ck(id).style.display='none';document.querySelectorAll('#bar details[open]').forEach(d=>d.open=false)}
+function raceDoor(){RACE.at++;beep(800,1300,.15);if(RACE.at<RACE_ROOMS){n=RACE.list[RACE.at];lastN=-1;load();return}
+ RACE.sec=+raceTime().toFixed(2);started=false;duelView('🏁 도착!',`내 시간 ${fmt(RACE.sec)}\n친구를 기다리는 중…`);judgeRace()}
+// 친구 시간은 조금 늦게 온다. 둘 다 끝났거나, 한쪽 시계가 다른 쪽이 끝난 시간을 지나면 승부가 난다
+function judgeRace(){const f=RACE.friend,mine=raceTime();if(!f)return;const now=f.round==RACE.round,his=now?f.sec:null;
+ if(his!==null&&(RACE.sec!==null||mine>his)){const gap=RACE.sec===null?1:RACE.sec-his;raceResult(gap>0?'lose':gap<0?'win':'draw');return}
+ if(RACE.sec!==null&&now&&f.t>RACE.sec){raceResult('win');return}
+ if(f.left||f.age>FRIEND_GONE)endRace('친구가 나갔어요',RACE.sec!==null?`내 시간 ${fmt(RACE.sec)}`:'시합이 끝났어요.')}
+function raceResult(result){const f=RACE.friend,line=(name,sec)=>`${name}: ${sec===null?'아직 달리는 중이었어요':fmt(sec)}`;
+ const title={win:'🎉 이겼어요!',lose:'😢 졌어요',draw:'🤝 비겼어요!'}[result];RACE.state='end';RACE.since=performance.now();started=false;beep(result=='lose'?400:700,result=='lose'?200:1400,.4);
+ duelView(title,`${line('나',RACE.sec)}\n${line(cleanName(f.name),f.round==RACE.round?f.sec:null)}`,{again:true})}
+function raceAgain(){RACE.round++;RACE.at=0;RACE.t0=0;RACE.sec=null;RACE.state='wait';RACE.since=performance.now();waitView()}
+// 시합을 끝내고 하던 방으로 돌아간다. 화면에는 까닭을 남긴다
+function endRace(title,info){leaveRace();started=false;duelView(title,info)}
+function leaveRace(){entering++;if(!RACE)return;const {code,list}=RACE;callRace({race:'leave',code}).catch(e=>console.warn('시합 나가기 알리기 실패',e));RACE=null;if(list){n=racePrev;lastN=-1;cd=0;won=false;load()}}
+function drawRace(){const f=RACE.friend,name=f?cleanName(f.name):'친구',at=f&&f.round==RACE.round?f.at:0;g.textAlign='left';g.fillStyle='#fff';g.font='16px Jua,sans-serif';
+ g.fillText(`⏱ ${fmt(raceTime())}`,8,20);g.fillStyle='#ffd45c';const me=`나 ${RACE.at}/${RACE_ROOMS}`;g.fillText(me,8,42);
+ const x=8+g.measureText(me).width+14;g.fillStyle='#5be7ff';g.fillText(`${name} ${at}/${RACE_ROOMS}`,x,42);g.textAlign='center'}
 let srun=false,srT=0,srLen=100,choosingRun=false,srBest={};try{const v=JSON.parse(LS.g('malang-sr'));if(typeof v=='number')srBest={100:v};else if(v)srBest=v}catch(e){} // 숫자만 있으면 예전 100번 방 기록
 const lastRoom=()=>(srun?srLen:rooms.length)-1;
 const fmt=t=>`${t/60|0}:${(t%60).toFixed(2).padStart(5,'0')}`;
 function srLabel(){ck('srbtn').textContent=srun?'⚡ 포기':'⚡ 스피드런';}
 // 모두의 기록: leaderboard/Code.gs를 배포한 주소.
 const rankUrl='https://script.google.com/macros/s/AKfycbwC9mjGXFhdgk001smi37Fism8aWJG2oL5UNcZUdua58mczW_rv8U1RMyu7y24pO5dg/exec';
+// 순위표에서 무한모드는 0번이고, 시간 대신 거리(m)가 들어간다
+const ENDLESS_RANK=0,bestDist=()=>{try{return JSON.parse(LS.g('malang-endless2')).dist|0}catch(e){return 0}};
 let nick=LS.g('malang-name')||'',afterName=null,boards=null,rankLen=10;
 const cleanName=t=>t.replace(/[^가-힣ㄱ-ㅎㅏ-ㅣA-Za-z0-9 ]/g,'').trim().slice(0,8);
 function askName(next){afterName=next||null;ck('nick').value=nick;ck('naming').style.display='flex'}
@@ -480,24 +538,24 @@ function closeName(){ck('naming').style.display='none';ck('nick').blur();nameLab
 function nameLabel(){ck('namebtn').textContent=nick?`😀 ${nick} · 별명 바꾸기`:'😀 별명 정하기'}
 function deviceId(){let id=LS.g('malang-id');if(!id){id=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');LS.s('malang-id',id)}return id}
 async function callRanks(options){const res=await fetch(rankUrl,{...options,signal:AbortSignal.timeout(20000)});if(!res.ok)throw new Error(`순위 서버 응답 ${res.status}`);const data=await res.json();if(!data.ok)throw new Error(data.error);boards=data.boards;return data}
-function drawRanks(message){const tabs=ck('ranktabs'),list=ck('ranklist');tabs.innerHTML='';list.innerHTML='';delSure=false;ck('rankdel').disabled=!boards;ck('rankdel').textContent=`🗑 내 기록 없애기`;
- for(const k of RUNS){const b=document.createElement('button');b.textContent=k;b.style.background=k==rankLen?'#b8860b':'#495057';b.onclick=()=>{rankLen=k;drawRanks(boards?'':message)};tabs.append(b)}
- const rows=boards&&!message?boards[rankLen]:[];if(!rows.length){list.textContent=message||'아직 기록이 없어요. 1등이 되어 봐요!';return}
+function drawRanks(message){const tabs=ck('ranktabs'),list=ck('ranklist'),show=v=>rankLen?fmt(v):`${v}m`,mine=rankLen?srBest[rankLen]:bestDist();tabs.innerHTML='';list.innerHTML='';delSure=false;ck('rankdel').disabled=!boards;ck('rankdel').textContent=`🗑 내 기록 없애기`;
+ for(const k of [...RUNS,ENDLESS_RANK]){const b=document.createElement('button');b.textContent=k||'♾ 무한모드';b.style.background=k==rankLen?'#b8860b':'#495057';b.onclick=()=>{rankLen=k;drawRanks(boards?'':message)};tabs.append(b)}
+ const rows=boards&&!message?boards[rankLen]||[]:[];if(!rows.length){list.textContent=message||'아직 기록이 없어요. 1등이 되어 봐요!';return}
  rows.forEach((o,i)=>{const li=document.createElement('li'),name=document.createElement('span'),place=document.createElement('b'),time=document.createElement('b');
-  place.textContent=['🥇','🥈','🥉'][i]||`${i+1}등`;name.textContent=o.name;time.textContent=fmt(o.sec);if(o.name==nick&&o.sec==srBest[rankLen])li.className='me';li.append(place,name,time);list.append(li)})}
+  place.textContent=['🥇','🥈','🥉'][i]||`${i+1}등`;name.textContent=o.name;time.textContent=show(o.sec);if(o.name==nick&&o.sec==mine)li.className='me';li.append(place,name,time);list.append(li)})}
 // 순위에 나오는 별명(malang-ranked)이 지금 별명과 다르면 이 기기가 올린 기록의 별명을 모두 바꾼다. 실패하면 다음에 다시 보낸다
 async function syncName(){if(!nick||!LS.g('malang-id')||LS.g('malang-ranked')==nick)return;const name=nick;try{await callRanks({method:'POST',body:JSON.stringify({rename:true,name,id:deviceId()})});LS.s('malang-ranked',name)}catch(e){console.warn('순위 별명 바꾸기 실패',e)}}
 // 이 기기가 올린 기록 중 지금 보고 있는 길이의 것만 없앤다. 두 번 눌러야 지워진다
 let delSure=false;
 async function removeRun(){const b=ck('rankdel');if(!LS.g('malang-id')){b.textContent='올린 기록이 없어요';return}
- if(!delSure){delSure=true;b.textContent=`⚠ ${rankLen}번 기록, 정말요?`;return}
+ if(!delSure){delSure=true;b.textContent=`⚠ ${rankLen?rankLen+'번':'무한모드'} 기록, 정말요?`;return}
  b.disabled=true;b.textContent='없애는 중…';
  try{const data=await callRanks({method:'POST',body:JSON.stringify({remove:true,len:rankLen,id:deviceId()})});drawRanks();b.textContent=data.removed?'✓ 없앴어요':'올린 기록이 없어요'}
  catch(e){console.warn('기록 없애기 실패',e);delSure=false;b.disabled=false;b.textContent='⚠ 못 없앴어요. 다시 누르기'}}
 async function openRanks(len){rankLen=len;boards=null;ck('ranks').style.display='flex';drawRanks('불러오는 중…');
  try{await syncName();await callRanks();drawRanks()}catch(e){console.warn('순위 불러오기 실패',e);drawRanks('기록을 불러오지 못했어요. 인터넷을 확인하고 다시 열어 주세요.')}}
-async function sendRun(){if(!nick){askName(sendRun);return}const b=ck('winsend'),name=nick;b.disabled=true;b.textContent='올리는 중…';
- try{await callRanks({method:'POST',body:JSON.stringify({name,len:srLen,sec:+srT.toFixed(2),id:deviceId()})});LS.s('malang-ranked',name);b.textContent='✓ 올렸어요';rankLen=srLen;ck('ranks').style.display='flex';drawRanks()}
+async function sendRecord(b,len,sec){if(!nick){askName(()=>sendRecord(b,len,sec));return}const name=nick;b.disabled=true;b.textContent='올리는 중…';
+ try{await callRanks({method:'POST',body:JSON.stringify({name,len,sec,id:deviceId()})});LS.s('malang-ranked',name);b.textContent='✓ 올렸어요';rankLen=len;ck('ranks').style.display='flex';drawRanks()}
  catch(e){console.warn('기록 올리기 실패',e);b.disabled=false;b.textContent='⚠ 못 올렸어요. 다시 누르기'}}
 function chooseRun(){choosingRun=true;const box=ck('runbtns');box.innerHTML='';RUNS.forEach(k=>{const b=document.createElement('button');b.style.background=k<=10?'#2f9e44':k<=40?'#1c7ed6':k<=70?'#e67700':'#e03131';
   b.innerHTML=`${k}번 방까지<small>${srBest[k]!==undefined?`🏆 ${fmt(srBest[k])}`:'기록 없음'}</small>`;b.onclick=()=>startRun(k);box.append(b)});ck('runs').style.display='flex'}
@@ -507,12 +565,12 @@ function finishRun(){srun=false;questEvent('srun');feats.sr[srLen]=Math.min(feat
 function die(force){if(!dead){if(!force&&pinv>0)return;if(!force&&shield&&Math.random()<.25){pinv=1;beep(1000,1500,.25);return}
  if(ez&&hearts>0){useHeart(force);return}
  if(!force&&B&&B.life>1){B.life--;B.hurt=1;pinv=1.5;note=`앗! 목숨이 ${B.life}개 남았어요`;noteT=1.5;beep(500,200,.3);return}
- beep(600,60,.5);dead=AB().rez||.7;if(!endless){deaths++;runBroken()}if(!srun)fails++;hud()}}
+ beep(600,60,.5);dead=AB().rez||.7;if(!endless&&!RACE){deaths++;runBroken()}if(!srun&&!RACE)fails++;hud()}}
 const hit=(x,y,w,h)=>p.x<x+w&&p.x+16>x&&p.y<y+h&&p.y+18>y;
 // dt는 말랑이의 시간, od는 장애물의 시간 (장애물 느리게 하기를 켜면 od만 짧아진다)
 function step(dt,od=dt){
  if(won||picking||choosingRun||help.open||cfg.open||ck('shop').open||ck('cloth').open||ck('pick').open||ck('quest').open||giftOpen||!started)return;
- if(cd>0){const c=Math.ceil(cd);if(c!=cdLast){cdLast=c;beep(c>1?500:700,c>1?500:700,.12)}cd-=dt;if(cd<=0){goT=.7;beep(900,1500,.25)}return}goT=Math.max(0,goT-dt);
+ if(cd>0){const c=Math.ceil(cd);if(c!=cdLast){cdLast=c;beep(c>1?500:700,c>1?500:700,.12)}cd-=dt;if(cd<=0){if(RACE)RACE.t0=performance.now();goT=.7;beep(900,1500,.25)}return}goT=Math.max(0,goT-dt);
  if(dead){dead-=dt;if(dead<=0){if(E){if(!E.over){E.over=1;endOver()}}else load()}return}
  bt-=dt;for(const [x,y,m] of rooms[n].pads)if(p.vy==0&&hit(x,y-4,16,6)){if(bt<=0||bm!=m)beep(m>1?500:300,m>1?1100:120,.2);bm=m;bt=3}
  if(rooms[n].x==1&&far())door.rev=1;const dx=(keys.r-keys.l)*(door.rev||B&&B.flip?-150:150)*(bt>0?bm:1)*(AB().spd||1);if(rooms[n].x==3){wt+=od;if(p.x<wall())die()}if(dx)p.face=Math.sign(dx);
@@ -547,7 +605,7 @@ function step(dt,od=dt){
  if(p.y>480)die(1);
  const q=rooms[n];
  if(q.run&&!door.moved&&(q.mir?p.x<door.x+50:p.x>door.x-50)&&p.y<(q.ry||300)){door={x:q.run[0],y:q.run[1],moved:1,fooled:door.fooled}}
- if(!dead&&!B&&hit(door.x,door.y-30,20,30)){if(q.x==4&&!door.fooled){const og=(R.gems||[]).map(g=>({...g})),i=n,m=mirror(q);load();swapped=[i,rooms[i]];rooms[i]=m;R={s:m.s,f:m.f.map(a=>({a,fall:0,v:0})),k:m.k,t:m.t.map(o=>({...o,on:0,v:0,cy:o.y}))};door={x:m.d[0],y:m.d[1],moved:0,fooled:1};p.x=(m.w||360)-36;p.face=-1;R.gems=og.map(g=>g.got?g:{...g,x:(m.w||360)-g.x});beep(900,200,.3)}else if(clearBonus(),done.add(n),save(),n<lastRoom()){best=Math.max(best,n+1);n++;load()}else{won=true;hud()}}
+ if(!dead&&!B&&hit(door.x,door.y-30,20,30)){if(q.x==4&&!door.fooled){const og=(R.gems||[]).map(g=>({...g})),i=n,m=mirror(q);load();swapped=[i,rooms[i]];rooms[i]=m;R={s:m.s,f:m.f.map(a=>({a,fall:0,v:0})),k:m.k,t:m.t.map(o=>({...o,on:0,v:0,cy:o.y}))};door={x:m.d[0],y:m.d[1],moved:0,fooled:1};p.x=(m.w||360)-36;p.face=-1;R.gems=og.map(g=>g.got?g:{...g,x:(m.w||360)-g.x});beep(900,200,.3)}else if(RACE)raceDoor();else if(clearBonus(),done.add(n),save(),n<lastRoom()){best=Math.max(best,n+1);n++;load()}else{won=true;hud()}}
 }
 function box(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
 function spikes(x,y,w,dir){g.fillStyle='#f4f1ff';for(let i=0;i<w-5;i+=14){g.beginPath();g.moveTo(x+i,y);g.lineTo(x+i+7,y+17*dir);g.lineTo(x+i+14,y);g.fill()}}
@@ -758,7 +816,7 @@ function draw(dt=1/60){
  if(trickT>0){g.save();g.textAlign='center';g.lineJoin='round';g.lineWidth=8;g.strokeStyle='#17112e';g.fillStyle='#ffd45c';g.globalAlpha=Math.min(1,trickT*3);
   for(const [text,size,y] of [['속았지?',64,0],['가짜 다이아!',42,56]]){g.font=size+'px Jua,sans-serif';const ty=VH*(PORT?.45:.32)+y;g.strokeText(text,VW/2,ty);g.fillText(text,VW/2,ty)}g.restore()}
  if(noteT>0){g.save();g.textAlign='center';g.fillStyle='#ffd45c';g.font='22px Jua,sans-serif';note.split('\n').forEach((s,i)=>g.fillText(s,VW/2,(fails>=EZ_FAILS?142:110)+i*28));g.restore()}
- drawCheer(dt);
+ drawCheer(dt);if(RACE&&started)drawRace();
  // 보스 낙하 공격 예고는 카메라가 움직여도 화면 위쪽에 표시한다.
  if(B)for(const o of B.list)if(o.t>0){
   const x=o.x+12-cam;g.fillStyle='#ff607a';
@@ -870,10 +928,10 @@ function endlessStep(dt,od){const e=E;e.t+=dt;e.lvl=1+(e.t/15|0);
  e.pt-=dt;if(e.pt<0){e.pt=1;prune(e.wx-300)}}
 function endOver(){const e=E;let b={dist:0,time:0};try{b=JSON.parse(LS.g('malang-endless2'))||b}catch(x){}
  const rec=e.dist>b.dist,tr=e.t>b.time;if(rec||tr){b={dist:Math.max(e.dist,b.dist),time:Math.max(e.t,b.time)};try{LS.s('malang-endless2',JSON.stringify(b))}catch(x){}}questEvent('endless',0,Math.floor(e.dist));feats.dist=Math.max(feats.dist,e.dist);save();
- const c=(e.dist/100|0)*coinX();bonus+=c;save();
- ck('oinfo').innerHTML=`📏 거리 <b>${e.dist}m</b><br>⏱ 버틴 시간 <b>${e.t.toFixed(1)}초</b><br>최고 기록 ${b.dist}m · ${b.time.toFixed(1)}초<br>코인 +${c}`;ck('over').style.display='flex'}
-function leaveEndless(){if(endless){endless=0;rooms.pop();n=endPrev;lastN=-1;E=null;load()}ck('over').style.display='none'}
-function startEndless(){srun=false;srLabel();resetEnd();if(!endless){endPrev=n;rooms.push(ENDROOM)}endless=1;n=rooms.length-1;lastN=-1;won=false;load();cd=3;cdLast=0;started=true;ck('title').style.display='none';ck('over').style.display='none'}
+ const c=(e.dist/100|0)*2*coinX();bonus+=c;save();
+ ck('oinfo').innerHTML=`📏 거리 <b>${e.dist}m</b><br>⏱ 버틴 시간 <b>${e.t.toFixed(1)}초</b><br>최고 기록 ${b.dist}m · ${b.time.toFixed(1)}초<br>코인 +${c}`;const send=ck('endsend');send.style.display=e.dist?'':'none';send.disabled=false;send.textContent='🏆 모두의 기록에 올리기';ck('over').style.display='flex'}
+function leaveEndless(){leaveRace();if(endless){endless=0;rooms.pop();n=endPrev;lastN=-1;E=null;load()}ck('over').style.display='none'}
+function startEndless(){leaveRace();srun=false;srLabel();resetEnd();if(!endless){endPrev=n;rooms.push(ENDROOM)}endless=1;n=rooms.length-1;lastN=-1;won=false;load();cd=3;cdLast=0;started=true;ck('title').style.display='none';ck('over').style.display='none'}
 // 방이 화면보다 좁으면 양옆으로 이만큼 더 움직일 수 있고, 방 끝에 닿은 바닥도 화면 끝까지 이어진다
 const sideRoom=()=>Math.max(0,(VW-(rooms[n].w||360))/2);
 const floors=()=>{const W=rooms[n].w||360,more=Math.ceil(sideRoom()/26)*26;
@@ -910,7 +968,7 @@ function bossStep(dt,od){
 }
 let cpG=[],cd=0,goT=0,cdLast=0,cpX=0,conf=[],gemBest={};try{gemBest=JSON.parse(LS.g('malang-gems'))||{}}catch(e){}
 let hist=[],ghostT=0;
-const J0=()=>shoes==2?3:2;
+const J0=()=>shoes==2&&!RACE?3:2;
 const meteors=()=>Array.from({length:rooms[n].many?rooms[n].w/150|0:6},(_,k)=>[150+k*150,(clk*.6+k*.37)%1*520-60]);
 const presses=()=>Array.from({length:rooms[n].many?rooms[n].w/165|0:4},(_,k)=>[150+k*165,300+95*Math.max(0,Math.sin(clk*2.2+k*2))]);
 const lasers=()=>Array.from({length:rooms[n].many?rooms[n].w/160|0:4},(_,k)=>[160+k*160,Math.sin(clk*2+k*2)>0]);
@@ -1053,12 +1111,12 @@ ck('ok').onclick=()=>{const c=ck('code').value.trim();let m='틀린 코드예요
  else if(c=='8163'){used.push(c);bonus+=400;m='400코인을 받았어요!';ck('code').value='';save()}
  else if(c=='7391'||c=='5824'||c=='6047'){const a=c=='6047'?200:100;used.push(c);bonus+=a;m=`${a}코인을 받았어요!`;ck('code').value='';save()}
  ck('res').textContent=m};
-ck('pick').ontoggle=()=>{if(!ck('pick').open)return;if(srun||endless){ck('pick').open=false;return}const G=ck('grid');G.innerHTML='';rooms.forEach((_,i)=>{const b=document.createElement('button');b.innerHTML=`${i+1}${rooms[i].boss?'👹':''}${done.has(i)?'✓':''}${(rooms[i].gems||[]).length&&gemBest[i]>=rooms[i].gems.length?'💎':''}<small style="display:block;font-size:11px;font-weight:normal">${rooms[i].boss&&levelMarks(i)||'&nbsp;'}</small>`;const col=rooms[i].boss?'#7048e8':i<10?'#2f9e44':i<40?'#1c7ed6':i<70?'#f08c00':'#e03131';b.style.cssText=`height:52px;font-size:19px;font-weight:bold;color:#fff;border-radius:10px;padding:0;background:${col};`+(i==n?'outline:4px solid #fff;box-shadow:0 0 0 7px #111;':'');b.onclick=()=>{n=i;lastN=-1;won=false;load();ck('pick').open=false};G.append(b)})};
+ck('pick').ontoggle=()=>{if(!ck('pick').open)return;if(srun||endless||RACE){ck('pick').open=false;return}const G=ck('grid');G.innerHTML='';rooms.forEach((_,i)=>{const b=document.createElement('button');b.innerHTML=`${i+1}${rooms[i].boss?'👹':''}${done.has(i)?'✓':''}${(rooms[i].gems||[]).length&&gemBest[i]>=rooms[i].gems.length?'💎':''}<small style="display:block;font-size:11px;font-weight:normal">${rooms[i].boss&&levelMarks(i)||'&nbsp;'}</small>`;const col=rooms[i].boss?'#7048e8':i<10?'#2f9e44':i<40?'#1c7ed6':i<70?'#f08c00':'#e03131';b.style.cssText=`height:52px;font-size:19px;font-weight:bold;color:#fff;border-radius:10px;padding:0;background:${col};`+(i==n?'outline:4px solid #fff;box-shadow:0 0 0 7px #111;':'');b.onclick=()=>{n=i;lastN=-1;won=false;load();ck('pick').open=false};G.append(b)})};
 function showTitle(){const has=n>0||deaths>0||done.size>0;started=false;ck('title').style.display='flex';
  ck('tinfo').textContent=has?`이어서 하기: ${n+1}번 스테이지 · 죽은 횟수 ${deaths}`:'새로 시작해 볼까요?';
  const ev=eventNow();ck('evt').textContent=ev?`🎉 ${ev}! 오늘은 코인 2배`:'';ck('evt').style.display=ev?'':'none';
  ck('cont').textContent=has?'▶ 이어서 하기':'▶ 게임 시작';try{const b=JSON.parse(LS.g('malang-endless2'));ck('endbest').textContent=b?`♾ 무한모드 최고 ${b.dist}m · ${b.time.toFixed(1)}초`:''}catch(e){}ck('fresh').style.display='';srLabel();nameLabel()}
-showTitle();if(!nick)askName();ck('homebtn').onclick=()=>{if(endless)leaveEndless();showTitle()};
+showTitle();if(!nick)askName();ck('homebtn').onclick=()=>{leaveEndless();showTitle()};
 // 배경음악: 일반 스테이지는 신나는 곡, 보스는 빠르고 긴장되는 곡
 const MUS={calm:{bpm:132,
  mel:[72,0,76,0,79,76,0,74,72,0,69,0,71,72,0,0,74,0,77,0,81,77,0,76,74,0,71,0,72,0,0,0],
@@ -1076,6 +1134,8 @@ function bgmTick(){if(!ac||ac.state!='running'||!ck('bgm').checked)return;const 
 setInterval(bgmTick,100);
 ck('bgm').onchange=()=>{wake();apply()};
 ck('srun').onclick=chooseRun;ck('runcancel').onclick=closeRuns;ck('endbtn').onclick=startEndless;ck('again').onclick=()=>{ck('over').style.display='none';lastN=-1;resetEnd();load();cd=3;cdLast=0};ck('oexit').onclick=()=>{leaveEndless();showTitle()};ck('srbtn').onclick=()=>{if(srun){srun=false;srLabel()}else chooseRun()};srLabel();
+ck('duelbtn').onclick=openDuel;ck('duelagain').onclick=raceAgain;ck('duelexit').onclick=()=>{leaveRace();ck('duel').style.display='none';showTitle()};
+ck('duelform').onsubmit=e=>{e.preventDefault();joinDuel()};
 ck('winagain').onclick=endWin;ck('winpick').onclick=()=>{ck('pick').open=true};ck('winhome').onclick=()=>{endWin();showTitle()};
 ck('cont').onclick=()=>{started=true;ck('title').style.display='none';if(giftReady())showGift()};ck('giftok').onclick=takeGift;
 ck('namebtn').onclick=()=>askName();ck('namelater').onclick=()=>{afterName=null;closeName()};
@@ -1089,24 +1149,24 @@ ck('ezbtn').onclick=()=>{ezOff=ez;ck('ezbtn').blur();if(ezOff){setEasy(false);no
 ck('ezauto').addEventListener('change',()=>{ezOff=false;if(!ck('ezauto').checked)setEasy(false);else if(fails>=EZ_FAILS&&!srun&&!endless&&!won)load()});
 ck('menubtn').onclick=()=>{const on=ck('bar').classList.contains('tuck');LS.s('malang-bar',on?'1':'0');showBar(on);ck('menubtn').blur()};showBar(LS.g('malang-bar')=='1');
 ck('quest').ontoggle=()=>{if(ck('quest').open)drawGoals()};
-ck('rankbtn').onclick=()=>openRanks(rankLen);ck('rankclose').onclick=()=>{ck('ranks').style.display='none'};ck('winsend').onclick=sendRun;ck('rankdel').onclick=removeRun;
+ck('rankbtn').onclick=()=>openRanks(rankLen);ck('rankclose').onclick=()=>{ck('ranks').style.display='none'};ck('winsend').onclick=()=>sendRecord(ck('winsend'),srLen,+srT.toFixed(2));ck('endsend').onclick=()=>sendRecord(ck('endsend'),ENDLESS_RANK,E.dist);ck('rankdel').onclick=removeRun;
 let sure=0;
 ck('fresh').onclick=()=>{if(!sure){sure=1;ck('fresh').textContent='⚠ 정말요? 한 번 더 누르면 전부 지워져요';setTimeout(()=>{sure=0;ck('fresh').textContent='🔄 리셋하기 (처음부터)'},4000);return}
  times={};gemBest={};srun=false;srBest={};try{LS.r('malang-sr')}catch(e){}srLabel();lastN=-1;done=new Set();spent=0;own=[0];skin=0;cown=[0];cloth=0;gown=[];glass=-1;shoes=0;bgOwn=[0];bgSel=0;bonus=0;used=[];best=0;n=0;deaths=0;won=false;
  try{LS.r('malang');LS.r('malang-best');LS.r('malang-times');LS.r('malang-gems');LS.r('malang-endless2');LS.r('malang-boss')}catch(e){}
  feats=newFeats();daily=newDay();cheers=[];gift={day:'',days:0};LS.r('malang-gift');bossDone={};load();save();started=true;ck('title').style.display='none';sure=0};
-sel.onchange=()=>{n=+sel.value;won=false;load();sel.blur()};
+sel.onchange=()=>{leaveRace();n=+sel.value;won=false;load();sel.blur()};
 // 글자 키는 e.code로 확인해서 한글 입력 상태에서도 동작 (A 왼쪽, D 오른쪽, S·F·W 점프)
 const map={ArrowLeft:'l',ArrowRight:'r',KeyA:'l',KeyD:'r'},JUMPS=['Space','ArrowUp','KeyS','KeyF','KeyW'];
-onkeydown=e=>{if(e.target.id=='code'||e.target.id=='nick'||e.metaKey||e.ctrlKey||e.altKey)return;if(picking&&started&&!choosingRun&&/^(Digit|Numpad)[123]$/.test(e.code))pickLevel(e.code.slice(-1)-1);else if(map[e.code])keys[map[e.code]]=1;else if(JUMPS.includes(e.code)&&!e.repeat){e.preventDefault();jump()}};
-onkeyup=e=>{if(e.code=='Space'&&e.target.id!='nick')e.preventDefault();if(map[e.code])keys[map[e.code]]=0};
+onkeydown=e=>{if(/^(code|nick|duelcode)$/.test(e.target.id)||e.metaKey||e.ctrlKey||e.altKey)return;if(picking&&started&&!choosingRun&&/^(Digit|Numpad)[123]$/.test(e.code))pickLevel(e.code.slice(-1)-1);else if(map[e.code])keys[map[e.code]]=1;else if(JUMPS.includes(e.code)&&!e.repeat){e.preventDefault();jump()}};
+onkeyup=e=>{if(e.code=='Space'&&!/^(nick|duelcode)$/.test(e.target.id))e.preventDefault();if(map[e.code])keys[map[e.code]]=0};
 onblur=()=>{keys.l=keys.r=0};
 let last=0;
-function loop(t){const dt=Math.min((t-last)/1000,.03);last=t;step(dt,dt*(ck('slow').checked?.7:1)*(ez?.6:1));draw(dt);requestAnimationFrame(loop)}
+function loop(t){const dt=Math.min((t-last)/1000,.03);last=t;step(dt,dt*(ck('slow').checked&&!RACE?.7:1)*(ez?.6:1));draw(dt);requestAnimationFrame(loop)}
 // 미션: 2주마다 한 번씩 받을 수 있는 어려운 목표. [id, 이름, 목표, 코인, 지금까지 한 만큼]
 const bossWins=bits=>Object.keys(BOSSES).filter(i=>feats.boss[i]&bits).length,gemTotal=()=>Object.values(feats.gem).reduce((a,k)=>a+k,0);
 // 처음 2주에는 전에 세운 기록도 쳐 준다
-if(firstSeason){done.forEach(i=>feats.gem[i]=gemBest[i]|0);feats.boss={...bossDone};feats.sr={...srBest};try{feats.dist=JSON.parse(LS.g('malang-endless2')).dist|0}catch(e){feats.dist=0}}
+if(firstSeason){done.forEach(i=>feats.gem[i]=gemBest[i]|0);feats.boss={...bossDone};feats.sr={...srBest};feats.dist=bestDist()}
 const MISSIONS=[['run10','안 죽고 서로 다른 방 10개 이어서 깨기',10,30,()=>feats.run.length],['run30','안 죽고 서로 다른 방 30개 이어서 깨기',30,100,()=>feats.run.length],
  ['bossE','보스 4명을 이지로 이기기 (더 어려워도 돼요)',4,30,()=>bossWins(7)],['bossN','보스 4명을 노말이나 익스퍼트로 이기기',4,200,()=>bossWins(6)],['bossX','보스 4명을 모두 익스퍼트로 이기기',4,300,()=>bossWins(4)],
  ['clean','보스를 한 번도 안 맞고 이기기 (노말부터)',1,60,()=>feats.clean],['gem150','다이아 150개 모으기',150,50,gemTotal],
