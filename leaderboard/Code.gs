@@ -52,8 +52,9 @@ function doPost(e) {
 }
 
 // 친구와 달리기 시합: 방 번호와 두 사람의 진행 상황을 잠깐만 기억한다. 시트에는 아무것도 적지 않는다
-const TITLE_RULE = /^[가-힣ㄱ-ㅎㅏ-ㅣA-Za-z0-9 ]{0,4}$/; // 방 이름
 const RACE_KEEP = 3600; // 초
+const RACE_QUIET = 600; // 이만큼 소식이 없는 방의 번호는 다른 사람이 써도 된다 (초)
+const CODE_RULE = /^\d{1,4}$/;
 const ID_RULE = /^[a-z0-9]{8,40}$/;
 const TRAIL_RULE = /^[0-9a-z]{0,1000}$/; // 친구 화면에 보여 줄, 지난 몇 초 동안 지나간 자리
 
@@ -78,19 +79,33 @@ function race(record) {
 function makeRace(record) {
   if (![0, 1, 2].includes(record.level)) return { ok: false, error: '없는 난이도예요' };
   const cache = CacheService.getScriptCache();
+  if (record.code) {
+    if (typeof record.code !== 'string' || !CODE_RULE.test(record.code)) return { ok: false, error: '방 번호는 숫자 1개부터 4개까지예요' };
+    if (raceBusy(cache, record.code, record.id)) return { ok: false, error: '다른 사람이 쓰는 번호예요. 다른 번호를 정해 주세요' };
+    return openRace(cache, record.code, record);
+  }
   for (let i = 0; i < 20; i++) {
     const code = String(1000 + Math.floor(Math.random() * 9000));
-    if (cache.get('race' + code)) continue;
-    const room = { seed: Math.floor(Math.random() * 90000), level: record.level, title: raceTitle(record), players: [player(record)] };
-    cache.put('race' + code, JSON.stringify(room), RACE_KEEP);
-    cache.removeAll(['race' + code + '-0', 'race' + code + '-1']);
-    return { ok: true, code, seed: room.seed, level: room.level, title: room.title };
+    if (!cache.get('race' + code)) return openRace(cache, code, record);
   }
   return { ok: false, error: '지금은 방이 꽉 찼어요' };
 }
 
-function raceTitle(record) {
-  return typeof record.title === 'string' && TITLE_RULE.test(record.title) ? record.title.trim() : '';
+function openRace(cache, code, record) {
+  const room = { seed: Math.floor(Math.random() * 90000), level: record.level, made: Date.now(), players: [player(record)] };
+  cache.put('race' + code, JSON.stringify(room), RACE_KEEP);
+  cache.removeAll(['race' + code + '-0', 'race' + code + '-1']);
+  return { ok: true, code, seed: room.seed, level: room.level };
+}
+
+// 내가 만들었던 방이거나, 모두 나갔거나, 오래 조용한 방이면 번호를 다시 쓸 수 있다
+function raceBusy(cache, code, id) {
+  const room = JSON.parse(cache.get('race' + code) || 'null');
+  if (!room || room.players[0].id === id) return false;
+  return room.players.some((o, i) => {
+    const news = JSON.parse(cache.get('race' + code + '-' + i) || 'null') || { left: false, when: room.made || 0 };
+    return !news.left && Date.now() - news.when < RACE_QUIET * 1000;
+  });
 }
 
 function joinRace(record) {
@@ -104,7 +119,7 @@ function joinRace(record) {
   if (host && host.left) return { ok: false, error: '친구가 방에서 나갔어요' };
   room.players.push(player(record));
   cache.put('race' + record.code, JSON.stringify(room), RACE_KEEP);
-  return { ok: true, code: record.code, seed: room.seed, level: room.level, title: room.title };
+  return { ok: true, code: record.code, seed: room.seed, level: room.level };
 }
 
 // 내 소식을 적고 친구 소식을 돌려준다. 두 사람이 서로 다른 칸에 적어서 잠그지 않아도 된다
@@ -130,7 +145,7 @@ function syncRace(record) {
 }
 
 function findRace(cache, code) {
-  return typeof code === 'string' && /^\d{4}$/.test(code) ? cache.get('race' + code) : null;
+  return typeof code === 'string' && CODE_RULE.test(code) ? cache.get('race' + code) : null;
 }
 
 function player(record) {

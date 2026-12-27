@@ -86,7 +86,7 @@ nav button,#joy-pad{pointer-events:auto}
 #duel{gap:12px}#duel h1,#duel p{margin:0}#duel h1{font-size:28px}#duel p{font-size:18px;line-height:1.5;white-space:pre-line}
 #duel button{flex:none;height:54px;font-size:20px}#duel>button,#duelform,#duelmake{width:min(90vw,400px)}
 #duelform button,#duelmake button{width:100px;padding:0!important}#duellevels button.off{opacity:.35}#duellevels button.on{outline:4px solid #fff}#duellevels,#duelform,#duelmake{display:flex;gap:8px;width:min(90vw,400px)}#duellevels button{flex:1;padding:0}
-#duelcode,#duelname{flex:1;min-width:0;box-sizing:border-box;height:54px;border:3px solid var(--key);border-radius:12px;font:24px Jua,sans-serif;text-align:center;background:#fff;color:#17112e}
+#duelcode,#duelnew{flex:1;min-width:0;box-sizing:border-box;height:54px;border:3px solid var(--key);border-radius:12px;font:24px Jua,sans-serif;text-align:center;background:#fff;color:#17112e}
 #mate{position:fixed;right:8px;z-index:22;flex-direction:column;align-items:flex-end;gap:4px;pointer-events:none}#mate canvas{width:132px;height:108px;border:2px solid #5be7ff;border-radius:8px;box-sizing:border-box}
 #mate button{flex:none;pointer-events:auto;width:auto;height:34px;padding:0 10px;font-size:14px;border-radius:10px;opacity:.9;background:#495057}
 #duelbig{font-size:64px;letter-spacing:8px;color:#ffd45c}
@@ -100,7 +100,7 @@ nav button,#joy-pad{pointer-events:auto}
 #title button{flex:none;width:min(80vw,320px);height:68px;font-size:24px}
 #title #namebtn,#title #evt{height:44px;font-size:18px;background:#495057}#title #evt{background:#c2255c}
 @media(orientation:portrait) and (max-height:760px){#title{gap:9px}#title p{font-size:18px}#title button{height:54px}#title #namebtn,#title #evt{height:42px}}
-@media(orientation:landscape) and (max-height:520px){.pair{display:contents}#duel{gap:8px}#duel h1{font-size:22px}#duel p{font-size:15px}#duel button,#duelcode,#duelname{height:42px}#title .pair button{flex:none;width:min(30vw,240px)}#title{flex-flow:row wrap;align-content:center;gap:8px 12px}#title h1{font-size:26px}#title p{font-size:18px}#title h1,#title p,#title small{flex:0 0 100%}#title small:empty{display:none}
+@media(orientation:landscape) and (max-height:520px){.pair{display:contents}#duel{gap:8px}#duel h1{font-size:22px}#duel p{font-size:15px}#duel button,#duelcode,#duelnew{height:42px}#title .pair button{flex:none;width:min(30vw,240px)}#title{flex-flow:row wrap;align-content:center;gap:8px 12px}#title h1{font-size:26px}#title p{font-size:18px}#title h1,#title p,#title small{flex:0 0 100%}#title small:empty{display:none}
 #title button,#title #namebtn,#title #evt{width:min(30vw,240px);height:54px;padding:0 4px;font-size:17px}#evdays{gap:8px}#evlist{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:min(94vw,700px)}#evlist .goal{margin:0;padding:8px 12px;font-size:16px}#ranktabs{grid-template-columns:repeat(12,1fr);width:min(94vw,700px)}#ranktabs button:last-child{grid-column:span 2}#ranks,#naming{gap:8px}#ranklist{height:44vh}#nameform{gap:8px}}
 #fresh{background:#e8590c}
 #ezbtn{position:fixed;right:8px;z-index:2;flex:none;height:40px;padding:0 12px;font-size:16px;border-radius:12px;opacity:.9}
@@ -124,7 +124,7 @@ nav button,#joy-pad{pointer-events:auto}
 <div id="ranks" style="display:none"><h1>🏆 모두의 기록</h1><div id="ranktabs"></div><ol id="ranklist"></ol><div id="rankbtns"><button id="rankdel" style="background:#c92a2a"></button><button id="rankclose" style="background:#495057">닫기</button></div></div>
 <div id="win" style="display:none"><div><h1>🎉 축하해요! 🎉</h1><p id="wininfo"></p><button id="winsend" style="display:none;width:100%;margin-bottom:10px;background:#b8860b">🏆 모두의 기록에 올리기</button><div id="winbtns"><button id="winagain" style="background:#2f9e44">🔁 처음부터</button><button id="winpick" style="background:#1c7ed6">🗺 스테이지</button><button id="winhome" style="background:#495057">🏠 홈으로</button></div></div></div>
 <div id="mate" style="display:none"><canvas id="matecv" width="264" height="216"></canvas><button id="matebtn"></button></div>
-<div id="duel" style="display:none"><h1 id="dueltitle"></h1><b id="duelbig"></b><p id="duelinfo"></p><div id="duellevels"></div><form id="duelmake"><input id="duelname" maxlength="4" autocomplete="off" placeholder="내 방 이름 (4글자)"><button style="background:#2f9e44;padding:0 14px">확인</button></form><form id="duelform"><input id="duelcode" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="친구 방 번호"><button style="background:#2f9e44;padding:0 14px">들어가기</button></form><button id="duelagain" style="background:#2f9e44">🔁 한 번 더</button><button id="duelexit" style="background:#495057">🏠 나가기</button></div>
+<div id="duel" style="display:none"><h1 id="dueltitle"></h1><b id="duelbig"></b><p id="duelinfo"></p><div id="duellevels"></div><form id="duelmake"><input id="duelnew" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="내 방 번호 정하기"><button style="background:#2f9e44;padding:0 14px">확인</button></form><form id="duelform"><input id="duelcode" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="친구 방 번호"><button style="background:#2f9e44;padding:0 14px">들어가기</button></form><button id="duelagain" style="background:#2f9e44">🔁 한 번 더</button><button id="duelexit" style="background:#495057">🏠 나가기</button></div>
 <div id="gift" style="display:none"><h1>🎁 일일 보상</h1><div id="giftdays"></div><p>날마다 이어서 받으면 코인이 점점 많아져요!</p><button id="giftok" style="background:#2f9e44"></button></div>
 <div id="over" style="display:none"><h1>💀 게임 오버</h1><p id="oinfo"></p><button id="endsend" style="background:#b8860b"></button><button id="again">🔁 다시 하기</button><button id="oexit" style="background:#495057">🏠 나가기</button></div>
 <div id="evdays" style="display:none"><h1>🎉 코인 2배 날</h1><p>이날에는 코인을 2배로 받아요.<br>다이아 코인과 룰렛은 그대로예요.</p><div id="evlist"></div><button id="evclose" style="background:#495057">닫기</button></div>
@@ -480,7 +480,7 @@ function showWin(run){const send=ck('winsend');send.style.display=run?'block':'n
  ck('wininfo').textContent=run&&srLen<rooms.length?`⚡ 스피드런 ${srLen}번 방까지 완주했어요!\n${note}`:`${all?`👑 ${rooms.length}단계를 전부 깼어요!\n정말 대단한 말랑이예요!`:'👹 마지막 보스 마왕을 물리쳤어요!'}\n🚪 깬 방 ${done.size}/${rooms.length}   💎 다이아 ${got}/${gems}${run?'\n'+note:''}`;
  noteT=0;[523,659,784,1047,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,f,.18),i*170))}
 function endWin(){won=false;n=0;deaths=0;load()}
-function hud(){if(won){const run=srun;if(run)finishRun();showWin(run)}if(!sel.length)rooms.forEach((_,i)=>sel.add(new Option(`${i+1}번 방`,i)));sel.value=n;for(let i=0;i<rooms.length&&!endless;i++)if(sel[i]){sel[i].disabled=false;sel[i].text=`${i+1}번 방${done.has(i)?' ✓':''}`}try{LS.s('malang-best',best)}catch(e){}document.getElementById('h').textContent=RACE?`${RACE.ai?'🤖 AI 대결':`🏁 ${RACE.title||'친구 시합'}`} ${RACE.at+1}/${RACE_ROOMS}`:endless?'♾ 무한모드':won?`🎉 ${n+1}단계 클리어!`:`${n+1}/${rooms.length}번 방, 죽은 횟수 ${deaths}`;try{if(!endless&&!RACE)LS.s('malang',JSON.stringify(won?[0,0]:[n,deaths]))}catch(e){}}
+function hud(){if(won){const run=srun;if(run)finishRun();showWin(run)}if(!sel.length)rooms.forEach((_,i)=>sel.add(new Option(`${i+1}번 방`,i)));sel.value=n;for(let i=0;i<rooms.length&&!endless;i++)if(sel[i]){sel[i].disabled=false;sel[i].text=`${i+1}번 방${done.has(i)?' ✓':''}`}try{LS.s('malang-best',best)}catch(e){}document.getElementById('h').textContent=RACE?`${RACE.ai?'🤖 AI 대결':'🏁 친구 시합'} ${RACE.at+1}/${RACE_ROOMS}`:endless?'♾ 무한모드':won?`🎉 ${n+1}단계 클리어!`:`${n+1}/${rooms.length}번 방, 죽은 횟수 ${deaths}`;try{if(!endless&&!RACE)LS.s('malang',JSON.stringify(won?[0,0]:[n,deaths]))}catch(e){}}
 function jump(){
  if(cd>0||picking||choosingRun||giftOpen||won)return;
  if(!dead&&p.j>0){beep(p.j==J0()?440:660);p.vy=(p.j==J0()?-430:-360)*(AB().jump||1);p.j--;if(/single/.test(rooms[n].gm))p.j=0}
@@ -562,15 +562,17 @@ function levelButtons(pick){const box=ck('duellevels');box.innerHTML='';RACE_LEV
 // 친구 시합에서 새 방을 만들 난이도. 고르기만 하고, 방은 확인을 눌러야 만들어진다
 let duelLevel=0;
 function pickDuelLevel(level){duelLevel=level;[...ck('duellevels').children].forEach((b,i)=>{b.className=i==level?'on':'off'})}
-function makeDuel(){ck('duelname').blur();enterDuel({race:'make',level:duelLevel,title:cleanName(ck('duelname').value).slice(0,4)})}
+const DUEL_CODE=/^\d{1,4}$/,BAD_CODE='방 번호는 숫자 1개부터 4개까지예요.';
+// 번호를 비워 두면 서버가 아무 번호나 골라 준다
+function makeDuel(){const code=ck('duelnew').value.trim();if(code&&!DUEL_CODE.test(code)){duelView('🏁 친구와 달리기 시합',BAD_CODE,{menu:true});return}ck('duelnew').blur();enterDuel({race:'make',level:duelLevel,code})}
 function openDuel(){if(!nick){askName(openDuel);return}ck('duelcode').value='';levelButtons(pickDuelLevel);pickDuelLevel(duelLevel);
- duelView('🏁 친구와 달리기 시합','새 방: 난이도를 고르고 확인을 눌러요.\n친구 방: 번호를 쓰고 들어가기를 눌러요.',{menu:true})}
-function joinDuel(){const code=ck('duelcode').value.trim();if(!/^\d{4}$/.test(code)){duelView('🏁 친구와 달리기 시합','방 번호는 숫자 4개예요.',{menu:true});return}ck('duelcode').blur();enterDuel({race:'join',code})}
+ duelView('🏁 친구와 달리기 시합','새 방: 난이도와 번호를 정하고 확인을 눌러요.\n친구 방: 번호를 쓰고 들어가기를 눌러요.',{menu:true})}
+function joinDuel(){const code=ck('duelcode').value.trim();if(!DUEL_CODE.test(code)){duelView('🏁 친구와 달리기 시합',BAD_CODE,{menu:true});return}ck('duelcode').blur();enterDuel({race:'join',code})}
 let entering=0;
 async function enterDuel(data){const turn=++entering;duelView('🏁 친구와 달리기 시합','연결하는 중…');
- try{const got=await callRace({...data,name:nick});if(turn!=entering)return;racePrev=n;RACE={code:got.code,title:got.title||'',seed:got.seed,level:got.level,round:1,state:'wait',since:performance.now(),at:0,t0:0,sec:null,friend:null};waitView();pollRace(RACE)}
+ try{const got=await callRace({...data,name:nick});if(turn!=entering)return;racePrev=n;RACE={code:got.code,seed:got.seed,level:got.level,round:1,state:'wait',since:performance.now(),at:0,t0:0,sec:null,friend:null};waitView();pollRace(RACE)}
  catch(e){console.warn('시합 연결 실패',e);if(turn==entering)duelView('🏁 친구와 달리기 시합',e.forPlayer?e.message:'연결하지 못했어요. 인터넷을 확인해 주세요.',{menu:true})}}
-function waitView(){const again=RACE.round>1;duelView(again?'친구를 기다리는 중…':RACE.title?`🏠 ${RACE.title}`:'방 번호',again?'친구도 "한 번 더"를 누르면 시작해요.':`친구에게 이 번호를 알려 주세요.\n친구가 들어오면 바로 시작해요. (${RACE_LEVELS[RACE.level][0]})`,{big:again?'':RACE.code})}
+function waitView(){const again=RACE.round>1;duelView(again?'친구를 기다리는 중…':'방 번호',again?'친구도 "한 번 더"를 누르면 시작해요.':`친구에게 이 번호를 알려 주세요.\n친구가 들어오면 바로 시작해요. (${RACE_LEVELS[RACE.level][0]})`,{big:again?'':RACE.code})}
 // 서버에 내 소식을 보내고 친구 소식을 받는 일을 되풀이한다
 async function pollRace(race){let misses=0;while(RACE==race){
  try{const got=await callRace({race:'sync',code:race.code,round:race.round,at:race.at,t:+raceTime().toFixed(2),sec:race.sec,trail:race.state=='run'?myTrail():''});if(RACE!=race)return;misses=0;race.friend=got.friend;if(race.state=='run'&&got.friend&&got.friend.round==race.round)addTrail(got.friend.trail);raceNews()}
@@ -1238,8 +1240,8 @@ ck('fresh').onclick=()=>{if(!sure){sure=1;ck('fresh').textContent='⚠ 정말요
 sel.onchange=()=>{leaveRace();n=+sel.value;won=false;load();sel.blur()};
 // 글자 키는 e.code로 확인해서 한글 입력 상태에서도 동작 (A 왼쪽, D 오른쪽, S·F·W 점프)
 const map={ArrowLeft:'l',ArrowRight:'r',KeyA:'l',KeyD:'r'},JUMPS=['Space','ArrowUp','KeyS','KeyF','KeyW'];
-onkeydown=e=>{if(/^(code|nick|duelcode|duelname)$/.test(e.target.id)||e.metaKey||e.ctrlKey||e.altKey)return;if(picking&&started&&!choosingRun&&/^(Digit|Numpad)[123]$/.test(e.code))pickLevel(e.code.slice(-1)-1);else if(map[e.code])keys[map[e.code]]=1;else if(JUMPS.includes(e.code)&&!e.repeat){e.preventDefault();jump()}};
-onkeyup=e=>{if(e.code=='Space'&&!/^(nick|duelcode|duelname)$/.test(e.target.id))e.preventDefault();if(map[e.code])keys[map[e.code]]=0};
+onkeydown=e=>{if(/^(code|nick|duelcode|duelnew)$/.test(e.target.id)||e.metaKey||e.ctrlKey||e.altKey)return;if(picking&&started&&!choosingRun&&/^(Digit|Numpad)[123]$/.test(e.code))pickLevel(e.code.slice(-1)-1);else if(map[e.code])keys[map[e.code]]=1;else if(JUMPS.includes(e.code)&&!e.repeat){e.preventDefault();jump()}};
+onkeyup=e=>{if(e.code=='Space'&&!/^(nick|duelcode|duelnew)$/.test(e.target.id))e.preventDefault();if(map[e.code])keys[map[e.code]]=0};
 onblur=()=>{keys.l=keys.r=0};
 let last=0;
 function loop(t){const dt=Math.min((t-last)/1000,.03);last=t;step(dt,dt*(ck('slow').checked&&!RACE?.7:1)*(ez?.6:1));draw(dt);requestAnimationFrame(loop)}
