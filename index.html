@@ -575,7 +575,7 @@ async function enterDuel(data){const turn=++entering;duelView('🏁 친구와 �
 function waitView(){const again=RACE.round>1;duelView(again?'친구를 기다리는 중…':'방 번호',again?'친구도 "한 번 더"를 누르면 시작해요.':`친구에게 이 번호를 알려 주세요.\n친구가 들어오면 바로 시작해요. (${RACE_LEVELS[RACE.level][0]})`,{big:again?'':RACE.code})}
 // 서버에 내 소식을 보내고 친구 소식을 받는 일을 되풀이한다
 async function pollRace(race){let misses=0;while(RACE==race){
- try{const got=await callRace({race:'sync',code:race.code,round:race.round,at:race.at,t:+raceTime().toFixed(2),sec:race.sec,trail:race.state=='run'?myTrail():''});if(RACE!=race)return;misses=0;race.friend=got.friend;if(race.state=='run'&&got.friend&&got.friend.round==race.round)addTrail(got.friend.trail);raceNews()}
+ try{race.sending=callRace({race:'sync',code:race.code,round:race.round,at:race.at,t:+raceTime().toFixed(2),sec:race.sec,trail:race.state=='run'?myTrail():''});const got=await race.sending;if(RACE!=race)return;misses=0;race.friend=got.friend;if(race.state=='run'&&got.friend&&got.friend.round==race.round)addTrail(got.friend.trail);raceNews()}
  catch(e){if(RACE!=race)return;console.warn('시합 소식 받기 실패',e);if(++misses>=4){endRace('연결이 끊겼어요','인터넷을 확인하고 다시 만나요.');return}}
  await new Promise(done=>setTimeout(done,1200))}}
 function raceNews(){const f=RACE.friend,waited=(performance.now()-RACE.since)/1000;
@@ -598,7 +598,9 @@ function raceResult(result){const f=RACE.friend,line=(name,sec)=>`${name}: ${sec
 function raceAgain(){RACE.round++;if(RACE.ai){startRace();return}RACE.at=0;RACE.t0=0;RACE.sec=null;RACE.state='wait';RACE.since=performance.now();waitView()}
 // 시합을 끝내고 하던 방으로 돌아간다. 화면에는 까닭을 남긴다
 function endRace(title,info){leaveRace();started=false;duelView(title,info)}
-function leaveRace(){entering++;if(!RACE)return;const {code,list}=RACE;if(!RACE.ai)callRace({race:'leave',code}).catch(e=>console.warn('시합 나가기 알리기 실패',e));RACE=null;if(list){n=racePrev;lastN=-1;cd=0;won=false;load()}}
+function leaveRace(){entering++;if(!RACE)return;const {code,list,sending}=RACE;
+ // 보내던 소식이 나간다는 소식을 덮어쓰지 않게, 그것이 끝난 뒤에 알린다
+ if(!RACE.ai)Promise.allSettled([sending]).then(()=>callRace({race:'leave',code})).catch(e=>console.warn('시합 나가기 알리기 실패',e));RACE=null;if(list){n=racePrev;lastN=-1;cd=0;won=false;load()}}
 function drawRace(){const f=RACE.friend,name=f?cleanName(f.name):'친구',at=f&&f.round==RACE.round?f.at:0;g.textAlign='left';g.fillStyle='#fff';g.font='16px Jua,sans-serif';
  g.fillText(`⏱ ${fmt(raceTime())}`,8,20);g.fillStyle='#ffd45c';const me=`나 ${RACE.at}/${RACE_ROOMS}`;g.fillText(me,8,42);
  const x=8+g.measureText(me).width+14;g.fillStyle='#5be7ff';g.fillText(`${name} ${at}/${RACE_ROOMS}`,x,42);g.textAlign='center'}
