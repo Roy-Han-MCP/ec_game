@@ -84,9 +84,9 @@ nav button,#joy-pad{pointer-events:auto}
 #ranktabs button{height:40px;font-size:17px;padding:0}#ranktabs button:last-child{grid-column:1/-1}
 #naming,#ranks{z-index:22}
 #duel{gap:12px}#duel h1,#duel p{margin:0}#duel h1{font-size:28px}#duel p{font-size:18px;line-height:1.5;white-space:pre-line}
-#duel button{flex:none;height:54px;font-size:20px}#duel>button,#duelform{width:min(90vw,400px)}
-#duellevels,#duelform{display:flex;gap:8px;width:min(90vw,400px)}#duellevels button{flex:1;padding:0}
-#duelname{width:min(90vw,400px)}#duelcode{flex:1;min-width:0}#duelcode,#duelname{box-sizing:border-box;height:54px;border:3px solid var(--key);border-radius:12px;font:24px Jua,sans-serif;text-align:center;background:#fff;color:#17112e}
+#duel button{flex:none;height:54px;font-size:20px}#duel>button,#duelform,#duelmake{width:min(90vw,400px)}
+#duelform button,#duelmake button{width:100px;padding:0!important}#duellevels button.off{opacity:.35}#duellevels button.on{outline:4px solid #fff}#duellevels,#duelform,#duelmake{display:flex;gap:8px;width:min(90vw,400px)}#duellevels button{flex:1;padding:0}
+#duelcode,#duelname{flex:1;min-width:0;box-sizing:border-box;height:54px;border:3px solid var(--key);border-radius:12px;font:24px Jua,sans-serif;text-align:center;background:#fff;color:#17112e}
 #mate{position:fixed;right:8px;z-index:22;flex-direction:column;align-items:flex-end;gap:4px;pointer-events:none}#mate canvas{width:132px;height:108px;border:2px solid #5be7ff;border-radius:8px;box-sizing:border-box}
 #mate button{flex:none;pointer-events:auto;width:auto;height:34px;padding:0 10px;font-size:14px;border-radius:10px;opacity:.9;background:#495057}
 #duelbig{font-size:64px;letter-spacing:8px;color:#ffd45c}
@@ -124,7 +124,7 @@ nav button,#joy-pad{pointer-events:auto}
 <div id="ranks" style="display:none"><h1>🏆 모두의 기록</h1><div id="ranktabs"></div><ol id="ranklist"></ol><div id="rankbtns"><button id="rankdel" style="background:#c92a2a"></button><button id="rankclose" style="background:#495057">닫기</button></div></div>
 <div id="win" style="display:none"><div><h1>🎉 축하해요! 🎉</h1><p id="wininfo"></p><button id="winsend" style="display:none;width:100%;margin-bottom:10px;background:#b8860b">🏆 모두의 기록에 올리기</button><div id="winbtns"><button id="winagain" style="background:#2f9e44">🔁 처음부터</button><button id="winpick" style="background:#1c7ed6">🗺 스테이지</button><button id="winhome" style="background:#495057">🏠 홈으로</button></div></div></div>
 <div id="mate" style="display:none"><canvas id="matecv" width="264" height="216"></canvas><button id="matebtn"></button></div>
-<div id="duel" style="display:none"><h1 id="dueltitle"></h1><b id="duelbig"></b><p id="duelinfo"></p><div id="duellevels"></div><form id="duelform"><input id="duelcode" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="친구 방 번호"><button style="background:#2f9e44;padding:0 14px">들어가기</button></form><input id="duelname" maxlength="4" autocomplete="off" placeholder="내 방 이름 (4글자까지)"><button id="duelagain" style="background:#2f9e44">🔁 한 번 더</button><button id="duelexit" style="background:#495057">🏠 나가기</button></div>
+<div id="duel" style="display:none"><h1 id="dueltitle"></h1><b id="duelbig"></b><p id="duelinfo"></p><div id="duellevels"></div><form id="duelmake"><input id="duelname" maxlength="4" autocomplete="off" placeholder="내 방 이름 (4글자)"><button style="background:#2f9e44;padding:0 14px">확인</button></form><form id="duelform"><input id="duelcode" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="친구 방 번호"><button style="background:#2f9e44;padding:0 14px">들어가기</button></form><button id="duelagain" style="background:#2f9e44">🔁 한 번 더</button><button id="duelexit" style="background:#495057">🏠 나가기</button></div>
 <div id="gift" style="display:none"><h1>🎁 일일 보상</h1><div id="giftdays"></div><p>날마다 이어서 받으면 코인이 점점 많아져요!</p><button id="giftok" style="background:#2f9e44"></button></div>
 <div id="over" style="display:none"><h1>💀 게임 오버</h1><p id="oinfo"></p><button id="endsend" style="background:#b8860b"></button><button id="again">🔁 다시 하기</button><button id="oexit" style="background:#495057">🏠 나가기</button></div>
 <div id="evdays" style="display:none"><h1>🎉 코인 2배 날</h1><p>이날에는 코인을 2배로 받아요.<br>다이아 코인과 룰렛은 그대로예요.</p><div id="evlist"></div><button id="evclose" style="background:#495057">닫기</button></div>
@@ -557,10 +557,14 @@ function drawMate(c){const main=g,room=n,time=clk;g=c;g.setTransform(1,0,0,1,0,0
  finally{g=main;n=room;clk=time}}
 // 시합 창에서 보여 줄 것만 켠다. menu가 'ai'면 방 번호 칸은 숨긴다
 function duelView(title,info,{big='',menu=false,again=false}={}){ck('duel').style.display='flex';ck('dueltitle').textContent=title;ck('duelinfo').textContent=info;ck('duelbig').textContent=big;ck('duelbig').style.display=big?'':'none';
- ck('duellevels').style.display=menu?'flex':'none';ck('duelform').style.display=menu===true?'flex':'none';ck('duelname').style.display=menu===true?'':'none';ck('duelagain').style.display=again?'':'none'}
+ ck('duellevels').style.display=menu?'flex':'none';ck('duelform').style.display=menu===true?'flex':'none';ck('duelmake').style.display=menu===true?'flex':'none';ck('duelagain').style.display=again?'':'none'}
 function levelButtons(pick){const box=ck('duellevels');box.innerHTML='';RACE_LEVELS.forEach(([name,,,color],level)=>{const b=document.createElement('button');b.textContent=name;b.style.background=color;b.onclick=()=>pick(level);box.append(b)})}
-function openDuel(){if(!nick){askName(openDuel);return}ck('duelcode').value='';levelButtons(level=>enterDuel({race:'make',level,title:cleanName(ck('duelname').value).slice(0,4)}));
- duelView('🏁 친구와 달리기 시합','난이도를 눌러 새 방을 만들거나,\n친구가 알려 준 방 번호를 쓰고 들어가요.\n방 이름은 안 써도 돼요.',{menu:true})}
+// 친구 시합에서 새 방을 만들 난이도. 고르기만 하고, 방은 확인을 눌러야 만들어진다
+let duelLevel=0;
+function pickDuelLevel(level){duelLevel=level;[...ck('duellevels').children].forEach((b,i)=>{b.className=i==level?'on':'off'})}
+function makeDuel(){ck('duelname').blur();enterDuel({race:'make',level:duelLevel,title:cleanName(ck('duelname').value).slice(0,4)})}
+function openDuel(){if(!nick){askName(openDuel);return}ck('duelcode').value='';levelButtons(pickDuelLevel);pickDuelLevel(duelLevel);
+ duelView('🏁 친구와 달리기 시합','새 방: 난이도를 고르고 확인을 눌러요.\n친구 방: 번호를 쓰고 들어가기를 눌러요.',{menu:true})}
 function joinDuel(){const code=ck('duelcode').value.trim();if(!/^\d{4}$/.test(code)){duelView('🏁 친구와 달리기 시합','방 번호는 숫자 4개예요.',{menu:true});return}ck('duelcode').blur();enterDuel({race:'join',code})}
 let entering=0;
 async function enterDuel(data){const turn=++entering;duelView('🏁 친구와 달리기 시합','연결하는 중…');
@@ -1210,6 +1214,7 @@ setInterval(bgmTick,100);
 ck('bgm').onchange=()=>{wake();apply()};
 ck('srun').onclick=chooseRun;ck('runcancel').onclick=closeRuns;ck('endbtn').onclick=startEndless;ck('again').onclick=()=>{ck('over').style.display='none';lastN=-1;resetEnd();load();cd=3;cdLast=0};ck('oexit').onclick=()=>{leaveEndless();showTitle()};ck('srbtn').onclick=()=>{if(srun){srun=false;srLabel()}else chooseRun()};srLabel();
 ck('evt').onclick=showEvents;ck('evclose').onclick=()=>{ck('evdays').style.display='none'};ck('duelbtn').onclick=openDuel;ck('aibtn').onclick=openAi;ck('matebtn').onclick=()=>{mateOn=!mateOn;LS.s('malang-mate',mateOn?'1':'0')};ck('duelagain').onclick=raceAgain;ck('duelexit').onclick=()=>{leaveRace();ck('duel').style.display='none';showTitle()};
+ck('duelmake').onsubmit=e=>{e.preventDefault();makeDuel()};
 ck('duelform').onsubmit=e=>{e.preventDefault();joinDuel()};
 ck('winagain').onclick=endWin;ck('winpick').onclick=()=>{ck('pick').open=true};ck('winhome').onclick=()=>{endWin();showTitle()};
 ck('cont').onclick=()=>{started=true;ck('title').style.display='none';if(giftReady())showGift()};ck('giftok').onclick=takeGift;
