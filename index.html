@@ -632,8 +632,7 @@ function leaveRace(){entering++;if(!RACE)return;const {code,list,sending,round,a
  if(!RACE.ai)Promise.allSettled([sending]).then(()=>callRace({race:'leave',code,round,at,sec})).catch(e=>console.warn('시합 나가기 알리기 실패',e));RACE=null;if(list){n=racePrev;lastN=-1;cd=0;won=false;load()}}
 function drawRace(){const f=RACE.friend,name=f?cleanName(f.name):'친구',at=f&&f.round==RACE.round?f.at:0;g.textAlign='left';g.fillStyle='#fff';g.font='16px Jua,sans-serif';
  g.fillText(`⏱ ${fmt(raceTime())}`,8,20);g.fillStyle='#ffd45c';const me=`나 ${RACE.at}/${RACE_ROOMS}`;g.fillText(me,8,42);
- const x=8+g.measureText(me).width+14;g.fillStyle='#5be7ff';g.fillText(`${name} ${at}/${RACE_ROOMS}`,x,42);
- g.textAlign='center';g.fillStyle='#fff';g.font='22px Jua,sans-serif';g.fillText(`${n+1} 스테이지`,VW/2,24)}
+ const x=8+g.measureText(me).width+14;g.fillStyle='#5be7ff';g.fillText(`${name} ${at}/${RACE_ROOMS}`,x,42);g.textAlign='center'}
 let srun=false,srT=0,srLen=100,choosingRun=false,srBest={};try{const v=JSON.parse(LS.g('malang-sr'));if(typeof v=='number')srBest={100:v};else if(v)srBest=v}catch(e){} // 숫자만 있으면 예전 100번 방 기록
 const lastRoom=()=>(srun?srLen:rooms.length)-1;
 const fmt=t=>`${t/60|0}:${(t%60).toFixed(2).padStart(5,'0')}`;
