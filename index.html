@@ -32,6 +32,7 @@ body>div:first-of-type{display:flex;flex-wrap:wrap;gap:8px;justify-content:cente
 summary{list-style:none;cursor:pointer;padding:10px 16px;border-radius:14px;color:#fff;font-size:20px;font-weight:bold;box-shadow:0 3px 0 rgba(0,0,0,.35);background:var(--key)}
 summary::-webkit-details-marker{display:none}
 #pick>summary{background:#e8590c}
+.bossroom{display:block;font-size:17px;line-height:18px;white-space:nowrap}.bossroom small{display:block;font-size:11px;line-height:15px;font-weight:normal}
 #set>summary{background:#1f9d6b}
 #shop>summary{background:#d6336c}
 #cloth>summary{background:#9c36b5}
@@ -631,7 +632,8 @@ function leaveRace(){entering++;if(!RACE)return;const {code,list,sending,round,a
  if(!RACE.ai)Promise.allSettled([sending]).then(()=>callRace({race:'leave',code,round,at,sec})).catch(e=>console.warn('시합 나가기 알리기 실패',e));RACE=null;if(list){n=racePrev;lastN=-1;cd=0;won=false;load()}}
 function drawRace(){const f=RACE.friend,name=f?cleanName(f.name):'친구',at=f&&f.round==RACE.round?f.at:0;g.textAlign='left';g.fillStyle='#fff';g.font='16px Jua,sans-serif';
  g.fillText(`⏱ ${fmt(raceTime())}`,8,20);g.fillStyle='#ffd45c';const me=`나 ${RACE.at}/${RACE_ROOMS}`;g.fillText(me,8,42);
- const x=8+g.measureText(me).width+14;g.fillStyle='#5be7ff';g.fillText(`${name} ${at}/${RACE_ROOMS}`,x,42);g.textAlign='center'}
+ const x=8+g.measureText(me).width+14;g.fillStyle='#5be7ff';g.fillText(`${name} ${at}/${RACE_ROOMS}`,x,42);
+ g.textAlign='center';g.fillStyle='#fff';g.font='22px Jua,sans-serif';g.fillText(`${n+1} 스테이지`,VW/2,24)}
 let srun=false,srT=0,srLen=100,choosingRun=false,srBest={};try{const v=JSON.parse(LS.g('malang-sr'));if(typeof v=='number')srBest={100:v};else if(v)srBest=v}catch(e){} // 숫자만 있으면 예전 100번 방 기록
 const lastRoom=()=>(srun?srLen:rooms.length)-1;
 const fmt=t=>`${t/60|0}:${(t%60).toFixed(2).padStart(5,'0')}`;
@@ -1222,7 +1224,9 @@ ck('ok').onclick=()=>{const c=ck('code').value.trim();let m='틀린 코드예요
  else if(c=='8163'){used.push(c);bonus+=400;m='400코인을 받았어요!';ck('code').value='';save()}
  else if(c=='7391'||c=='5824'||c=='6047'){const a=c=='6047'?200:100;used.push(c);bonus+=a;m=`${a}코인을 받았어요!`;ck('code').value='';save()}
  ck('res').textContent=m};
-ck('pick').ontoggle=()=>{if(!ck('pick').open)return;if(srun||endless||RACE){ck('pick').open=false;return}const G=ck('grid');G.innerHTML='';rooms.forEach((_,i)=>{const b=document.createElement('button');b.innerHTML=`${i+1}${rooms[i].boss?'👹':''}${done.has(i)?'✓':''}${(rooms[i].gems||[]).length&&gemBest[i]>=rooms[i].gems.length?'💎':''}<small style="display:block;font-size:11px;font-weight:normal">${rooms[i].boss&&levelMarks(i)||'&nbsp;'}</small>`;const col=rooms[i].boss?'#7048e8':i<10?'#2f9e44':i<40?'#1c7ed6':i<70?'#f08c00':'#e03131';b.style.cssText=`height:52px;font-size:19px;font-weight:bold;color:#fff;border-radius:10px;padding:0;background:${col};`+(i==n?'outline:4px solid #fff;box-shadow:0 0 0 7px #111;':'');b.onclick=()=>{n=i;lastN=-1;won=false;load();ck('pick').open=false};G.append(b)})};
+ck('pick').ontoggle=()=>{if(!ck('pick').open)return;if(srun||endless||RACE){ck('pick').open=false;return}const G=ck('grid');G.innerHTML='';rooms.forEach((_,i)=>{const b=document.createElement('button');const boss=rooms[i].boss,icons=`${boss?'👹':''}${done.has(i)?'✓':''}${(rooms[i].gems||[]).length&&gemBest[i]>=rooms[i].gems.length?'💎':''}`;
+  // 보스 칸은 번호, 그림, 이긴 난이도를 한 줄씩 나눠서 난이도 표시가 칸 밖으로 밀려나지 않게 한다
+  b.innerHTML=boss?`<span class="bossroom">${i+1}<small>${icons}</small><small>${levelMarks(i)||'&nbsp;'}</small></span>`:`${i+1}${icons}<small style="display:block;font-size:11px;font-weight:normal">&nbsp;</small>`;const col=rooms[i].boss?'#7048e8':i<10?'#2f9e44':i<40?'#1c7ed6':i<70?'#f08c00':'#e03131';b.style.cssText=`height:52px;font-size:19px;font-weight:bold;color:#fff;border-radius:10px;padding:0;background:${col};`+(i==n?'outline:4px solid #fff;box-shadow:0 0 0 7px #111;':'');b.onclick=()=>{n=i;lastN=-1;won=false;load();ck('pick').open=false};G.append(b)})};
 function showTitle(){const has=n>0||deaths>0||done.size>0;started=false;ck('title').style.display='flex';
  ck('tinfo').textContent=has?`이어서 하기: ${n+1}번 스테이지 · 죽은 횟수 ${deaths}`:'새로 시작해 볼까요?';
  ck('evt').textContent=eventNow()?'🎉 오늘은 코인 2배!':'🎉 코인 2배 날 보기';
