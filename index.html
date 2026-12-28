@@ -385,8 +385,8 @@ function spin(){if(spinning||coins()<10)return;spinning=1;spent+=10;const r=Math
  const tick=t=>{const k=Math.min(1,(t-t0)/3500),e=1-Math.pow(1-k,3);wrot=from+(to-from)*e;drawWheel();if(k<1)requestAnimationFrame(tick);else{wrot%=Math.PI*2;spun=m;spinning=0;shop()}};
  requestAnimationFrame(tick)}
 // 캐릭터 능력
-const AB_LIST=[{},{jump:1.06},{spd:1.06},{spike:2},{coin:1},{rez:.35},{roul:10},{spd:1.04,jump:1.04,rez:.45},{hero:1}];
-const AB_DESC=['능력 없음 (기본)','점프가 6% 높아요','달리기가 6% 빨라요','가시에 덜 닿아요','스테이지를 처음 깨면 코인 +1','다시 살아나는 게 빨라요','룰렛 꽝이면 10코인 돌려받아요','달리기·점프 4% 좋아지고 부활도 빨라요','죽을 때마다 25% 확률로 살아남아요'];
+const AB_LIST=[{},{jump:1.06},{spd:1.06},{spike:2},{coin:1},{rez:.35},{roul:8},{spd:1.04,jump:1.04,rez:.45},{hero:1}];
+const AB_DESC=['능력 없음 (기본)','점프가 6% 높아요','달리기가 6% 빨라요','가시에 덜 닿아요','스테이지를 처음 깨면 코인 +1','다시 살아나는 게 빨라요','룰렛 꽝이면 8코인 돌려받아요','달리기·점프 4% 좋아지고 부활도 빨라요','죽을 때마다 25% 확률로 살아남아요'];
 const AB=()=>RACE?{}:AB_LIST[skin]||{};
 function clearBonus(){const old=times[n],rec=old===undefined||tm<old;if(rec)times[n]=+tm.toFixed(2);try{LS.s('malang-times',JSON.stringify(times))}catch(e){}
  const first=!done.has(n),tot=(R.gems||[]).length,got=(R.gems||[]).filter(x=>x.got).length,prev=gemBest[n]|0,gg=Math.max(0,got-prev),all=gg&&got==tot?2:0; // 새로 먹은 다이아 1개당 1코인, 처음 전부 먹으면 +2코인
