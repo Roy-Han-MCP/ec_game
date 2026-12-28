@@ -838,9 +838,7 @@ function draw(dt=1/60){
  ck('lvl').style.display=picking&&started&&!document.querySelector('details[open]')?'block':'none';
  if(started&&!ck('shop').open)growT+=dt;
  drawBack(cam);
- g.font='18px Jua,sans-serif';g.textAlign='center';g.save();g.lineJoin='round';g.lineWidth=3;
- g.strokeStyle='#17112e';g.fillStyle='#fff';
- g.strokeText(rooms[n].msg,VW/2,60);g.fillText(rooms[n].msg,VW/2,60);g.restore();
+ g.font='18px Jua,sans-serif';g.textAlign='center';
  g.save();g.translate(-cam,-camy);
  floors().forEach(ground);R.f.forEach(f=>ground(f.a));
  for(const [x,y,m] of rooms[n].pads){g.fillStyle='#ff5d8f';g.fillRect(x,y-4,16,4)}
@@ -912,6 +910,10 @@ function draw(dt=1/60){
  if(srun&&!won){g.textAlign='left';g.fillText(`⚡ ${fmt(srT)} · ${n+1}/${srLen}`+(srBest[srLen]!==undefined?`  🏆 ${fmt(srBest[srLen])}`:''),8,36)}
  if(E){g.textAlign='center';g.fillStyle='#fff';g.font='20px Jua,sans-serif';g.fillText(`📏 ${E.dist}m  ·  ⏱ ${E.t.toFixed(1)}초  ·  LV ${E.lvl}`,VW/2,24)}
  if(/dark/.test(rooms[n].gm)&&!won){const x=p.x+8-cam,y=p.y+9-camy,v=g.createRadialGradient(x,y,45,x,y,110);v.addColorStop(0,'rgba(8,4,20,0)');v.addColorStop(1,'rgba(8,4,20,.97)');box(0,0,VW,VH,v)}
+ // 방 안내 글씨는 장애물과 어둠에 가려지지 않게 그 위에 그린다
+ g.save();g.font='18px Jua,sans-serif';g.textAlign='center';g.lineJoin='round';g.lineWidth=3;
+ g.strokeStyle='#17112e';g.fillStyle='#fff';
+ g.strokeText(rooms[n].msg,VW/2,60);g.fillText(rooms[n].msg,VW/2,60);g.restore();
  if(cd>0||goT>0){g.textAlign='center';g.lineWidth=7;g.strokeStyle='#17112e';g.fillStyle=cd>0?'#fff':'#ffd45c';g.font=(cd>0?'130px':'80px')+' Jua,sans-serif';const t=cd>0?String(Math.ceil(cd)):'GO!';g.strokeText(t,VW/2,VH*.45);g.fillText(t,VW/2,VH*.45)}
  if((R.gems||[]).length&&!won&&!E){g.textAlign='right';g.fillStyle=R.gems.every(x=>x.got)?'#ffd45c':'#5be7ff';g.font='16px Jua,sans-serif';g.fillText(`💎 ${R.gems.filter(x=>x.got).length}/${R.gems.length}`,VW-8,18);g.textAlign='center'}
  if(eventNow()&&!won){g.textAlign='right';g.fillStyle='#ffd45c';g.font='16px Jua,sans-serif';g.fillText('코인 2배!',VW-8,40);g.textAlign='center'}
